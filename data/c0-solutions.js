@@ -1,0 +1,171 @@
+/* =========================================================
+   CHƯƠNG 0 — LỜI GIẢI CHI TIẾT (dạng bài, trắc nghiệm, đúng/sai, trả lời ngắn)
+   Mỗi dạng bài có: kb = các mục giáo trình dùng tới; x = kiến thức ngoài giáo trình (giải thích rõ);
+   example.d = lời giải ví dụ từng bước. Mỗi câu hỏi có d = lời giải từng bước (kb/x lấy theo dạng bài, có thể ghi đè).
+   ========================================================= */
+(function () {
+  const R = String.raw;
+  const C = window.DSTT.chapters[0];
+  const S = (...st) => `<ol class="step-list">${st.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+  const A = (t) => `<div class="ans-line">${t}</div>`;
+
+  /* ---------------- KIẾN THỨC NGOÀI GIÁO TRÌNH (dùng lại) ---------------- */
+  const X = {
+    hdt: R`<b>Hằng đẳng thức (lớp 8):</b> $(a\pm b)^2=a^2\pm2ab+b^2$, $\ (a\pm b)^3=a^3\pm3a^2b+3ab^2\pm b^3$, $\ a^2-b^2=(a-b)(a+b)$. Với số phức vẫn dùng được vì phép nhân trên $\mathbb C$ giao hoán, kết hợp, phân phối (mục 2.2: $\mathbb C$ là trường).`,
+    icyc: R`<b>Lũy thừa của $i$:</b> từ $i^2=-1$ suy ra $i^3=i^2\cdot i=-i$, $i^4=(i^2)^2=1$, rồi lặp lại. Vậy $i^n=i^r$ với $r$ là số dư khi chia $n$ cho $4$ (chia có dư — lớp 6).`,
+    lg: R`<b>Giá trị lượng giác góc đặc biệt (lớp 10–11):</b> $\cos\frac\pi6=\frac{\sqrt3}2,\ \sin\frac\pi6=\frac12$; $\ \cos\frac\pi4=\sin\frac\pi4=\frac{\sqrt2}2$; $\ \cos\frac\pi3=\frac12,\ \sin\frac\pi3=\frac{\sqrt3}2$. Góc phần tư: I ($a>0,b>0$), II ($a<0,b>0$), III ($a<0,b<0$), IV ($a>0,b<0$). Góc $\pi-\alpha$ đổi dấu $\cos$; góc $-\alpha$ đổi dấu $\sin$.`,
+    euler: R`<b>Công thức Euler (ký hiệu gọn):</b> viết $e^{i\varphi}:=\cos\varphi+i\sin\varphi$. Theo mục 2.4 (nhân modul, cộng góc) ta có $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$, $(e^{i\varphi})^n=e^{in\varphi}$ — giống quy tắc lũy thừa lớp 12. Cộng/trừ $e^{ix}=\cos x+i\sin x$ và $e^{-ix}=\cos x-i\sin x$: $\ \cos x=\frac{e^{ix}+e^{-ix}}2$, $\ \sin x=\frac{e^{ix}-e^{-ix}}{2i}$.`,
+    newton: R`<b>Nhị thức Newton (lớp 10):</b> $(a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k$, với $\binom nk=\frac{n!}{k!(n-k)!}$ (tam giác Pascal: hàng 5 là $1,5,10,10,5,1$).`,
+    csn: R`<b>Tổng cấp số nhân (lớp 11):</b> $1+q+q^2+\cdots+q^{n-1}=\dfrac{1-q^n}{1-q}$ nếu $q\neq1$; bằng $n$ nếu $q=1$. (Chứng minh: nhân tổng với $1-q$, các số hạng giữa triệt tiêu.)`,
+    sqrt2: R`<b>Căn bậc hai dạng đại số:</b> tìm $w=x+iy$ với $w^2=a+ib$. Vì $w^2=(x^2-y^2)+2xyi$ nên $x^2-y^2=a$, $2xy=b$; lấy modul hai vế (mục 2.4: $|w|^2=|w^2|$) được thêm $x^2+y^2=\sqrt{a^2+b^2}$. Cộng/trừ ra $x^2,y^2$; chọn dấu sao cho $xy$ cùng dấu với $b$.`,
+    dongdu: R`<b>Chia có dư, đồng dư (lớp 6):</b> $m=pq+r$, $0\le r<p$. Trong $\mathbb Z_p$, lớp $[m]=[r]$: tính bình thường rồi lấy số dư khi chia cho $p$.`,
+    daoham: R`<b>Đạo hàm (lớp 11):</b> $(X^n)'=nX^{n-1}$, $(uv)'=u'v+uv'$. Với đa thức, đạo hàm được định nghĩa hình thức theo đúng công thức này.`,
+    viet2: R`<b>Định lý Viète bậc 2 (lớp 9):</b> $ax^2+bx+c=0$ có nghiệm $x_1,x_2$ thì $x_1+x_2=-\frac ba$, $x_1x_2=\frac ca$. Tổng quát cho bậc $n$ là Bài 11 của giáo trình (hệ quả của mục 3.6).`
+  };
+
+  /* ---------------- DẠNG BÀI: mục kiến thức + lời giải ví dụ từng bước ---------------- */
+  const M = {
+    d1: { kb: ["2.1", "2.2"], x: X.hdt + "<br>" + X.icyc,
+      d: S(R`Mẫu là $1+i$ ⇒ <b>liên hợp của mẫu</b> là $1-i$ (mục 2.2: $\bar z=a-ib$). Nhân cả tử và mẫu với $1-i$: $\dfrac{(1-i)(1-i)}{(1+i)(1-i)}$.`,
+        R`Tử: $(1-i)^2=1-2i+i^2=1-2i-1=-2i$ <span class="why">(hằng đẳng thức, thay $i^2=-1$)</span>.`,
+        R`Mẫu: $(1+i)(1-i)=1^2+1^2=2$ <span class="why">(mục 2.2: $z\bar z=a^2+b^2$)</span>.`,
+        R`$\dfrac{-2i}{2}=-i=0+(-1)i$ ⇒ đọc phần thực, phần ảo.`) + A(R`$\operatorname{Re}=0$, $\operatorname{Im}=-1$ (phần ảo là số thực $-1$, không phải $-i$).`) },
+    d2: { kb: ["2.3", "2.4"], x: X.lg,
+      d: S(R`$1+i\sqrt3$: $r=\sqrt{1+3}=2$, $\cos\varphi=\frac12,\sin\varphi=\frac{\sqrt3}2$ ⇒ góc $\frac\pi3$ (mục 2.3).`,
+        R`$1-i$: $r=\sqrt2$, $\cos\varphi=\frac{1}{\sqrt2}$, $\sin\varphi=-\frac1{\sqrt2}$ (góc phần tư IV) ⇒ góc $-\frac\pi4$.`,
+        R`Thương (mục 2.4: <b>chia modul, trừ góc</b>): modul $\frac2{\sqrt2}=\sqrt2$, góc $\frac\pi3-(-\frac\pi4)=\frac{7\pi}{12}$.`,
+        R`Lũy thừa 20 (de Moivre): modul $(\sqrt2)^{20}=2^{10}=1024$; góc $20\cdot\frac{7\pi}{12}=\frac{35\pi}3=12\pi-\frac\pi3$.`,
+        R`Bỏ $6$ vòng $2\pi$ (tức $12\pi$) để đưa về $(-\pi,\pi]$.`) + A(R`$|z|=1024$, $\arg z=-\frac\pi3$.`) },
+    d3: { kb: ["2.3", "2.4"], x: X.euler,
+      d: S(R`$1\pm i=\sqrt2\left(\cos\frac\pi4\pm i\sin\frac\pi4\right)$ (mục 2.3: $r=\sqrt2$, góc $\pm\frac\pi4$).`,
+        R`De Moivre (mục 2.4): $(1\pm i)^n=(\sqrt2)^n\left(\cos\frac{n\pi}4\pm i\sin\frac{n\pi}4\right)$.`,
+        R`Cộng hai số: phần ảo $+\sin$ và $-\sin$ triệt tiêu; phần thực gấp đôi: $2\cdot2^{n/2}\cos\frac{n\pi}4$.`) + A(R`$(1+i)^n+(1-i)^n=2^{\frac n2+1}\cos\frac{n\pi}4$ (số thực).`) },
+    d4: { kb: ["2.5", "2.3"], x: X.sqrt2,
+      d: S(R`Chuyển vế: $z^3=-1$. Viết $-1$ dạng lượng giác: $r=1$, $\varphi=\pi$ (điểm $(-1,0)$ nằm trên tia âm trục thực).`,
+        R`Công thức căn bậc $n$ (mục 2.5) với $n=3$: $z_k=\sqrt[3]1\left(\cos\frac{\pi+2k\pi}3+i\sin\frac{\pi+2k\pi}3\right)$, $k=0,1,2$.`,
+        R`$k=0$: góc $\frac\pi3$ ⇒ $\frac12+i\frac{\sqrt3}2$. $\ k=1$: góc $\pi$ ⇒ $-1$. $\ k=2$: góc $\frac{5\pi}3$ ⇒ $\frac12-i\frac{\sqrt3}2$.`,
+        R`Kiểm tra: $z^3+1=(z+1)(z^2-z+1)$ — tam thức có nghiệm $\frac{1\pm i\sqrt3}2$ ✔.`) + A(R`$z\in\left\{-1,\ \frac12\pm i\frac{\sqrt3}2\right\}$.`) },
+    d5: { kb: ["2.4"], x: X.euler + "<br>" + X.hdt,
+      d: S(R`Euler: $\sin x=\dfrac{e^{ix}-e^{-ix}}{2i}$ ⇒ $\sin^3x=\dfrac{(e^{ix}-e^{-ix})^3}{(2i)^3}$, và $(2i)^3=8i^3=-8i$.`,
+        R`Khai triển $(a-b)^3$ với $a=e^{ix},b=e^{-ix}$, $ab=1$: $e^{3ix}-3e^{ix}+3e^{-ix}-e^{-3ix}$.`,
+        R`Ghép cặp: $(e^{3ix}-e^{-3ix})-3(e^{ix}-e^{-ix})=2i\sin3x-6i\sin x$.`,
+        R`Chia cho $-8i$: $\dfrac{2i\sin3x-6i\sin x}{-8i}=\dfrac{6\sin x-2\sin3x}8$.`) + A(R`$\sin^3x=\dfrac{3\sin x-\sin3x}4$ (khớp công thức nhân ba lớp 11: $\sin3x=3\sin x-4\sin^3x$).`) },
+    d6: { kb: ["2.5", "3.6"], x: X.csn,
+      d: S(R`Các căn bậc $n$ của 1 là $\omega_k=\omega^k$ với $\omega=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$ (mục 2.5) ⇒ $\omega_k^p=(\omega^p)^k$.`,
+        R`$S=\sum_{k=0}^{n-1}q^k$ là tổng cấp số nhân công bội $q=\omega^p$; và $q^n=(\omega^n)^p=1$.`,
+        R`Nếu $n\mid p$: $q=\cos\frac{2\pi p}n+i\sin\frac{2\pi p}n=1$ ⇒ $S=n$.`,
+        R`Nếu $n\nmid p$: góc $\frac{2\pi p}n$ không là bội của $2\pi$ ⇒ $q\neq1$ ⇒ $S=\frac{1-q^n}{1-q}=0$.`) + A(R`$S=n$ khi $n\mid p$; $S=0$ khi $n\nmid p$.`) },
+    d7: { kb: ["3.3", "3.5"],
+      d: S(R`Chia cho $X-1$ ⇒ dùng <b>sơ đồ Horner</b> với $c=1$ (mục 3.5). Hàng trên: hệ số $1,-2,4,-6,8$ (đủ mọi bậc, kể cả bậc khuyết ghi $0$).`,
+        R`Hạ $1$; rồi $1\cdot1-2=-1$; $\ -1\cdot1+4=3$; $\ 3\cdot1-6=-3$; $\ -3\cdot1+8=5$.`,
+        R`Các số $1,-1,3,-3$ là hệ số thương; số cuối $5$ là dư.`,
+        R`Kiểm tra bằng định lý Bézout (mục 3.5): dư $=P(1)=1-2+4-6+8=5$ ✔.`) + A(R`$Q=X^3-X^2+3X-3$, $R=5$.`) },
+    d8: { kb: ["3.4", "3.3"],
+      d: S(R`Chia $P$ cho $Q$ (mục 3.3): thương $\frac X3$, dư $R_1=-\frac{14}3X^4+7X^3-\frac{14}3X+7=-\frac73(2X-3)(X^3+1)$.`,
+        R`Mục 3.4: được nhân dư với hằng số khác 0 khi chỉ cần UCLN ⇒ dùng $R_1'=2X^4-3X^3+2X-3$.`,
+        R`Chia $Q$ cho $R_1'$: dư $-\frac14(X^3+1)$; tiếp tục chia $R_1'$ cho $X^3+1$: $R_1'=(2X-3)(X^3+1)$, dư $0$.`,
+        R`UCLN = dư khác 0 cuối cùng, chuẩn hóa đơn hệ: $X^3+1$.`) + A(R`$\gcd=X^3+1$. (Kiểm tra: $P=(X^3+1)(X^3-7X+7)$, $Q=(X^3+1)(3X^2-7)$.)`) },
+    d9: { kb: ["3.6"], x: X.viet2,
+      d: S(R`Hằng đẳng thức: $(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2$.`,
+        R`Viète: $x_1+x_2=-\frac ba$, $x_1x_2=\frac ca$ ⇒ $(x_1-x_2)^2=\frac{b^2}{a^2}-\frac{4c}a$.`,
+        R`Nhân hai vế với $a^2$: $a^2(x_1-x_2)^2=b^2-4ac$. $\square$`) },
+    d10: { kb: ["3.8", "3.5"],
+      d: S(R`Phương trình đã ở dạng $x^3+px+q=0$ với $p=45$, $q=-98$ (mục 3.8, Cardano).`,
+        R`$\frac{q^2}4+\frac{p^3}{27}=2401+3375=5776=76^2$.`,
+        R`$u^3=-\frac q2+76=125\Rightarrow u=5$; $\ v^3=-\frac q2-76=-27\Rightarrow v=-3$; kiểm tra $uv=-15=-\frac p3$ ✔.`,
+        R`$x=u+v=2$. Chia Horner cho $x-2$: $x^2+2x+49$; $\Delta'=1-49=-48$ ⇒ $x=-1\pm i\sqrt{48}=-1\pm4\sqrt3\,i$.`) + A(R`$x=2$, $x=-1\pm4\sqrt3\,i$.`) },
+    d11: { kb: ["3.8", "3.5"],
+      d: S(R`Định lý nghiệm hữu tỉ (mục 3.8): $p\mid a_0=-2$, $q\mid a_4=3$ ⇒ ứng viên $\pm1,\pm2,\pm\frac13,\pm\frac23$.`,
+        R`Thử: $P(\frac13)=\frac{1+5+3+45-54}{27}=0$ ✔; $\ P(-2)=48-40+4-10-2=0$ ✔.`,
+        R`Chia Horner lần lượt cho $x+2$ và $x-\frac13$ ⇒ $P=(3x-1)(x+2)(x^2+1)$; $x^2+1$ vô nghiệm thực.`) + A(R`Nghiệm hữu tỉ: $\frac13$ và $-2$.`) },
+    d12: { kb: ["3.6", "3.7", "2.5"], x: R`<b>Mẹo hằng đẳng thức:</b> $X^4+1=(X^2+1)^2-2X^2=(X^2+1-\sqrt2X)(X^2+1+\sqrt2X)$ — dùng $A^2-B^2=(A-B)(A+B)$ (lớp 8) để kiểm tra nhanh.`,
+      d: S(R`Nghiệm của $X^4+1$: các căn bậc 4 của $-1=\cos\pi+i\sin\pi$: góc $\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4$ (mục 2.5).`,
+        R`Trên $\mathbb C$ (mục 3.6): $X^4+1=\prod_{k=0}^3\left(X-e^{i(2k+1)\pi/4}\right)$.`,
+        R`Trên $\mathbb R$ (mục 3.7): ghép cặp liên hợp $e^{\pm i\theta}$: $(X-e^{i\theta})(X-e^{-i\theta})=X^2-2\cos\theta X+1$. Với $\theta=\frac\pi4$: $X^2-\sqrt2X+1$; với $\theta=\frac{3\pi}4$: $X^2+\sqrt2X+1$.`) + A(R`$X^4+1=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)$ trên $\mathbb R$.`) },
+    d13: { kb: ["3.9", "3.3"], x: X.daoham,
+      d: S(R`Bậc tử $0<3$ ⇒ không có phần nguyên. Mẫu có 3 nghiệm đơn ⇒ dạng $\frac A{X-1}+\frac B{X-2}+\frac C{X-3}$ (mục 3.9, Hệ quả 1).`,
+        R`Che nhân tử $X-1$, thay $X=1$: $A=\frac2{(1-2)(1-3)}=1$.`,
+        R`Che $X-2$, thay $X=2$: $B=\frac2{(2-1)(2-3)}=-2$. Che $X-3$, thay $X=3$: $C=\frac2{(3-1)(3-2)}=1$.`) + A(R`$\dfrac1{X-1}-\dfrac2{X-2}+\dfrac1{X-3}$.`) },
+    d14: { kb: ["1.3", "1.4"], x: X.dongdu,
+      d: S(R`Trường cần: mọi phần tử khác $0$ có nghịch đảo (mục 1.4).`,
+        R`Trong $\mathbb Z_6$: $[2]\neq[0]$, $[3]\neq[0]$ nhưng $[2][3]=[6]=[0]$ (mục 1.3).`,
+        R`Giả sử có $[2]^{-1}$: nhân vào $[2][3]=[0]$ được $[3]=[2]^{-1}[0]=[0]$ — vô lý.`) + A(R`$\mathbb Z_6$ không là trường.`) }
+  };
+  C.methods.forEach((m) => { const o = M[m.id]; if (!o) return; m.kb = o.kb; if (o.x) m.x = o.x; if (o.d) m.example.d = o.d; });
+
+  /* ---------------- LỜI GIẢI TỪNG CÂU ---------------- */
+  const Q = {
+    /* ===== Trắc nghiệm ===== */
+    m1: { kb: ["1.2"], d: S(R`Cả 4 phép toán đều đóng, kết hợp và có đơn vị ($0$ cho cộng, $1$ cho nhân) ⇒ chỉ cần xét <b>(G3): mọi phần tử có nghịch đảo</b>.`, R`$(\mathbb N,+)$: $3$ không có số đối trong $\mathbb N$ ✗. $\ (\mathbb Z,\cdot)$: $2$ không có nghịch đảo nguyên ✗. $\ (\mathbb Q,\cdot)$: $0$ không có nghịch đảo ✗.`, R`$(\mathbb Z,+)$: mọi $x$ có $-x\in\mathbb Z$ ✔ ⇒ nhóm (Abel).`) },
+    m2: { kb: ["1.3", "1.4"], d: S(R`$\mathbb N$ không là vành (không có số đối) ⇒ không là trường.`, R`$\mathbb Z$: $2\cdot y=1$ không có nghiệm nguyên ⇒ $2$ không khả nghịch.`, R`$\mathbb Z_6$: $[2][3]=[0]$ ⇒ $[2]$ là ước của không, không khả nghịch.`, R`$\mathbb Q$: $\frac ab\neq0$ có nghịch đảo $\frac ba$ ✔.`) + A(R`$\mathbb Q$.`) },
+    m3: { kb: ["1.4"], x: X.dongdu, d: S(R`Định nghĩa đặc số: $n$ dương nhỏ nhất với $1+\cdots+1$ ($n$ lần) $=0$.`, R`Trong $\mathbb Z_7$: $n$ lần $[1]$ là $[n]$; $[n]=[0]\iff 7\mid n$.`, R`Số dương nhỏ nhất chia hết cho 7 là $7$.`) + A(R`$\operatorname{char}\mathbb Z_7=7$.`) },
+    m4: { kb: ["1.4"], x: X.dongdu, d: S(R`Tìm $[k]$ với $[3][k]=[1]$, tức $3k$ chia 5 dư 1.`, R`Thử $k=1,2$: $3\cdot2=6=5+1$ ✔.`) + A(R`$[3]^{-1}=[2]$.`) },
+    m5: { kb: ["1.1", "1.2", "1.4"], d: S(R`A đúng: theo định nghĩa (mục 1.4), trường là vành giao hoán.`, R`B đúng: $\mathbb Q\setminus\{0\}$ đóng với phép nhân, có $1$, mọi phần tử có nghịch đảo, giao hoán.`, R`D đúng: Nhận xét mục 1.1 ($e_1=e_1\star e_2=e_2$).`, R`C <b>sai</b>: với $X=\{1,2,3\}$, $f$ đổi $1\leftrightarrow2$, $g$ đổi $2\leftrightarrow3$ thì $(f\circ g)(1)=2\neq3=(g\circ f)(1)$ (mục 1.2, ví dụ b).`) },
+    m6: { d: M.d1.d },
+    m7: { x: X.icyc, d: S(R`$i^n$ có chu kỳ 4 ⇒ lấy số dư của $2026$ khi chia $4$.`, R`$2026=4\cdot506+2$ ⇒ dư $2$.`, R`$i^{2026}=(i^4)^{506}\cdot i^2=1\cdot(-1)=-1$.`) + A(R`$-1$.`) },
+    m8: { d: S(R`Nhân tử và mẫu với liên hợp của mẫu $3-4i$ (mục 2.2).`, R`Tử: $(2-5i)(3-4i)=6-8i-15i+20i^2=-14-23i$.`, R`Mẫu: $3^2+4^2=25$.`) + A(R`$\dfrac{-14-23i}{25}$ — đúng ví dụ trong giáo trình.`) },
+    m9: { kb: ["2.3"], d: S(R`Mục 2.3: $|a+ib|=\sqrt{a^2+b^2}$.`, R`$|3-4i|=\sqrt{9+16}=\sqrt{25}=5$.`) + A(R`$5$.`) },
+    m10: { d: S(R`$r=\sqrt{1+1}=\sqrt2$; $\cos\varphi=-\frac1{\sqrt2}$, $\sin\varphi=\frac1{\sqrt2}$.`, R`$a<0,b>0$ ⇒ góc phần tư II ⇒ $\varphi=\pi-\frac\pi4=\frac{3\pi}4$.`, R`Bẫy: chỉ dùng $\tan\varphi=-1$ dễ chọn nhầm $-\frac\pi4$ (góc phần tư IV).`) + A(R`$\frac{3\pi}4$.`) },
+    m11: { d: S(R`$r=\sqrt{1+3}=2$; $\cos\varphi=-\frac12$, $\sin\varphi=-\frac{\sqrt3}2$ ⇒ góc phần tư III.`, R`Góc có $\cos=-\frac12$, $\sin<0$ trong $(-\pi,\pi]$ là $-\frac{2\pi}3$.`, R`$\frac{4\pi}3=-\frac{2\pi}3+2\pi$ cũng là một argument nhưng không thuộc $(-\pi,\pi]$ nên không phải giá trị chính.`) + A(R`$-\frac{2\pi}3$.`) },
+    m12: { d: S(R`$r=\sqrt{3+1}=2$; $\cos\varphi=\frac{\sqrt3}2$, $\sin\varphi=-\frac12$ ⇒ góc phần tư IV ⇒ $\varphi=-\frac\pi6$.`, R`Kiểm tra: $2\cos(-\frac\pi6)=\sqrt3$, $2\sin(-\frac\pi6)=-1$ ✔. Còn $2\cos(-\frac\pi3)=1\neq\sqrt3$ nên phương án $-\frac\pi3$ sai (giáo trình tr. 5 in nhầm).`) + A(R`$2\left(\cos(-\frac\pi6)+i\sin(-\frac\pi6)\right)$.`) },
+    m13: { x: X.hdt, d: S(R`$(1+i)^2=1+2i+i^2=2i$.`, R`$(1+i)^8=\big((1+i)^2\big)^4=(2i)^4=16i^4=16$.`, R`Hoặc de Moivre: $(\sqrt2)^8(\cos2\pi+i\sin2\pi)=16$.`) + A(R`$16$.`) },
+    m14: { d: S(R`Mục 2.4: nhân ở dạng lượng giác là <b>nhân modul, cộng góc</b>.`, R`Nhân $n$ lần chính nó: modul $r\cdot r\cdots r=r^n$, góc $\varphi+\cdots+\varphi=n\varphi$.`) + A(R`$r^n(\cos n\varphi+i\sin n\varphi)$.`) },
+    m15: { d: S(R`$-\frac12+i\frac{\sqrt3}2$: $r=1$, $\cos\varphi=-\frac12,\sin\varphi=\frac{\sqrt3}2$ ⇒ $\varphi=\frac{2\pi}3$.`, R`De Moivre: mũ 24 ⇒ góc $24\cdot\frac{2\pi}3=16\pi$ = 8 vòng tròn.`, R`$\cos16\pi+i\sin16\pi=1$.`) + A(R`$1$.`) },
+    m16: { d: S(R`Mục 2.5: $z\neq0$ có <b>đúng $n$</b> căn bậc $n$ phân biệt.`, R`$-27\neq0$, $n=6$ ⇒ 6 nghiệm.`) + A(R`$6$.`) },
+    m17: { d: S(R`Mọi căn có cùng modul $\sqrt[n]r$ ⇒ nằm trên đường tròn tâm $O$ bán kính $\sqrt[n]r$.`, R`Góc liên tiếp cách nhau $\frac{2\pi}n$ ⇒ chia đường tròn thành $n$ cung bằng nhau.`) + A(R`Đỉnh của đa giác đều $n$ cạnh tâm $O$.`) },
+    m18: { d: S(R`Nghiệm của $z^3=-1$: $-1$ và $\frac12\pm i\frac{\sqrt3}2$ (xem dạng 4).`, R`$-\frac12+i\frac{\sqrt3}2$ có góc $\frac{2\pi}3$ ⇒ lập phương có góc $2\pi$ ⇒ bằng $1\neq-1$.`) + A(R`$-\frac12+i\frac{\sqrt3}2$ không là nghiệm.`) },
+    m19: { kb: ["2.5", "3.6"], d: S(R`Các căn bậc 7 của 1 là 7 nghiệm của $z^7-1=0$.`, R`Viète (Bài 11): tổng nghiệm $=-\frac{a_1}{a_0}$, ở đây hệ số của $z^6$ là $a_1=0$.`, R`Hoặc cấp số nhân: $1+\omega+\cdots+\omega^6=\frac{1-\omega^7}{1-\omega}=0$.`) + A(R`$0$.`), x: X.csn },
+    m20: { d: S(R`Định lý Bézout (mục 3.5): dư khi chia cho $X-c$ bằng $P(c)$.`, R`$P(1)=1-2+4-6+8=5$.`) + A(R`$5$.`) },
+    m21: { kb: ["3.2"], d: S(R`Nhận xét mục 3.2: $\deg(PQ)=\deg P+\deg Q$ (vì trên trường, $\operatorname{lc}P\cdot\operatorname{lc}Q\neq0$).`, R`$3+4=7$.`) + A(R`$7$.`) },
+    m22: { kb: ["3.7"], d: S(R`$P$ hệ số thực, $2+i$ là nghiệm ⇒ $2-i$ cũng là nghiệm (mục 3.7 (i)).`, R`$(X-2-i)(X-2+i)=(X-2)^2-i^2=X^2-4X+5$.`, R`Hai nghiệm khác nhau ⇒ $P$ chia hết cho tích hai nhân tử, tức chia hết cho $X^2-4X+5$. Các phương án khác không chắc chắn (ví dụ $P=X^2-4X+5$ không có nghiệm 2, bậc chẵn).`) + A(R`$P$ chia hết cho $X^2-4X+5$.`) },
+    m23: { kb: ["3.7"], d: S(R`Mục 3.7 (iii): nghiệm không thực đi theo cặp liên hợp ⇒ tổng bội của chúng là số chẵn.`, R`Bậc 5 lẻ ⇒ còn ít nhất một nghiệm thực.`, R`Không chắc có 5 nghiệm thực: ví dụ $X(X^2+1)^2$ chỉ có 1.`) + A(R`có ít nhất một nghiệm thực.`) },
+    m24: { d: S(R`Ứng viên $\frac pq$: $p\mid3$, $q\mid2$ ⇒ $\pm1,\pm3,\pm\frac12,\pm\frac32$ (mục 3.8).`, R`$P(1)=2+1-3=0$ ✔.`, R`Chia: $2X^3+X-3=(X-1)(2X^2+2X+3)$, tam thức có $\Delta'=1-6<0$ ⇒ không còn nghiệm thực.`) + A(R`$1$.`) },
+    m25: { d: S(R`Phân tích: $X^2-1=(X-1)(X+1)$, $X^2-3X+2=(X-1)(X-2)$.`, R`Nhân tử chung bậc cao nhất: $X-1$ (đã đơn hệ).`, R`Hoặc Euclid (mục 3.4): $X^2-1=1\cdot(X^2-3X+2)+(3X-3)$, rồi $X^2-3X+2=(\frac X3-\frac23)(3X-3)$ ⇒ dư khác 0 cuối là $3X-3\sim X-1$.`) + A(R`$X-1$.`) },
+    m26: { kb: ["3.9"], d: S(R`Mẫu $X^2(X+1)$: nghiệm $0$ bội 2, nghiệm $-1$ đơn (mục 3.9, Hệ quả 1, 2).`, R`Nghiệm bội $m$ cần đủ $m$ phân thức $\frac{a_1}{X-c}+\cdots+\frac{a_m}{(X-c)^m}$ ⇒ với $0$: $\frac AX+\frac B{X^2}$.`, R`Nghiệm đơn $-1$: $\frac C{X+1}$.`) + A(R`$\frac AX+\frac B{X^2}+\frac C{X+1}$.`) },
+    m27: { d: M.d12.d },
+    m28: { d: S(R`Horner $1,0,-3,2$ với $c=1$: $1,1,-2\,|\,0$ ⇒ $P=(X-1)(X^2+X-2)$.`, R`Horner $1,1,-2$ với $c=1$: $1,2\,|\,0$ ⇒ $X^2+X-2=(X-1)(X+2)$.`, R`$X+2$ tại $1$: $3\neq0$ ⇒ dừng. Hai lần dư 0 ⇒ bội 2 (mục 3.5).`) + A(R`bội 2.`) },
+    m29: { kb: ["3.6", "3.5"], d: S(R`Bài 13 (giáo trình): với $x^3+px+q=0$, $(x_1-x_2)^2(x_1-x_3)^2(x_2-x_3)^2=-4p^3-27q^2$.`, R`$p=-3$, $q=2$: $-4(-27)-27\cdot4=108-108=0$.`, R`Ý nghĩa: bằng 0 ⇔ có hai nghiệm trùng nhau; thật vậy $x^3-3x+2=(x-1)^2(x+2)$.`) + A(R`$0$.`) },
+    m30: { d: S(R`$p=-6$, $q=9$. Theo mục 3.8: $u^3,v^3$ là nghiệm của $t^2+qt-\frac{p^3}{27}=0$.`, R`$-\frac{p^3}{27}=-\frac{-216}{27}=8$ ⇒ $t^2+9t+8=0$.`, R`$t=-1,\ t=-8$ ⇒ $u=-1$, $v=-2$ ⇒ $x=-3$ (thử: $-27+18+9=0$ ✔).`) + A(R`$t^2+9t+8=0$.`) },
+    m31: { d: S(R`$0$ là nghiệm đơn của $Q=X^3-X$ ⇒ che nhân tử (Bài 18): $A=\frac{P(0)}{Q'(0)}$.`, R`$P(0)=1$; $Q'=3X^2-1$ ⇒ $Q'(0)=-1$.`, R`Hoặc che $X$: $\frac{X^2+1}{X^2-1}$ tại $X=0$ bằng $\frac1{-1}=-1$.`) + A(R`$A=-1$.`) },
+    m32: { kb: ["2.4"], x: X.euler + "<br>" + X.hdt, d: S(R`$\cos^3x=\frac{(e^{ix}+e^{-ix})^3}{8}$.`, R`$(a+b)^3$ với $ab=1$: $e^{3ix}+3e^{ix}+3e^{-ix}+e^{-3ix}=2\cos3x+6\cos x$.`, R`Chia 8: $\frac{2\cos3x+6\cos x}8=\frac{3\cos x+\cos3x}4$.`) + A(R`$\frac{3\cos x+\cos3x}4$.`) },
+
+    /* ===== Đúng / Sai ===== */
+    tf1: { d: S(R`$|z|=\sqrt{1+3}=2$ (mục 2.3).`, R`$\cos\varphi=\frac12,\ \sin\varphi=\frac{\sqrt3}2$ ⇒ $\arg z=\frac\pi3$ (không phải $\frac\pi6$ — đó là góc có $\cos=\frac{\sqrt3}2$).`, R`De Moivre: $z^3=2^3(\cos\pi+i\sin\pi)=-8$.`, R`$z\bar z=|z|^2=4$ (mục 2.2).`) },
+    tf2: { kb: ["1.2", "1.4"], x: X.dongdu, d: S(R`$(\mathbb Z,+)$: K–Đ–N đủ, giao hoán ⇒ nhóm Abel.`, R`$\mathbb Q\setminus\{0\}$: tích hai số khác 0 khác 0 (đóng), nghịch đảo $\frac1x$ ⇒ nhóm.`, R`$\mathbb Z_4$: $[2][2]=[4]=[0]$ ⇒ $[2]$ là ước của không, không khả nghịch ⇒ không là trường.`, R`Trong $\mathbb R$, $1+\cdots+1=n\neq0$ với mọi $n\ge1$ ⇒ $\operatorname{char}\mathbb R=0$.`) },
+    tf3: { kb: ["2.5", "3.6"], d: S(R`$1\neq0$ ⇒ đúng 4 căn bậc 4 (mục 2.5): góc $0,\frac\pi2,\pi,\frac{3\pi}2$ ⇒ $1,i,-1,-i$.`, R`Tổng $1+i-1-i=0$ (hoặc Viète: hệ số $z^3$ bằng 0).`, R`Tích: $1\cdot i\cdot(-1)\cdot(-i)=i\cdot i=-1$; Viète: $(-1)^4\frac{-1}{1}=-1$.`) },
+    tf4: { kb: ["3.5", "3.8"], d: S(R`$P(2)=8-24+30-14=0$ ⇒ $2$ là nghiệm.`, R`Horner $1,-6,15,-14$ với $c=2$: $1,-4,7\,|\,0$ ⇒ $P=(X-2)(X^2-4X+7)$.`, R`$X^2-4X+7$: $\Delta'=4-7=-3<0$ ⇒ không có nghiệm thực ⇒ $P$ chỉ có 1 nghiệm thực.`, R`Nghiệm phức: $X=2\pm\sqrt{-3}=2\pm i\sqrt3$.`) },
+    tf5: { kb: ["3.3", "3.2"], d: S(R`$\deg Q=\deg P-\deg D=4-2=2$ (vì $\deg(QD)=\deg Q+\deg D$).`, R`Chia: $2X^2$ → còn $3X^3+2X^2-5X+6$; $+3X$ → còn $11X^2-8X+6$; $+11$ → còn $25X-5$.`, R`Thương $2X^2+3X+11$ (không phải $2X^2-3X+11$), dư $25X-5$ có bậc $1<2$.`) },
+    tf6: { kb: ["2.4", "2.5"], x: X.csn, d: S(R`De Moivre: $\omega^3=\cos2\pi+i\sin2\pi=1$.`, R`$1+\omega+\omega^2=\frac{1-\omega^3}{1-\omega}=0$ ($\omega\neq1$).`, R`$|\omega|=1$ ⇒ $\omega\bar\omega=1$ ⇒ $\bar\omega=\omega^{-1}=\omega^2$ (vì $\omega\cdot\omega^2=1$).`, R`$2027=3\cdot675+2$ ⇒ $\omega^{2027}=\omega^2\neq\omega$.`) },
+    tf7: { kb: ["3.7"], d: S(R`Mục 3.7 (i): $1+i$ là nghiệm của đa thức thực ⇒ $1-i$ cũng là nghiệm.`, R`$(X-1-i)(X-1+i)=(X-1)^2+1=X^2-2X+2$ ⇒ chia hết.`, R`Bậc 4 mà đã có 2 nghiệm không thực ⇒ tối đa 2 nghiệm thực (kể bội).`, R`$P=(X^2-2X+2)(X-2)(aX+b)$, $a\neq0$ ⇒ có nghiệm thực $2$ và $-\frac ba$ ⇒ ít nhất 2 (kể bội).`) },
+    tf8: { kb: ["3.9"], x: X.daoham, d: S(R`$X(X^2-1)=X(X-1)(X+1)$: 3 nghiệm đơn $0,1,-1$.`, R`Che nhân tử: tại $0$: $\frac{0+1}{(0-1)(0+1)}=-1$; tại $1$: $\frac{2}{1\cdot2}=1$; tại $-1$: $\frac{2}{(-1)(-2)}=1$.`, R`$\deg P=2<3=\deg Q$ ⇒ phần nguyên $A=0$.`) },
+    tf9: { kb: ["2.5"], d: S(R`$(-1)^3=-1$ ⇒ $z=-1$ là nghiệm.`, R`$z^3+1=(z+1)(z^2-z+1)$ ⇒ $z=\frac{1\pm i\sqrt3}2$.`, R`Modul các nghiệm: $\sqrt[3]{|-1|}=1$ ⇒ trên đường tròn đơn vị.`, R`Đa giác đều có tâm tại gốc $O$ (mục 2.5), không phải tại điểm $1$.`) },
+    tf10: { kb: ["3.4", "3.5"], d: S(R`Euclid (dạng 8) cho $\gcd=X^3+1$; kiểm tra bằng phân tích $P=(X^3+1)(X^3-7X+7)$, $Q=(X^3+1)(3X^2-7)$.`, R`$-1$ là nghiệm của $X^3+1$ ⇒ nghiệm chung của $P,Q$.`, R`$X^3+1=(X+1)(X^2-X+1)$, tam thức có $\Delta=-3<0$ ⇒ đúng một nghiệm thực.`, R`Nếu $UP+VQ=1$ thì $X^3+1$ (ước chung) chia hết $1$ — vô lý vì bậc $3>0$.`) },
+    tf11: { kb: ["2.3", "2.4"], d: S(R`Mệnh đề 2.4: $|z_1z_2|=|z_1||z_2|$.`, R`$z_1=1,z_2=-1$: $|z_1+z_2|=0\neq2$ ⇒ sai (chỉ có $\le$ — bất đẳng thức tam giác).`, R`Argument của tích chỉ bằng tổng <b>sai khác $2k\pi$</b>: $z_1=z_2=-1$ cho $\pi+\pi=2\pi$ nhưng $\arg1=0$.`, R`$(a+ib)(a-ib)=a^2+b^2=|z|^2$.`) },
+    tf12: { kb: ["2.4"], x: X.newton + "<br>" + X.euler, d: S(R`$(c+is)^5$, phần thực gồm các số hạng $k$ chẵn: $c^5-\binom52c^3s^2+\binom54cs^4=c^5-10c^3s^2+5cs^4$ ✔.`, R`$\sin^3x=\frac{3\sin x-\sin3x}4$ (dạng 5) ⇒ ý b sai dấu.`, R`$\cos^4x=\frac{(e^{ix}+e^{-ix})^4}{16}=\frac{2\cos4x+8\cos2x+6}{16}=\frac{3+4\cos2x+\cos4x}8$ ✔.`, R`$(c+is)^2=c^2-s^2+2ics$ ⇒ phần ảo $2\sin x\cos x=\sin2x$ ✔.`) },
+
+    /* ===== Trả lời ngắn ===== */
+    s1: { d: S(R`Nhân phân phối: $(1+2i)(3-i)=3-i+6i-2i^2$.`, R`$i^2=-1$ ⇒ $3+5i+2=5+5i$.`) + A(R`Phần ảo $=5$.`) },
+    s2: { d: S(R`Mệnh đề 2.4 (chia modul): $\left|\frac{3+4i}{1-i}\right|=\frac{|3+4i|}{|1-i|}$.`, R`$|3+4i|=5$, $|1-i|=\sqrt2$ ⇒ $\frac5{\sqrt2}=\frac{5\sqrt2}2\approx3{,}5355$.`) + A(R`$\approx3{,}54$.`) },
+    s3: { x: X.hdt, d: S(R`$(1+i)^2=2i$ ⇒ $(1+i)^{10}=(2i)^5=32i^5=32i$.`) + A(R`Phần ảo $=32$.`) },
+    s4: { d: S(R`$1+i\sqrt3=2(\cos\frac\pi3+i\sin\frac\pi3)$.`, R`De Moivre: $32(\cos\frac{5\pi}3+i\sin\frac{5\pi}3)=32(\frac12-i\frac{\sqrt3}2)=16-16\sqrt3i$.`) + A(R`Phần thực $=16$.`) },
+    s5: { kb: ["1.4"], d: S(R`$7$ nguyên tố ⇒ $\mathbb Z_7$ là trường (mục 1.4).`, R`Trong trường, mọi phần tử khác $[0]$ có nghịch đảo: $[1],\dots,[6]$.`) + A(R`$6$.`) },
+    s6: { kb: ["1.4"], x: X.dongdu, d: S(R`Tìm $k$ với $4k\equiv1\pmod7$: $4\cdot1=4$, $4\cdot2=8=7+1$ ✔.`) + A(R`$k=2$.`) },
+    s7: { d: S(R`Chia cho $X+1=X-(-1)$ ⇒ dư $=P(-1)$ (Định lý Bézout, mục 3.5).`, R`$P(-1)=1+2+4+6+8=21$.`) + A(R`$21$.`) },
+    s8: { d: S(R`Horner với $c=3$, hệ số $2,-3,4,-5,6$.`, R`$2$; $\ 2\cdot3-3=3$; $\ 3\cdot3+4=13$; $\ 13\cdot3-5=34$; $\ 34\cdot3+6=108$.`) + A(R`$P(3)=108$.`) },
+    s9: { x: X.csn, d: S(R`Dạng 6: $S=\sum(\omega^{12})^k$ với $\omega^6=1$.`, R`$6\mid12$ ⇒ $\omega^{12}=(\omega^6)^2=1$ ⇒ mỗi số hạng bằng 1.`) + A(R`$6$.`) },
+    s10: { x: X.csn, d: S(R`$q=\omega^4\neq1$ vì $6\nmid4$, và $q^6=1$.`, R`$S=\frac{1-q^6}{1-q}=0$.`) + A(R`$0$.`) },
+    s11: { d: S(R`$p=-6$, $q=9$.`, R`$-4p^3=-4(-216)=864$; $\ 27q^2=27\cdot81=2187$.`, R`$864-2187=-1323$.`) + A(R`$-1323$.`) },
+    s12: { d: S(R`$X^3-3X-2$: $X=-1$ là nghiệm ⇒ $=(X+1)(X^2-X-2)=(X-2)(X+1)^2$.`, R`Tử $3X(X+1)$ ⇒ rút gọn $\frac{3X}{(X-2)(X+1)}$.`, R`Che nhân tử $X-2$, thay $X=2$: $A=\frac{3\cdot2}{2+1}=2$.`) + A(R`$A=2$.`) },
+    s13: { d: S(R`Che nhân tử $X-2$, thay $X=2$ vào phần còn lại: $\frac2{(2-1)(2-3)}$.`, R`$=\frac2{-1}=-2$.`) + A(R`$-2$.`) },
+    s14: { kb: ["2.5", "3.7"], d: S(R`Nghiệm của $X^5-1$: $\cos\frac{2k\pi}5+i\sin\frac{2k\pi}5$, $k=0..4$.`, R`Nghiệm thực ⇔ $\sin\frac{2k\pi}5=0$ ⇔ $k=0$ ⇒ chỉ $X=1$.`) + A(R`$1$.`) },
+    s15: { d: S(R`Modul của thương: $\frac{|1+i\sqrt3|}{|1-i|}=\frac2{\sqrt2}=\sqrt2$.`, R`Mũ 20: $(\sqrt2)^{20}=2^{10}=1024$.`) + A(R`$1024$.`) },
+    s16: { x: X.lg, d: S(R`Góc phần tư III, $\cos\varphi=-\frac12$ ⇒ $\arg=-\frac{2\pi}3$.`, R`Đổi ra độ: $-\frac{2\pi}3\cdot\frac{180^\circ}{\pi}=-120^\circ$.`) + A(R`$-120$.`) },
+    s17: { kb: ["3.6"], d: S(R`Viète (Bài 11): tích $=(-1)^n\frac{a_n}{a_0}$ với $a_0$ là hệ số cao nhất.`, R`$n=3$, $a_0=2$, $a_3=6$: $(-1)^3\frac62=-3$.`) + A(R`$-3$.`) },
+    s18: { d: S(R`Horner với $c=1$: $1,-1,3,-3\,|\,5$ ⇒ $Q=X^3-X^2+3X-3$.`, R`Hệ số của $X^2$ là $-1$.`) + A(R`$-1$.`) },
+    s19: { x: X.hdt, d: S(R`Tử: $(1+2i)^3=-11-2i$, $(1-i)^3=-2-2i$ ⇒ $-9$.`, R`Mẫu: $(3+2i)^3=-9+46i$, $(2+i)^3=2+11i$ ⇒ $-11+35i$.`, R`$\frac{-9}{-11+35i}=\frac{-9(-11-35i)}{121+1225}=\frac{99+315i}{1346}$.`, R`$\frac{99}{1346}\approx0{,}07355$.`) + A(R`$\approx0{,}074$.`) },
+    s20: { d: S(R`Dạng 3: $(1+i)^n+(1-i)^n=2^{\frac n2+1}\cos\frac{n\pi}4$.`, R`$n=6$: $2^4\cos\frac{3\pi}2=16\cdot0=0$.`) + A(R`$0$.`) },
+    s21: { d: S(R`Modul các căn bậc 6 của $-27$: $\sqrt[6]{27}=27^{1/6}=3^{3/6}=3^{1/2}=\sqrt3$.`) + A(R`$k=3$.`) },
+    s22: { d: M.d10.d }
+  };
+  [...C.mcq, ...C.tf, ...C.short].forEach((q) => { const o = Q[q.id]; if (o) Object.assign(q, o); });
+})();

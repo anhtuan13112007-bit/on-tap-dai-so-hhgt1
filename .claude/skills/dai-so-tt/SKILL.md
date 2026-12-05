@@ -13,7 +13,7 @@ Người dùng là sinh viên sư phạm Toán ĐH Đà Lạt, ôn môn **Đại
 ## 0. Nạp bối cảnh (đọc trước khi viết gì)
 
 1. Đọc `README.md` (bảng tiến độ) và [reference.md](reference.md) — **schema dữ liệu bắt buộc**.
-2. Đọc mẫu: `data/c0-content.js`, `data/c0-exercises.js` (đọc lướt đủ để bắt chước giọng văn, độ dài, kiểu mẹo nhớ / bẫy), `bai-giang/chuong0.tex` (khung LaTeX, macro `\vd`, `\loigiai`, môi trường `dn`, `dl`, `meo`, `bay`, `ct`, `dang`).
+2. Đọc mẫu: `data/c0-content.js`, `data/c0-exercises.js`, `data/c0-solutions.js`, `data/c0-solutions-essay.js`, `data/c0-video-1.js` (đọc lướt đủ để bắt chước giọng văn, độ dài, kiểu mẹo nhớ / bẫy), `bai-giang/chuong0.tex` (khung LaTeX, macro `\vd`, `\loigiai`, môi trường `dn`, `dl`, `meo`, `bay`, `ct`, `dang`).
 3. Đọc **toàn bộ** PDF lý thuyết `Chương N.pdf` (dùng Read với `pages`, tối đa 20 trang/lần) và **toàn bộ** `Bài tập 5 chương.pdf` (14 trang) để lấy đúng phần bài tập của chương N (tiêu đề phần: "I. Không gian vector hình học", "II. Ma trận - Hệ phương trình tuyến tính", "III…", "IV…", "V…").
 4. Nếu chưa chắc một công thức, ký hiệu hay hình vẽ trong PDF (chữ mờ, mâu thuẫn): **hỏi người dùng** bằng AskUserQuestion thay vì đoán. Gom các câu hỏi lại, hỏi một lần.
 
@@ -23,7 +23,7 @@ Người dùng là sinh viên sư phạm Toán ĐH Đà Lạt, ôn môn **Đại
 - **Giữ nguyên** đề bài, số liệu, đáp án gốc. Nếu phát hiện giáo trình in sai: KHÔNG tự sửa đề; thêm khối `warn` "Lưu ý về…" trên web + `bay` trong LaTeX, và báo người dùng ở cuối.
 - Viết script kiểm tra vào thư mục scratchpad, không để trong dự án.
 
-## 2. Soạn dữ liệu chương — `data/cN-content.js` và `data/cN-exercises.js`
+## 2. Soạn dữ liệu chương — `cN-content.js`, `cN-exercises.js`, `cN-solutions.js`, `cN-solutions-essay.js`, `cN-video-k.js`
 
 Theo đúng schema trong reference.md. Mục tiêu tối thiểu (tương đương Chương 0):
 
@@ -33,7 +33,9 @@ Theo đúng schema trong reference.md. Mục tiêu tối thiểu (tương đươ
 | `mindmap` | 4–5 nhánh, mỗi nhánh có `t` trỏ tới id mục lý thuyết |
 | `theory` | 6–10 mục; mỗi mục có def/thm/formula + ít nhất 1 `tip` (mẹo nhớ) và `warn` (bẫy) khi hợp lý |
 | `methods` | 10–14 dạng bài (nhận diện, các bước, ví dụ có lời giải, `related` tới bài tự luận) |
-| `videos` | 4–5 video, mỗi video 3–4 cảnh, mỗi cảnh 2–4 bước; `say` là lời đọc tiếng Việt **đọc thành tiếng được** (viết “a cộng i b”, “ma trận A chuyển vị”, không viết ký hiệu LaTeX) |
+| `sections` | **mọi** mục nhỏ của giáo trình (1.1, 1.2, …) → `t` (mục lý thuyết) + `v` (video bài giảng chứa mục đó) |
+| `videos` (file `cN-video-k.js`) | **mỗi mục lớn một video dài 20–60 phút** (xem dưới) |
+| `quickVideos` | 4–5 video ôn nhanh 5–7 phút, mỗi video 3–4 cảnh, mỗi cảnh 2–4 bước |
 | `lab` | 4–6 công cụ tương tác (xem mục 3) |
 | `flashcards` | 25–35 thẻ |
 | `match` | 12–14 cặp, **vế phải không trùng nhau** |
@@ -44,6 +46,22 @@ Theo đúng schema trong reference.md. Mục tiêu tối thiểu (tương đươ
 
 Chuyển bài tự luận gốc thành trắc nghiệm, đúng/sai, trả lời ngắn khi phù hợp, và bổ sung bài mới cùng dạng.
 Mọi `t` của câu hỏi phải trỏ tới một id có thật trong `methods`.
+
+### Video bài giảng dài (yêu cầu của người dùng — bắt buộc)
+
+Mỗi **mục lớn** của chương (ví dụ “1. Các cấu trúc đại số cơ bản”, “2. Trường số phức”) là **một video** trong file `data/cN-video-k.js`, dài **20–60 phút hoặc hơn**, giảng như cho **học sinh lớp 12**. Video gồm phần Mở đầu, rồi với **từng mục nhỏ** (1.1, 1.2, …) đi đúng 5 bước:
+
+1. `hook`: ví dụ quen thuộc ở THPT;
+2. `recall` + `concept`: dẫn tới khái niệm mới, gợi nhớ kiến thức THPT hoặc chương trước có liên quan;
+3. `proof`: chứng minh dễ hiểu, **chỉ khi giáo trình có chứng minh**;
+4. `summary`: tóm tắt cần nhớ;
+5. `practice`: bài luyện tập theo đúng các **dạng bài** (`methods`), giải **chậm, chi tiết** từng bước, có `wait` để học sinh tự làm trước.
+
+Cuối video có phần `recap` tổng ôn toàn bộ. Schema và lớp HTML: reference.md. Mẫu: `data/c0-video-1.js` … `c0-video-3.js`.
+
+### Lời giải chi tiết (yêu cầu của người dùng — bắt buộc cho MỌI lời giải)
+
+Mọi lời giải (ví dụ dạng bài, TN, Đ/S, TLN, tự luận, bài giảng trong video) phải: ghi **rất chi tiết từng bước** và **vì sao**; nêu **mục giáo trình** đã dùng (`kb`); nếu dùng kiến thức **ngoài giáo trình** (THPT, chương khác, mẹo) thì **giải thích rõ** trong `x`. Tự luận có thêm `idea` (hướng suy nghĩ). Ghi trong `cN-solutions.js` và `cN-solutions-essay.js` (schema ở reference.md). Đáp số phải khớp đáp án gốc và đã kiểm bằng SymPy.
 
 Quy ước LaTeX trong chuỗi `R\`...\``: `$...$` inline, `$$...$$` display; dùng `\dfrac` khi cần, vectơ dùng `\vec{u}` (hoặc `\overrightarrow{AB}`); ma trận dùng `\begin{pmatrix}...\end{pmatrix}`. **Không** viết chuỗi `${` (sẽ bị hiểu là nội suy JS) và không dùng dấu backtick trong nội dung.
 
@@ -61,7 +79,7 @@ Nếu cần tiện ích ma trận dùng chung, thêm vào `assets/js/core.js` (v
 
 ## 4. Nối vào web
 
-- `index.html`: thêm 2 thẻ `<script defer src="data/cN-content.js">` và `cN-exercises.js` **giữa** hai dòng chú thích `CHAPTER-DATA` (giữ thứ tự chương).
+- `index.html`: thêm các thẻ `<script defer src="data/cN-....js?v=...">` theo thứ tự content → exercises → solutions → solutions-essay → video-1..k, **giữa** hai dòng chú thích `CHAPTER-DATA` (giữ thứ tự chương). Mỗi lần sửa CSS/JS/data, tăng `?v=` (ví dụ `?v=20270110a`) trên **mọi** thẻ `link`/`script` để điện thoại không dùng bản cũ.
 - `assets/js/app.js`: mảng `COURSE` đã có đủ 6 chương; chỉ sửa `outline` nếu cần cho khớp giáo trình. Không cần sửa router.
 - Sau khi thêm, chạy `node --check` cho mọi file JS đã sửa và chạy kiểm tra dữ liệu bằng node (xem reference.md, mục “Kiểm tra dữ liệu”).
 
@@ -79,11 +97,20 @@ MSYS_NO_PATHCONV=1 NODE_PATH="$S/node_modules" node "<dự án>/.claude/skills/d
 ```
 
 Yêu cầu: `KHÔNG CÓ LỖI JS`, `katex-errors: 0`, `unrendered: []` ở mọi trang. Xem vài ảnh chụp (video, lý thuyết, lab, match, mobile_video) bằng Read để kiểm tra giao diện. Sửa đến khi sạch lỗi.
+
+**Điện thoại (bắt buộc — người dùng học chủ yếu trên điện thoại):**
+
+```bash
+MSYS_NO_PATHCONV=1 NODE_PATH="$S/node_modules" node "<dự án>/.claude/skills/dai-so-tt/scripts/check-mobile.js" "<dự án dạng D:/...>" N "$S/shots-m"
+node "<dự án>/.claude/skills/dai-so-tt/scripts/check-katex.js" N
+```
+
+Yêu cầu: mọi trang `tràn ngang: 0`, `khung cắt công thức: 0`, `.vlist hỏng: 0`, `katex-errors: 0`; check-katex báo `KHÔNG CÓ LỖI KaTeX`. Xem bằng Read ít nhất ảnh `m__c_N_methods.png`, `m__c_N_practice_mcq.png`, `m_video_step.png`: chỉ số, mũ, phân số, căn phải hiện đủ; chữ không bị cắt mép phải.
 Mẹo shell trên máy này: Bash tool làm mất `\\` trong heredoc → viết script sửa file bằng Write rồi chạy; Git Bash đổi `#/c/0` thành đường dẫn → luôn đặt `MSYS_NO_PATHCONV=1`.
 
 ## 7. README và GitHub
 
-1. Cập nhật bảng giữa `<!-- PROGRESS-TABLE -->` … `<!-- /PROGRESS-TABLE -->` trong `README.md`: trạng thái `✅ Hoàn thành` và số lượng thực tế (video, lý thuyết, dạng bài, TN, Đ/S, TLN, tự luận). Cập nhật mục Phòng thí nghiệm nếu có công cụ mới.
+1. Cập nhật bảng giữa `<!-- PROGRESS-TABLE -->` … `<!-- /PROGRESS-TABLE -->` trong `README.md`: trạng thái `✅ Hoàn thành` và số lượng thực tế (video: số bài giảng + thời lượng ước tính từ check-data.js, số video ôn nhanh; lý thuyết, dạng bài, TN, Đ/S, TLN, tự luận). Cập nhật mục Phòng thí nghiệm nếu có công cụ mới.
 2. Commit bằng email của người dùng (đã cấu hình trong repo: `git config user.email` phải là `anhtuan13112007@gmail.com`; nếu khác thì đặt lại bằng `git config user.email anhtuan13112007@gmail.com` — chỉ cấu hình cục bộ cho repo này).
 3. `git add` các file của chương (data, tex, pdf, js/css đã sửa, README) — không add file build LaTeX (.aux/.log/.out/.toc đã có trong .gitignore).
 4. Commit message tiếng Việt, ví dụ `Chương N: <tên chương> — video, lý thuyết, dạng bài, lab, bài tập 4 dạng, bài giảng PDF`, kết thúc bằng dòng attribution theo hướng dẫn hệ thống (Co-Authored-By).
@@ -93,6 +120,6 @@ Mẹo shell trên máy này: Bash tool làm mất `\\` trong heredoc → viết 
 
 - Đã làm chương nào, số lượng từng phần, công cụ tương tác mới.
 - Kết quả kiểm tra (SymPy, trình duyệt, LaTeX — nêu cảnh báo còn lại nếu có).
-- **Những chỗ nghi giáo trình in sai** (đã giữ nguyên đề, thêm lưu ý).
+- **Những chỗ nghi giáo trình in sai** (đã giữ nguyên đề, thêm lưu ý); thêm vào mục “Lỗi in trong giáo trình” của README.
 - Link web + link repo; file đã tạo/sửa.
 - Gợi ý chương tiếp theo: "Gõ `/dai-so-tt` để làm Chương N+1".

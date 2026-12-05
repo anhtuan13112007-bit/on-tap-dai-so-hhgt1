@@ -49,8 +49,8 @@ const CHROMES = [
   // tương tác: phát video tới hết, trả lời 1 câu mỗi loại, nộp đề nhanh, chơi game
   await page.evaluate((c) => (location.hash = `#/c/${c}/video`), ch); await sleep(800);
   await page.click('[data-a="play"]'); await sleep(300);
-  const nsteps = await page.evaluate(() => document.querySelectorAll(".timeline i").length);
-  for (let i = 0; i < nsteps + 1; i++) { await page.click('[data-a="next"]'); await sleep(150); }
+  const nsteps = await page.evaluate((c) => DSTT.flatVideo(DSTT.chapters[c].videos[0]).steps.length, ch);
+  for (let i = 0; i < nsteps + 1; i++) { await page.click('[data-a="next"]'); await sleep(60); }
   await sleep(500);
   console.log("video 1 đánh dấu đã xem:", await page.evaluate((c) => Object.keys(DSTT.S.videos).some((k) => k.startsWith(c + ":")), ch));
 

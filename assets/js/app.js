@@ -24,7 +24,7 @@
   /* ---------- Top bar ---------- */
   D.refreshTop = function () {
     const lv = D.level();
-    $("#chip-xp").innerHTML = `⚡ ${S.xp} XP · Lv${lv.lv}`;
+    $("#chip-xp").innerHTML = `⚡ ${S.xp} XP<span class="lv"> · Lv${lv.lv}</span>`;
     $("#chip-streak").innerHTML = `🔥 ${D.streak()} ngày`;
     const m = Object.keys(S.mistakes).length; $("#nav-mistakes").innerHTML = `Sổ lỗi sai${m ? ` <span class="pill bad">${m}</span>` : ""}`;
   };
@@ -156,19 +156,26 @@
 
   /* ---------- Video ---------- */
   function tabVideo(T, ch, C, sub) {
-    T.innerHTML = `<div class="vlist"></div><div id="pl"></div>
-      <p class="voice-warn hidden">⚠️ Trình duyệt chưa có giọng đọc tiếng Việt nên video sẽ chạy kèm phụ đề, không có tiếng. Cách bật: dùng <b>Microsoft Edge</b> (có sẵn giọng HoaiMy/NamMinh) hoặc <b>Chrome</b> (giọng Google Tiếng Việt). Trên Windows có thể cài thêm: Settings → Time &amp; Language → Speech → Add voices → Tiếng Việt.</p>
-      <p class="muted" style="font-size:13px">Phím tắt: <span class="mono">Space</span> phát/dừng · <span class="mono">← →</span> lùi/tiến một bước. Xem hết video được +30 XP.</p>`;
-    const list = T.querySelector(".vlist"), pl = T.querySelector("#pl");
-    let cur = C.videos.find((v) => v.id === sub) || C.videos[0];
-    const show = () => {
+    const [vid, sec] = (sub || "").split("/");
+    const groups = [["🎓 Bài giảng đầy đủ theo từng mục", C.videos || []], ["⚡ Video ôn nhanh (5–7 phút)", C.quickVideos || []]].filter((g) => g[1].length);
+    const all = groups.flatMap((g) => g[1]);
+    T.innerHTML = `<div id="vgroups"></div><div id="pl"></div>
+      <p class="voice-warn hidden">⚠️ Trình duyệt chưa có giọng đọc tiếng Việt nên video sẽ chạy kèm phụ đề, không có tiếng. Cách bật: máy tính dùng <b>Microsoft Edge</b> (có sẵn giọng HoaiMy/NamMinh) hoặc <b>Chrome</b>; điện thoại Android: Cài đặt → Quản lý chung → Ngôn ngữ → Chuyển văn bản thành giọng nói → chọn <b>Google</b> và tải dữ liệu giọng <b>Tiếng Việt</b>; iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt.</p>
+      <p class="muted" style="font-size:13px">Phím tắt: <span class="mono">Space</span> phát/dừng · <span class="mono">← →</span> lùi/tiến một bước. Bấm vào <b>Mục lục</b> để nhảy tới từng mục nhỏ (1.1, 1.2…). Ở các bước 🏋️ luyện tập, video tự dừng vài giây để em tự làm trước. Xem hết video được +30 XP.</p>`;
+    const vg = T.querySelector("#vgroups"), pl = T.querySelector("#pl");
+    let cur = all.find((v) => v.id === vid) || all[0];
+    const show = (startSec) => {
       D.stopAllAudio();
-      list.innerHTML = C.videos.map((v, i) => `<div class="card vitem ${v === cur ? "active" : ""}" data-v="${v.id}"><div class="vi">${v.icon}</div><div><div style="font-weight:700">Bài ${i + 1}. ${esc(v.title)}</div><div class="muted" style="font-size:12.5px">${v.scenes.length} cảnh · ${v.scenes.reduce((a, s) => a + s.steps.length, 0)} bước</div>${S.videos[ch + ":" + v.id] ? '<div class="seen">✔ đã xem</div>' : ""}</div></div>`).join("");
-      $$("[data-v]", list).forEach((x) => (x.onclick = () => { cur = C.videos.find((v) => v.id === x.dataset.v); history.replaceState(null, "", `#/c/${ch}/video/${cur.id}`); show(); }));
-      pl.innerHTML = ""; D.player(pl, ch, cur, show);
+      vg.innerHTML = groups.map(([name, list]) => `<div class="video-group">${name}</div><div class="video-list">${list.map((v) => {
+        const st = D.videoStats(v);
+        return `<div class="card vitem ${v === cur ? "active" : ""}" data-v="${v.id}"><div class="vi">${v.icon}</div><div style="min-width:0"><div style="font-weight:700">${esc(v.title)}</div><div class="muted" style="font-size:12.5px">${st.parts > 1 ? st.parts + " mục · " : ""}${st.steps} bước · <span class="dur">≈ ${D.fmtMin(st.sec)}</span></div>${S.videos[ch + ":" + v.id] ? '<div class="seen">✔ đã xem</div>' : ""}</div></div>`;
+      }).join("")}</div>`).join("");
+      $$("[data-v]", vg).forEach((x) => (x.onclick = () => { cur = all.find((v) => v.id === x.dataset.v); history.replaceState(null, "", `#/c/${ch}/video/${cur.id}`); show(); pl.scrollIntoView({ behavior: "smooth" }); }));
+      pl.innerHTML = ""; D.player(pl, ch, cur, () => show(), startSec);
       setTimeout(() => T.querySelector(".voice-warn")?.classList.toggle("hidden", D.viVoices().length > 0), 600);
     };
-    show(); onLeave(D.stopAllAudio);
+    show(sec); onLeave(D.stopAllAudio);
+    if (sec) setTimeout(() => pl.scrollIntoView({ behavior: "smooth" }), 200);
   }
 
   /* ---------- Lý thuyết ---------- */
@@ -202,11 +209,13 @@
       C.methods.map((m, i) => `<div class="card method" id="${m.id}"><div class="q-head"><span class="qn">DẠNG ${i + 1}</span><span class="tag">${m.tag}</span></div>
         <h3>${m.title}</h3><div class="muted" style="font-size:14.5px">🔎 <b>Nhận diện:</b> ${m.when}</div>
         <ol>${m.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
-        <div class="example"><b>Ví dụ:</b> ${m.example.q}<div class="hidden ans" style="margin-top:6px">✅ ${m.example.a}</div>
+        <div class="example"><b>Ví dụ:</b> ${m.example.q}<div class="hidden ans" style="margin-top:6px">${m.example.d ? `<div class="detail-body" style="padding:0">${m.example.d}</div>` : "✅ " + m.example.a}${D.kbHTML(ch, { t: m.id })}</div>
         <button class="btn sm reveal-btn">👀 Xem lời giải ví dụ</button></div>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm primary" href="#/c/${ch}/practice/all/${m.id}">🎯 Luyện dạng này</a>
         ${m.related.map((r) => { const e = C.essay.find((x) => x.id === r); return e ? `<a class="btn sm" href="#/c/${ch}/practice/essay/${r}">${esc(e.src)}</a>` : ""; }).join("")}</div></div>`).join("");
-    $$(".reveal-btn", T).forEach((b) => (b.onclick = () => { b.previousElementSibling.classList.remove("hidden"); b.remove(); }));
+    $$(".reveal-btn", T).forEach((b) => (b.onclick = () => { b.previousElementSibling.classList.remove("hidden"); D.math(b.previousElementSibling); b.remove(); }));
+    const g = sessionStorage.getItem("dstt-goto"); sessionStorage.removeItem("dstt-goto");
+    if (g) setTimeout(() => document.getElementById(g)?.scrollIntoView({ behavior: "smooth" }), 100);
   }
 
   /* ---------- Phòng thí nghiệm ---------- */
@@ -272,6 +281,29 @@
   /* =========================================================
      RENDER CÂU HỎI (dùng chung cho luyện tập, sổ lỗi sai, đề thi)
      ========================================================= */
+  /* ---------- Kiến thức sử dụng + lời giải chi tiết ---------- */
+  // C.sections = { "2.2": { title, t: "<id lý thuyết>", v: "<id video>" } }; method.kb = ["2.2", ...]; q.kb ghi đè; q.x / method.x = kiến thức ngoài giáo trình
+  D.kbHTML = function (ch, q) {
+    const C = D.chapters[ch], M = (C.methods || []).find((m) => m.id === q.t) || {};
+    const kb = q.kb || M.kb || [], secs = C.sections || {};
+    const chips = kb.map((k) => {
+      const s = secs[k]; if (!s) return `<span class="kb-chip">${esc(k)}</span>`;
+      return `<span class="kb-chip"><a href="#/c/${ch}/theory" data-open="${s.t}" title="Mở phần lý thuyết">§${k} ${s.title}</a>${s.v ? `<a class="vid" href="#/c/${ch}/video/${s.v}/${k}" title="Xem lại đoạn video bài giảng của mục này">🎬</a>` : ""}</span>`;
+    }).join("");
+    const dang = M.title ? `<div style="margin-top:6px;font-size:13.5px">🧭 Dạng bài: <a href="#/c/${ch}/methods" data-goto="${M.id}"><b>${M.title}</b></a></div>` : "";
+    const x = q.x || M.x;
+    return (chips || dang ? `<div class="kb-box"><div class="kb-h">📚 Kiến thức sử dụng (mục trong giáo trình)</div><div class="kb-list">${chips}</div>${dang}</div>` : "") +
+      (x ? `<div class="x-box"><div class="x-h">🌍 Kiến thức ngoài giáo trình được dùng</div>${x}</div>` : "");
+  };
+  D.detailHTML = function (ch, q, open) {
+    return `<details class="detail" ${open ? "open" : ""}><summary>📖 Lời giải chi tiết &amp; kiến thức sử dụng</summary><div class="detail-body">${q.idea ? `<div class="idea-box"><div class="i-h">🧠 Hướng suy nghĩ</div>${q.idea}</div>` : ""}${q.d || ""}${D.kbHTML(ch, q)}</div></details>`;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-open],[data-goto]"); if (!a) return;
+    if (a.dataset.open) sessionStorage.setItem("dstt-open", a.dataset.open);
+    if (a.dataset.goto) sessionStorage.setItem("dstt-goto", a.dataset.goto);
+  });
+
   const LET = ["A", "B", "C", "D"];
   D.parseAns = (s) => {
     s = String(s).trim().replace(/\s/g, "").replace(",", ".").replace("−", "-");
@@ -294,7 +326,7 @@
     function reveal(i, ev) {
       $$(".opt", el).forEach((x) => { const j = +x.dataset.i; x.disabled = true; if (j === q.a) x.classList.add("correct"); else if (j === i) x.classList.add("wrong"); });
       const ok = i === q.a;
-      el.appendChild(h(`<div class="explain ${ok ? "" : "bad"}">${ok ? "✅ Chính xác!" : `❌ Chưa đúng — đáp án <b>${LET[perm.indexOf(q.a)]}</b>.`} ${q.e}</div>`));
+      el.appendChild(h(`<div class="explain ${ok ? "" : "bad"}">${ok ? "✅ Chính xác!" : `❌ Chưa đúng — đáp án <b>${LET[perm.indexOf(q.a)]}</b>.`} ${q.e}${D.detailHTML(ch, q, true)}</div>`));
       D.math(el.lastChild);
       if (mode !== "review") D.record(ch, q.id, ok, 10, ev);
       onAns && onAns(ok);
@@ -325,7 +357,7 @@
       });
       D.math(el);
       el.querySelector(".chk")?.remove();
-      el.appendChild(h(`<div class="explain ${c === 4 ? "" : "bad"}">Đúng ${c}/4 ý.</div>`));
+      el.appendChild(h(`<div class="explain ${c === 4 ? "" : "bad"}">Đúng ${c}/4 ý.${D.detailHTML(ch, q, true)}</div>`)); D.math(el.lastChild);
       if (mode !== "review") D.record(ch, q.id, c === 4, 20, ev);
       onAns && mode !== "exam" && onAns(c === 4);
       return c;
@@ -349,7 +381,7 @@
       if (!giveup && isNaN(v) && mode !== "exam") { D.toast("⚠️ Đáp số chưa đúng định dạng"); return; }
       el.done = true; inp.disabled = true;
       const ok = !giveup && Math.abs(v - q.ans) <= (q.tol ?? 1e-6);
-      el.appendChild(h(`<div class="explain ${ok ? "" : "bad"}">${ok ? "✅ Chính xác!" : `❌ Đáp án: <b>${String(q.ans).replace(".", ",")}</b>.`} ${q.e}</div>`));
+      el.appendChild(h(`<div class="explain ${ok ? "" : "bad"}">${ok ? "✅ Chính xác!" : `❌ Đáp án: <b>${String(q.ans).replace(".", ",")}</b>.`} ${q.e}${D.detailHTML(ch, q, true)}</div>`));
       D.math(el.lastChild); el.querySelector(".chk")?.remove(); el.querySelector(".giveup")?.remove();
       if (mode !== "review") D.record(ch, q.id, ok, 15, ev);
       onAns && mode !== "exam" && onAns(ok);
@@ -371,7 +403,7 @@
       <div class="q-text">${q.q}</div>
       <details><summary class="muted" style="cursor:pointer;font-size:14px">📝 Nháp bài làm (tự lưu trên máy)</summary><textarea class="wfull" rows="5" style="width:100%;margin-top:6px" placeholder="Viết các bước giải của bạn ở đây...">${esc(localStorage.getItem(notesKey) || "")}</textarea></details>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm hint">💡 Gợi ý (${q.hints.length})</button><button class="btn sm violet showsol">📖 Xem lời giải</button></div>
-      <ul class="hint-list"></ul><div class="sol hidden">${q.sol}</div>
+      <ul class="hint-list"></ul><div class="sol hidden">${q.idea ? `<div class="idea-box"><div class="i-h">🧠 Hướng suy nghĩ</div>${q.idea}</div>` : ""}${q.sol}${D.kbHTML(ch, q)}</div>
       <div class="self-grade hidden"><span class="muted" style="font-size:13.5px">Tự đánh giá:</span><button class="btn sm green" data-g="ok">✅ Mình làm được</button><button class="btn sm" data-g="review">🔁 Cần ôn lại</button></div></div>`);
     let hi = 0;
     el.querySelector("textarea").addEventListener("input", (e) => localStorage.setItem(notesKey, e.target.value));

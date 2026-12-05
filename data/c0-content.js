@@ -14,6 +14,27 @@
     color: "#22d3ee",
     sourcePdf: "Chương 0.pdf",
     lecturePdf: "bai-giang/chuong0.pdf",
+    /* Các mục nhỏ của giáo trình: tên, id mục lý thuyết (t) và id video bài giảng (v) — dùng cho khung “Kiến thức sử dụng” */
+    sections: {
+      "1.1": { title: "Phép toán hai ngôi", t: "t1", v: "bg1" },
+      "1.2": { title: "Nhóm", t: "t1", v: "bg1" },
+      "1.3": { title: "Vành", t: "t1", v: "bg1" },
+      "1.4": { title: "Trường, đặc số", t: "t1", v: "bg1" },
+      "2.1": { title: "Số phức: định nghĩa", t: "t2", v: "bg2" },
+      "2.2": { title: "Các phép toán, liên hợp, phép chia", t: "t2", v: "bg2" },
+      "2.3": { title: "Biểu diễn số phức: modul, argument", t: "t3", v: "bg2" },
+      "2.4": { title: "Nhân dạng lượng giác, công thức de Moivre", t: "t3", v: "bg2" },
+      "2.5": { title: "Căn bậc n của số phức", t: "t4", v: "bg2" },
+      "3.1": { title: "Đa thức: định nghĩa, bậc", t: "t5", v: "bg3" },
+      "3.2": { title: "Các phép toán trên đa thức", t: "t5", v: "bg3" },
+      "3.3": { title: "Phép chia Euclid", t: "t5", v: "bg3" },
+      "3.4": { title: "Ước chung lớn nhất, đẳng thức Bézout", t: "t6", v: "bg3" },
+      "3.5": { title: "Nghiệm, Horner, định lý Bézout, nghiệm bội", t: "t7", v: "bg3" },
+      "3.6": { title: "Đa thức trên trường phức (ĐL cơ bản, Viète)", t: "t8", v: "bg3" },
+      "3.7": { title: "Đa thức trên trường thực", t: "t8", v: "bg3" },
+      "3.8": { title: "Giải phương trình bằng căn thức, nghiệm hữu tỉ", t: "t9", v: "bg3" },
+      "3.9": { title: "Phân thức, phân tích thành phân thức đơn giản", t: "t10", v: "bg3" }
+    },
     goals: [
       R`Phân biệt được <b>nhóm, vành, trường</b>; kiểm tra một cấu trúc có phải nhóm/vành/trường không; tính <b>đặc số</b>.`,
       R`Thành thạo số phức ở 3 dạng: <b>đại số</b> $a+ib$, <b>hình học</b> $(a,b)$, <b>lượng giác</b> $r(\cos\varphi+i\sin\varphi)$.`,
@@ -151,7 +172,7 @@
           { type: "formula", title: "Bậc 2 trên ℂ", html: R`$ax^2+bx+c=0$: tìm $r$ là <b>một căn bậc hai</b> của $\Delta=b^2-4ac$ (có thể là số phức). Nghiệm $x=\dfrac{-b\pm r}{2a}$.` },
           { type: "formula", title: "Bậc 3: Cardano", html: R`Chia cho $a$, đặt $x=X-\dfrac{b}{3a}$ đưa về $X^3+pX+q=0$. Đặt $X=u+v$ với $uv=-\dfrac p3$: $$u^3+v^3=-q,\quad u^3v^3=-\frac{p^3}{27}\ \Rightarrow\ u^3,v^3 \text{ là nghiệm của } t^2+qt-\frac{p^3}{27}=0.$$ $$x=-\frac{b}{3a}+\sqrt[3]{-\frac q2+\sqrt{\frac{q^2}4+\frac{p^3}{27}}}+\sqrt[3]{-\frac q2-\sqrt{\frac{q^2}4+\frac{p^3}{27}}}$$ Ba nghiệm: $u_0+v_0,\ ju_0+j^2v_0,\ j^2u_0+jv_0$ với $j=\cos\frac{2\pi}3+i\sin\frac{2\pi}3$, chọn $u_0v_0=-\frac p3$.` },
           { type: "warn", title: "Thực hành", html: R`Công thức Cardano có thể cho biểu thức “khó chịu” dù nghiệm đẹp: $x^3-21x+20=0$ có nghiệm $1,4,-5$ nhưng Cardano cho $\sqrt[3]{-10+i\sqrt{243}}+\sqrt[3]{-10-i\sqrt{243}}$. ⇒ <b>Luôn thử nghiệm hữu tỉ trước!</b>` },
-          { type: "formula", title: "Bậc 4: Ferrari", html: R`Đưa về $X^4+pX^2+qX+r=0$ (đặt $x=X-\frac b{4a}$). Phân tích $(X^2+\alpha X+\beta)(X^2-\alpha X+\gamma)$: $\beta+\gamma=p+\alpha^2$, $\beta\gamma=r$, $\gamma-\beta=\dfrac q\alpha$ ⇒ $\alpha^2$ là nghiệm của phương trình bậc 3 $\alpha^2(p+\alpha^2)^2-4r\alpha^2-q^2=0$.` },
+          { type: "formula", title: "Bậc 4: Ferrari", html: R`Đưa về $X^4+pX^2+qX+r=0$ (đặt $x=X-\frac b{4a}$). Phân tích $(X^2+\alpha X+\beta)(X^2-\alpha X+\gamma)$: $\beta+\gamma=p+\alpha^2$, $\beta\gamma=r$, $\gamma-\beta=\dfrac q\alpha$ ⇒ $\alpha^2$ là nghiệm của phương trình bậc 3 $\alpha^2(p+\alpha^2)^2-4r\alpha^2-q^2=0$. <br><span class="muted">(Giáo trình trang 11 in số hạng cuối là $-q$; tính lại từ $(\beta+\gamma)^2-(\gamma-\beta)^2=4\beta\gamma$ thì đúng là $-q^2$.)</span>` },
           { type: "note", title: "Bậc ≥ 5", html: R`Abel (1802–1829): không có công thức nghiệm tổng quát bằng căn thức cho bậc $\ge5$. Galois (1811–1832) dùng lý thuyết nhóm đưa ra tiêu chuẩn. Ví dụ $x^5-x-1=0$ không giải được bằng căn thức.` },
           { type: "thm", title: "Nghiệm hữu tỉ của đa thức hệ số nguyên", html: R`$P=a_0+a_1X+\cdots+a_nX^n\in\mathbb Z[X]$. Nếu $\dfrac pq$ ($\gcd(p,q)=1$) là nghiệm thì <b>$p\mid a_0$</b> (hệ số tự do) và <b>$q\mid a_n$</b> (hệ số cao nhất).` },
           { type: "tip", title: "Quy trình 3 bước", html: R`① Liệt kê ứng viên $\pm\frac{\text{ước } a_0}{\text{ước } a_n}$ ② Thử bằng Horner (nhanh!) ③ Gặp nghiệm thì chia ra, hạ bậc rồi giải tiếp.` }
@@ -243,8 +264,11 @@
         related: ["x1", "x2"] }
     ],
 
-    /* ---------- VIDEO BÀI GIẢNG (slide + giọng đọc) ---------- */
-    videos: [
+    /* ---------- VIDEO BÀI GIẢNG ----------
+       videos: bài giảng dài theo từng mục giáo trình — nạp từ data/c0-video-1.js, c0-video-2.js, c0-video-3.js
+       quickVideos: video ôn nhanh 5–7 phút */
+    videos: [],
+    quickVideos: [
       {
         id: "v1", title: "Nhóm – Vành – Trường trong 6 phút", icon: "🧱",
         scenes: [

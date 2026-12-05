@@ -17,7 +17,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 <!-- PROGRESS-TABLE: skill dai-so-tt tự cập nhật bảng này -->
 | Chương | Nội dung | Trạng thái | Video | Lý thuyết | Dạng bài | TN | Đ/S | TLN | Tự luận |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | Kiến thức chuẩn bị (Nhóm – Vành – Trường, Số phức, Đa thức) | ✅ Hoàn thành | 5 | 10 | 14 | 32 | 12 | 22 | 30 |
+| 0 | Kiến thức chuẩn bị (Nhóm – Vành – Trường, Số phức, Đa thức) | ✅ Hoàn thành | 3 bài giảng (≈ 34 + 41 + 52 phút) + 5 ôn nhanh | 10 | 14 | 32 | 12 | 22 | 30 |
 | 1 | Không gian vector hình học | ⏳ Chưa làm | | | | | | | |
 | 2 | Ma trận – Phương pháp khử Gauss | ⏳ Chưa làm | | | | | | | |
 | 3 | Không gian vector | ⏳ Chưa làm | | | | | | | |
@@ -29,13 +29,15 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 
 | Mục | Nội dung |
 |---|---|
-| 🎬 Video bài giảng | Slide hiện dần từng bước, giọng đọc tiếng Việt (Web Speech API), phụ đề, chỉnh tốc độ, phím tắt Space và ← → |
+| 🎬 Video bài giảng | **Mỗi mục lớn của chương một video dài 20–60 phút.** Với từng mục nhỏ (1.1, 1.2, …): ví dụ quen thuộc ở THPT → khái niệm mới (nhắc lại kiến thức cũ) → chứng minh dễ hiểu (chỉ khi giáo trình có chứng minh) → tóm tắt → bài luyện tập theo đúng dạng bài, giải chậm từng bước; cuối video tổng ôn. Có mục lục bấm nhảy tới từng mục, thanh tiến độ, nhớ vị trí đang xem, giọng đọc tiếng Việt, phụ đề, chỉnh tốc độ, toàn màn hình. Kèm 5 video ôn nhanh 5–7 phút |
 | 📘 Lý thuyết tóm tắt | Định nghĩa, định lý, công thức, **mẹo nhớ**, **bẫy hay gặp**; nút “Đã nắm vững” |
 | 🧭 Dạng bài | Mỗi dạng gồm: nhận diện → các bước giải → ví dụ mẫu → luyện đúng dạng đó |
 | 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano) |
 | 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
-| 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước và lời giải chi tiết |
+| 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước |
+| 📖 Lời giải chi tiết | **Mọi câu** đều có: 🧠 hướng suy nghĩ → lời giải đánh số từng bước kèm *vì sao* → đáp số; khung **“Kiến thức sử dụng”** ghi rõ mục giáo trình (bấm để mở lý thuyết hoặc nhảy tới đúng đoạn video); khung **“Kiến thức ngoài giáo trình”** giải thích kỹ phần dùng từ THPT (hằng đẳng thức, nhị thức Newton, cấp số nhân, đạo hàm, Viète…) |
 | ⚡ Mini game | Thử thách 60 giây (câu hỏi sinh ngẫu nhiên), Ghép cặp, Đúng/Sai siêu tốc |
+| 📱 Điện thoại | Giao diện kiểm tra tự động ở màn hình 360 px: không tràn ngang, không cắt chữ hay công thức |
 | ⏱️ Đề kiểm tra | Đề tính giờ theo cấu trúc THPT 2025, chấm điểm tự động |
 | 📒 Sổ lỗi sai · 🏆 Thành tích | Câu sai được ghi lại để luyện lại; XP, cấp độ, chuỗi ngày học, huy hiệu; xuất/nhập file tiến độ |
 | 📄 Tài liệu PDF | Bài giảng tóm tắt soạn bằng LaTeX (`bai-giang/chuongN.pdf`), kèm giáo trình gốc |
@@ -90,6 +92,13 @@ Khi CLI hỏi *“In which directory is your code located?”*, giữ `./`. Khi 
 - Gói Hobby (miễn phí) của Vercel đủ dùng cho web này.
 - Web đồng thời vẫn chạy trên GitHub Pages. Hai bản dùng chung mã nguồn trên GitHub.
 
+## ⚠️ Lỗi in trong giáo trình đã ghi chú trên web
+
+- Trang 5: $\arg(\sqrt3-i)$ in là $-\pi/3$, đúng là $-\pi/6$.
+- Đẳng thức Bézout (mục 3.4): in $V\cdot P_2$, đúng là $V\cdot P_1$.
+- Phương pháp Ferrari (trang 11): in $-q$, đúng là $-q^2$.
+- Bài 16c không có nghiệm hữu tỉ (đề giữ nguyên).
+
 ## 🤖 Làm tiếp các chương bằng Claude Code
 
 Trong thư mục dự án có skill **`dai-so-tt`** (`.claude/skills/dai-so-tt/`). Mở Terminal tại thư mục này, chạy `claude` rồi gõ:
@@ -111,8 +120,11 @@ assets/js/core.js          lưu tiến độ, XP, huy hiệu, phân số BigInt,
 assets/js/widgets.js       công cụ tương tác (Phòng thí nghiệm, hình trong video)
 assets/js/video.js         trình phát video bài giảng
 assets/js/app.js           các trang và chức năng
-data/cN-content.js         Chương N: lý thuyết, dạng bài, video, flashcard, lab, ghép cặp
+data/cN-content.js         Chương N: lý thuyết, dạng bài, bảng mục `sections`, video ôn nhanh, flashcard, lab, ghép cặp
 data/cN-exercises.js       Chương N: ngân hàng câu hỏi (mcq, tf, short, essay)
+data/cN-solutions.js       Chương N: lời giải chi tiết dạng bài / TN / Đ-S / TLN + mục kiến thức
+data/cN-solutions-essay.js Chương N: lời giải chi tiết bài tự luận (hướng suy nghĩ, từng bước)
+data/cN-video-k.js         Chương N: video bài giảng dài cho mục lớn thứ k
 bai-giang/chuongN.tex/pdf  bài giảng LaTeX (biên dịch bằng XeLaTeX, chạy 2 lần)
 .claude/skills/dai-so-tt/  skill Claude Code để làm tiếp các chương
 ```
