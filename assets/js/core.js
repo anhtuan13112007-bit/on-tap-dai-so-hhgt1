@@ -105,8 +105,8 @@
   D.BADGES = [
     { id: "start", ico: "🚀", name: "Khởi động", desc: "Nhận những điểm XP đầu tiên", test: () => S.xp > 0 },
     { id: "video1", ico: "🎬", name: "Khán giả chăm chú", desc: "Xem hết 1 video bài giảng", test: () => Object.keys(S.videos).length >= 1 },
-    { id: "videoAll", ico: "🍿", name: "Cày phim học thuật", desc: "Xem hết mọi video của Chương 0", test: () => (D.chapters[0]?.videos || []).every((v) => S.videos["0:" + v.id]) },
-    { id: "theory", ico: "📘", name: "Mọt sách", desc: "Đánh dấu đã học mọi mục lý thuyết Chương 0", test: () => (D.chapters[0]?.theory || []).every((t) => S.theory["0:" + t.id]) },
+    { id: "videoAll", ico: "🍿", name: "Cày phim học thuật", desc: "Xem hết mọi video của một chương", test: () => Object.entries(D.chapters).some(([ch, C]) => C.videos && C.videos.every((v) => S.videos[ch + ":" + v.id])) },
+    { id: "theory", ico: "📘", name: "Mọt sách", desc: "Đánh dấu đã học mọi mục lý thuyết của một chương", test: () => Object.entries(D.chapters).some(([ch, C]) => C.theory && C.theory.every((t) => S.theory[ch + ":" + t.id])) },
     { id: "q10", ico: "🎯", name: "Xạ thủ", desc: "Làm đúng 10 câu hỏi", test: () => Object.values(S.q).filter((r) => r.ok).length >= 10 },
     { id: "q40", ico: "🏹", name: "Bách phát bách trúng", desc: "Làm đúng 40 câu hỏi", test: () => Object.values(S.q).filter((r) => r.ok).length >= 40 },
     { id: "essay5", ico: "✍️", name: "Cây bút tự luận", desc: "Tự chấm “làm được” 5 bài tự luận", test: () => Object.values(S.essays).filter((v) => v === "ok").length >= 5 },

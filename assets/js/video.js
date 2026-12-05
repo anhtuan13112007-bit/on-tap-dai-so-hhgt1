@@ -15,7 +15,7 @@
     let idx = -1, playing = false, rate = 1, timer = null, token = 0, muted = false, voiceName = localStorage.getItem("dstt-voice") || "";
 
     const el = h(`<div class="player">
-      <div class="stage"><div class="scene-title"></div><div class="wm">ĐSTT·Lab — ${D.esc(video.title)}</div><div class="frags"></div></div>
+      <div class="stage"><div class="scene-title"></div><div class="wm">AT ĐSTT — ${D.esc(video.title)}</div><div class="frags"></div></div>
       <div class="subtitle"><span class="spk">💬</span><span class="sub">Nhấn ▶ để bắt đầu bài giảng.</span></div>
       <div class="controls">
         <button class="btn sm" data-a="prev" title="Bước trước (←)">⏮</button>
@@ -54,9 +54,11 @@
           frags.appendChild(f);
           f.querySelectorAll("[data-widget]").forEach((w) => {
             const t = w.dataset.widget;
-            const o = { dark: true, mini: true, a: +w.dataset.a, b: +w.dataset.b, n: +w.dataset.n || 3, R: 2, S: 60 };
+            // mọi thuộc tính data-* (trừ data-widget) được chuyển thành tùy chọn; số thì đổi sang Number
+            const o = { dark: true, mini: true, R: 2, S: 60, n: 3 };
+            for (const [k, v] of Object.entries(w.dataset)) if (k !== "widget") o[k] = v !== "" && !isNaN(+v) ? +v : v;
             w.style.cssText = "max-width:240px;margin:0 auto";
-            if (t === "plane") D.widgets.plane(w, o); else if (t === "roots") D.widgets.roots(w, o);
+            if (D.widgets[t]) D.widgets[t](w, o);
           });
         }
       });

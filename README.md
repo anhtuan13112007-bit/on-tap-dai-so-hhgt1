@@ -1,42 +1,121 @@
-# ĐSTT·Lab — Ôn tập Đại số & Hình học giải tích 1
+<p align="center">
+  <img src="assets/img/at-dstt-light.svg#gh-light-mode-only" alt="AT ĐSTT" height="64">
+  <img src="assets/img/at-dstt-dark.svg#gh-dark-mode-only" alt="AT ĐSTT" height="64">
+</p>
 
-Web ôn tập môn **Đại số và Hình học giải tích 1 (TN1105)**, Trường Đại học Đà Lạt. Nội dung được tóm tắt theo giáo trình của Tạ Lê Lợi.
+<p align="center"><b>Web ôn tập Đại số &amp; Hình học giải tích 1 (TN1105), Trường Đại học Đà Lạt</b><br>
+Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý thuyết · Flashcard · Trắc nghiệm · Đúng/Sai · Trả lời ngắn · Tự luận</p>
 
-## Tính năng (Chương 0 đã hoàn thành)
+<p align="center">
+  🌐 <a href="https://anhtuan13112007-bit.github.io/on-tap-dai-so-hhgt1/">Xem web trên GitHub Pages</a>
+</p>
+
+---
+
+## 📚 Tiến độ các chương
+
+<!-- PROGRESS-TABLE: skill dai-so-tt tự cập nhật bảng này -->
+| Chương | Nội dung | Trạng thái | Video | Lý thuyết | Dạng bài | TN | Đ/S | TLN | Tự luận |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | Kiến thức chuẩn bị (Nhóm – Vành – Trường, Số phức, Đa thức) | ✅ Hoàn thành | 5 | 10 | 14 | 32 | 12 | 22 | 30 |
+| 1 | Không gian vector hình học | ⏳ Chưa làm | | | | | | | |
+| 2 | Ma trận – Phương pháp khử Gauss | ⏳ Chưa làm | | | | | | | |
+| 3 | Không gian vector | ⏳ Chưa làm | | | | | | | |
+| 4 | Ánh xạ tuyến tính | ⏳ Chưa làm | | | | | | | |
+| 5 | Định thức | ⏳ Chưa làm | | | | | | | |
+<!-- /PROGRESS-TABLE -->
+
+## ✨ Tính năng mỗi chương
 
 | Mục | Nội dung |
 |---|---|
-| 🎬 Video bài giảng | 5 bài; slide động, giọng đọc tiếng Việt (Web Speech API), phụ đề, chỉnh tốc độ, phím tắt |
-| 📘 Lý thuyết tóm tắt | 10 mục: định nghĩa, định lý, công thức, **mẹo nhớ**, **bẫy hay gặp** |
-| 🧭 Dạng bài | 14 dạng; mỗi dạng có cách nhận diện, các bước giải, ví dụ mẫu |
-| 🧪 Phòng thí nghiệm | Mặt phẳng phức, căn bậc n, chia đa thức/Horner, Euclid mở rộng (UCLN + Bézout), nghiệm hữu tỉ, Cardano |
-| 🃏 Flashcard | 33 thẻ, hộp Leitner (lặp lại ngắt quãng) |
-| 🎯 Luyện tập 4 dạng | 32 trắc nghiệm · 12 đúng/sai · 22 trả lời ngắn · 30 tự luận có gợi ý và lời giải |
+| 🎬 Video bài giảng | Slide hiện dần từng bước, giọng đọc tiếng Việt (Web Speech API), phụ đề, chỉnh tốc độ, phím tắt Space và ← → |
+| 📘 Lý thuyết tóm tắt | Định nghĩa, định lý, công thức, **mẹo nhớ**, **bẫy hay gặp**; nút “Đã nắm vững” |
+| 🧭 Dạng bài | Mỗi dạng gồm: nhận diện → các bước giải → ví dụ mẫu → luyện đúng dạng đó |
+| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano) |
+| 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
+| 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước và lời giải chi tiết |
 | ⚡ Mini game | Thử thách 60 giây (câu hỏi sinh ngẫu nhiên), Ghép cặp, Đúng/Sai siêu tốc |
 | ⏱️ Đề kiểm tra | Đề tính giờ theo cấu trúc THPT 2025, chấm điểm tự động |
-| 📒 Sổ lỗi sai · 🏆 Thành tích | Câu làm sai được ghi lại để luyện lại; XP, cấp độ, chuỗi ngày học, 17 huy hiệu |
-| 📄 PDF | Bài giảng tóm tắt soạn bằng LaTeX (`bai-giang/chuong0.pdf`), kèm giáo trình gốc |
+| 📒 Sổ lỗi sai · 🏆 Thành tích | Câu sai được ghi lại để luyện lại; XP, cấp độ, chuỗi ngày học, huy hiệu; xuất/nhập file tiến độ |
+| 📄 Tài liệu PDF | Bài giảng tóm tắt soạn bằng LaTeX (`bai-giang/chuongN.pdf`), kèm giáo trình gốc |
 
-## Chạy trên máy
+## 💻 Chạy trên máy
 
-Mở file `index.html` bằng Microsoft Edge hoặc Chrome. Không cần cài đặt hay kết nối mạng, vì KaTeX đã có sẵn trong thư mục `vendor/`.
+Mở `index.html` bằng **Microsoft Edge** hoặc **Chrome**. Không cần cài đặt hay kết nối mạng, vì KaTeX đã có sẵn trong `vendor/`.
 
-> Giọng đọc tiếng Việt: Edge có sẵn giọng HoaiMy/NamMinh, Chrome có giọng Google Tiếng Việt. Nếu trình duyệt không có giọng tiếng Việt, video vẫn chạy với phụ đề.
+> **Giọng đọc tiếng Việt:** Edge có sẵn giọng *HoaiMy / NamMinh*, Chrome có *Google Tiếng Việt*. Trên Windows có thể cài thêm: *Settings → Time & Language → Speech → Add voices → Tiếng Việt*. Nếu không có giọng, video vẫn chạy với phụ đề.
 
-Tiến độ học được lưu trong trình duyệt (localStorage). Vào **Thành tích**, chọn **Xuất file tiến độ** để chuyển tiến độ sang máy khác.
+Tiến độ học lưu trong trình duyệt (localStorage). Muốn chuyển sang máy khác thì vào **Thành tích → Xuất file tiến độ**, rồi nhập file đó ở máy mới.
 
-## Cấu trúc
+## 🚀 Đưa web lên Vercel
+
+Web là trang tĩnh (HTML/CSS/JS thuần), **không cần bước build**. Có 2 cách:
+
+### Cách 1 — Qua giao diện Vercel (dễ nhất, tự cập nhật mỗi lần push)
+
+1. Vào <https://vercel.com>, chọn **Sign Up / Log in → Continue with GitHub**, đăng nhập bằng tài khoản GitHub chứa repo này.
+2. Ở trang Dashboard bấm **Add New… → Project**.
+3. Trong mục *Import Git Repository*, tìm repo **`on-tap-dai-so-hhgt1`** và bấm **Import**. Nếu không thấy repo, bấm *Adjust GitHub App Permissions* để cấp quyền cho Vercel đọc repo.
+4. Ở màn hình *Configure Project*:
+   - **Project Name:** `at-dstt` (link web sẽ là `https://at-dstt.vercel.app`; nếu tên đã có người dùng thì đổi tên khác).
+   - **Framework Preset:** `Other`.
+   - **Root Directory:** `./` (giữ nguyên).
+   - **Build and Output Settings:** để trống *Build Command*; *Output Directory* để trống hoặc ghi `.`.
+5. Bấm **Deploy** và chờ khoảng 30 giây. Vercel sẽ hiện link web.
+6. Từ nay, mỗi lần `git push` lên nhánh `main`, Vercel **tự động deploy lại**. Không cần làm lại các bước trên.
+
+> Đổi tên miền: **Project → Settings → Domains**, gõ tên muốn dùng (ví dụ `at-dstt.vercel.app` hoặc tên miền riêng).
+
+### Cách 2 — Dùng Vercel CLI từ Terminal
+
+```bash
+# cài một lần (cần Node.js)
+npm i -g vercel
+
+# đăng nhập (mở trình duyệt để xác nhận)
+vercel login
+
+# trong thư mục dự án
+cd "D:\WEB VIBE CODE HỌC TẬP\WEB ĐSTT"
+vercel            # deploy bản xem thử (preview); lần đầu sẽ hỏi tên project → gõ at-dstt
+vercel --prod     # deploy bản chính thức
+```
+
+Khi CLI hỏi *“In which directory is your code located?”*, giữ `./`. Khi hỏi *build command*, chọn **không** sửa (No override).
+
+### Lưu ý khi deploy
+
+- Tên file có dấu tiếng Việt và dấu cách (ví dụ `Chương 0.pdf`) vẫn chạy bình thường, vì web đã mã hóa đường dẫn khi tạo link.
+- Gói Hobby (miễn phí) của Vercel đủ dùng cho web này.
+- Web đồng thời vẫn chạy trên GitHub Pages. Hai bản dùng chung mã nguồn trên GitHub.
+
+## 🤖 Làm tiếp các chương bằng Claude Code
+
+Trong thư mục dự án có skill **`dai-so-tt`** (`.claude/skills/dai-so-tt/`). Mở Terminal tại thư mục này, chạy `claude` rồi gõ:
 
 ```
-index.html              trang chính (SPA, điều hướng bằng #hash)
-assets/css/style.css    giao diện tối/sáng
-assets/js/core.js       lưu tiến độ, XP, huy hiệu, phân số BigInt, đa thức, số phức
-assets/js/widgets.js    các công cụ tương tác
-assets/js/video.js      trình phát video bài giảng
-assets/js/app.js        các trang và chức năng
-data/c0-content.js      Chương 0: lý thuyết, dạng bài, video, flashcard
-data/c0-exercises.js    Chương 0: ngân hàng câu hỏi
-bai-giang/chuong0.tex   bài giảng LaTeX (biên dịch bằng XeLaTeX 2 lần)
+/dai-so-tt          # tự làm chương tiếp theo chưa hoàn thành
+/dai-so-tt 3        # làm (hoặc làm lại) Chương 3
 ```
 
-Để thêm chương mới, tạo `data/cN-content.js` và `data/cN-exercises.js` theo cùng cấu trúc, rồi khai báo trong `index.html`.
+Skill sẽ đọc PDF chương và phần bài tập tương ứng, soạn video, lý thuyết, dạng bài, công cụ tương tác, flashcard và bài tập 4 dạng. Sau đó nó biên dịch bài giảng LaTeX, chạy thử web, cập nhật bảng tiến độ trong README, rồi commit và push lên GitHub.
+
+## 🗂️ Cấu trúc
+
+```
+index.html                 trang chính (SPA, điều hướng bằng #hash)
+assets/css/style.css       giao diện tối/sáng
+assets/img/                logo AT ĐSTT (sáng/tối), favicon
+assets/js/core.js          lưu tiến độ, XP, huy hiệu, phân số BigInt, đa thức, số phức
+assets/js/widgets.js       công cụ tương tác (Phòng thí nghiệm, hình trong video)
+assets/js/video.js         trình phát video bài giảng
+assets/js/app.js           các trang và chức năng
+data/cN-content.js         Chương N: lý thuyết, dạng bài, video, flashcard, lab, ghép cặp
+data/cN-exercises.js       Chương N: ngân hàng câu hỏi (mcq, tf, short, essay)
+bai-giang/chuongN.tex/pdf  bài giảng LaTeX (biên dịch bằng XeLaTeX, chạy 2 lần)
+.claude/skills/dai-so-tt/  skill Claude Code để làm tiếp các chương
+```
+
+---
+<sub>Làm cho mục đích học tập cá nhân. Giáo trình gốc thuộc về tác giả Tạ Lê Lợi, ĐH Đà Lạt.</sub>

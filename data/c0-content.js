@@ -27,13 +27,23 @@
     mindmap: {
       center: "Chương 0",
       branches: [
-        { name: "Cấu trúc đại số", color: "#a78bfa", items: ["Phép toán hai ngôi", "Nhóm (G1–G4)", "Vành (R1–R3)", "Trường (F1–F9)", "Đặc số char(K)"] },
-        { name: "Số phức", color: "#22d3ee", items: ["Dạng đại số a+ib", "Liên hợp, chia", "Modul & Argument", "De Moivre", "Căn bậc n"] },
-        { name: "Đa thức", color: "#34d399", items: ["Chia Euclid", "UCLN & Bézout", "Horner", "Nghiệm bội", "ĐL cơ bản đại số"] },
-        { name: "Phương trình", color: "#fbbf24", items: ["Bậc 2: Δ", "Bậc 3: Cardano", "Bậc 4: Ferrari", "Nghiệm hữu tỉ p/q", "Abel–Galois (bậc ≥ 5)"] },
-        { name: "Phân thức", color: "#f472b6", items: ["Phần nguyên A(X)", "Trên ℂ: a/(X−c)^j", "Trên ℝ: (bX+c)/(X²+pX+q)^j", "Hệ số bất định", "A = P(a)/Q'(a)"] }
+        { name: "Cấu trúc đại số", t: "t1", color: "#a78bfa", items: ["Phép toán hai ngôi", "Nhóm (G1–G4)", "Vành (R1–R3)", "Trường (F1–F9)", "Đặc số char(K)"] },
+        { name: "Số phức", t: "t2", color: "#22d3ee", items: ["Dạng đại số a+ib", "Liên hợp, chia", "Modul & Argument", "De Moivre", "Căn bậc n"] },
+        { name: "Đa thức", t: "t5", color: "#34d399", items: ["Chia Euclid", "UCLN & Bézout", "Horner", "Nghiệm bội", "ĐL cơ bản đại số"] },
+        { name: "Phương trình", t: "t9", color: "#fbbf24", items: ["Bậc 2: Δ", "Bậc 3: Cardano", "Bậc 4: Ferrari", "Nghiệm hữu tỉ p/q", "Abel–Galois (bậc ≥ 5)"] },
+        { name: "Phân thức", t: "t10", color: "#f472b6", items: ["Phần nguyên A(X)", "Trên ℂ: a/(X−c)^j", "Trên ℝ: (bX+c)/(X²+pX+q)^j", "Hệ số bất định", "A = P(a)/Q'(a)"] }
       ]
     },
+
+    /* ---------- PHÒNG THÍ NGHIỆM (widget trong assets/js/widgets.js) ---------- */
+    lab: [
+      { icon: "🧭", title: "Mặt phẳng phức", desc: R`Kéo điểm $z$: xem modul, argument, dạng lượng giác, $\bar z$ và đường xoắn $z, z^2,\dots,z^n$ (de Moivre).`, widget: "plane", opts: { a: -1, b: 1 } },
+      { icon: "🌸", title: "Căn bậc n — đa giác đều", desc: R`Giải $z^n=w$: các nghiệm là đỉnh đa giác đều.`, widget: "roots", opts: { n: 6, a: -27, b: 0 } },
+      { icon: "➗", title: "Chia đa thức & Horner", widget: "division" },
+      { icon: "🔗", title: "Euclid mở rộng — UCLN & Bézout", widget: "euclid" },
+      { icon: "🎯", title: "Tìm nghiệm hữu tỉ", widget: "rational" },
+      { icon: "🧮", title: "Giải bậc 3 bằng Cardano", widget: "cardano" }
+    ],
 
     /* ---------- LÝ THUYẾT TÓM TẮT ---------- */
     theory: [

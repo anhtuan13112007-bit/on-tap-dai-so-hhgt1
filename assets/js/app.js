@@ -34,7 +34,10 @@
      TRANG CHỦ
      ========================================================= */
   function pageHome() {
-    const C = D.chapters[0], lv = D.level();
+    const ready = Object.values(D.chapters).filter((c) => c.theory), lv = D.level();
+    const sum = (k) => ready.reduce((a, c) => a + (c[k] || []).length, 0);
+    const C = { videos: { length: sum("videos") }, theory: { length: sum("theory") }, methods: { length: sum("methods") }, mcq: { length: sum("mcq") }, tf: { length: sum("tf") }, short: { length: sum("short") }, essay: { length: sum("essay") }, flashcards: { length: sum("flashcards") }, lab: { length: sum("lab") } };
+    const lastCh = ready.length ? Math.max(...ready.map((c) => c.id)) : 0;
     const okCount = Object.values(S.q).filter((r) => r.ok).length;
     const el = h(`<div>
       <section class="hero">
@@ -43,12 +46,12 @@
           <h1>Ôn tập <span class="grad">Đại số & Hình học giải tích 1</span></h1>
           <p class="muted" style="font-size:17px">Học qua video có giọng đọc, tóm tắt lý thuyết có mẹo nhớ, công cụ tương tác, flashcard lặp lại ngắt quãng, luyện tập đủ 4 dạng <b>trắc nghiệm · đúng/sai · trả lời ngắn · tự luận</b> và đề kiểm tra tính giờ.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-            <a class="btn primary" href="#/c/0/video">▶ Bắt đầu Chương 0</a>
+            <a class="btn primary" href="#/c/${lastCh}/video">▶ Học Chương ${lastCh}</a>
             <a class="btn" href="#/c/0/practice">🎯 Luyện tập ngay</a>
             <a class="btn ghost" href="#roadmap">Lộ trình học ↓</a>
           </div>
         </div>
-        <div class="terminal"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>~/dstt-lab — zsh</span></div><pre id="term"></pre></div>
+        <div class="terminal"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>~/at-dstt — zsh</span></div><pre id="term"></pre></div>
       </section>
       <div class="grid g4">
         <div class="card stat"><div class="num" style="color:var(--cyan)">${S.xp}</div><div class="lbl">XP · Cấp ${lv.lv} — ${lv.title}</div><div class="progress" style="margin-top:8px"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div></div>
@@ -88,13 +91,13 @@
     app().innerHTML = ""; app().appendChild(el);
     // terminal typing
     const lines = [
-      ["k", "$ "], ["f", "dstt.on_tap"], ["", "(chuong="], ["s", "0"], ["", ")\n"],
+      ["k", "$ "], ["f", "at_dstt.on_tap"], ["", "(chuong="], ["s", ready.map((c) => c.id).join(",")], ["", ")\n"],
       ["s", `✔ ${C.videos.length} video bài giảng có giọng đọc\n`],
       ["s", `✔ ${C.theory.length} mục lý thuyết · ${C.methods.length} dạng bài\n`],
       ["s", `✔ ${C.mcq.length} trắc nghiệm · ${C.tf.length} đúng/sai · ${C.short.length} trả lời ngắn\n`],
       ["s", `✔ ${C.essay.length} bài tự luận có lời giải chi tiết\n`],
-      ["s", `✔ ${C.flashcards.length} flashcard · 6 công cụ tương tác · 3 mini game\n`],
-      ["k", "$ "], ["f", "dstt.streak"], ["", "()  "], ["c", `# 🔥 ${D.streak()} ngày — tiếp tục nào!\n`], ["k", "$ "]
+      ["s", `✔ ${C.flashcards.length} flashcard · ${C.lab.length} công cụ tương tác · 3 mini game\n`],
+      ["k", "$ "], ["f", "at_dstt.streak"], ["", "()  "], ["c", `# 🔥 ${D.streak()} ngày — tiếp tục nào!\n`], ["k", "$ "]
     ];
     const term = el.querySelector("#term"); let li = 0, ci = 0, cur = null;
     const tick = () => {
@@ -140,10 +143,15 @@
       <div class="mindmap"><div class="mm-center">${esc(C.mindmap.center)}</div>${C.mindmap.branches.map((b, i) => `<div class="mm-branch" style="--c:${b.color}"><h4>${b.name}</h4><ul>${b.items.map((it) => `<li data-br="${i}">${it}</li>`).join("")}</ul></div>`).join("")}</div>
       <div class="section-title"><h2>⚡ Bắt đầu nhanh</h2></div>
       <div class="grid g3">
-        ${TABS.slice(1).map(([k, ic, nm]) => `<a class="card chapter-card" href="#/c/${ch}/${k}" style="--accent:var(--cyan)"><h3>${ic} ${nm}</h3><span class="muted" style="font-size:13.5px">${{ video: C.videos.length + " video có giọng đọc", theory: C.theory.length + " mục — mẹo nhớ & bẫy", methods: C.methods.length + " dạng bài có ví dụ", lab: "Mặt phẳng phức, căn bậc n, Euclid, Horner, Cardano…", flash: C.flashcards.length + " thẻ — hộp Leitner", practice: `${C.mcq.length} TN · ${C.tf.length} Đ/S · ${C.short.length} TLN · ${C.essay.length} TL`, games: "Thử thách 60s · Ghép cặp · Đúng/Sai siêu tốc", exam: "Đề tính giờ kiểu THPT 2025", pdf: "Bài giảng PDF & giáo trình gốc" }[k]}</span></a>`).join("")}
+        ${TABS.slice(1).map(([k, ic, nm]) => `<a class="card chapter-card" href="#/c/${ch}/${k}" style="--accent:var(--cyan)"><h3>${ic} ${nm}</h3><span class="muted" style="font-size:13.5px">${{ video: C.videos.length + " video có giọng đọc", theory: C.theory.length + " mục — mẹo nhớ & bẫy", methods: C.methods.length + " dạng bài có ví dụ", lab: (C.lab || []).map((l) => l.title).slice(0, 4).join(", ") + "…", flash: C.flashcards.length + " thẻ — hộp Leitner", practice: `${C.mcq.length} TN · ${C.tf.length} Đ/S · ${C.short.length} TLN · ${C.essay.length} TL`, games: "Thử thách 60s · Ghép cặp · Đúng/Sai siêu tốc", exam: "Đề tính giờ kiểu THPT 2025", pdf: "Bài giảng PDF & giáo trình gốc" }[k]}</span></a>`).join("")}
       </div>`;
-    const map = [0, 1, 4, 6, 9];
-    $$("[data-br]", T).forEach((li) => (li.onclick = () => { sessionStorage.setItem("dstt-open", C.theory[map[+li.dataset.br]]?.id || ""); location.hash = `#/c/${ch}/theory`; }));
+    // mỗi nhánh có thể khai báo `t` = id mục lý thuyết tương ứng; nếu không có thì chia đều theo thứ tự
+    const nb = C.mindmap.branches.length;
+    $$("[data-br]", T).forEach((li) => (li.onclick = () => {
+      const b = C.mindmap.branches[+li.dataset.br];
+      const id = b.t || C.theory[Math.floor((+li.dataset.br * C.theory.length) / nb)]?.id || "";
+      sessionStorage.setItem("dstt-open", id); location.hash = `#/c/${ch}/theory`;
+    }));
   }
 
   /* ---------- Video ---------- */
@@ -202,19 +210,12 @@
   }
 
   /* ---------- Phòng thí nghiệm ---------- */
-  function tabLab(T) {
+  // Danh sách công cụ lấy từ C.lab = [{ icon, title, desc, widget: "<tên trong D.widgets>", opts: {...} }]
+  function tabLab(T, ch, C) {
+    const labs = (C.lab || []).filter((l) => D.widgets[l.widget]);
     T.innerHTML = `<p class="muted">Thay đổi số liệu, quan sát kết quả ngay — cách nhanh nhất để “thấy” lý thuyết. Có thể dùng để <b>tự kiểm tra đáp án</b> bài tập.</p>
-      <div class="lab-grid">
-        <div class="card lab-card"><h3>🧭 Mặt phẳng phức</h3><p class="muted" style="font-size:13.5px">Kéo điểm $z$: xem modul, argument, dạng lượng giác, $\\bar z$ và đường xoắn $z, z^2,\\dots,z^n$ (de Moivre).</p><div id="w1"></div></div>
-        <div class="card lab-card"><h3>🌸 Căn bậc n — đa giác đều</h3><p class="muted" style="font-size:13.5px">Giải $z^n=w$: các nghiệm là đỉnh đa giác đều.</p><div id="w2"></div></div>
-        <div class="card lab-card"><h3>➗ Chia đa thức & Horner</h3><div id="w3"></div></div>
-        <div class="card lab-card"><h3>🔗 Euclid mở rộng — UCLN & Bézout</h3><div id="w4"></div></div>
-        <div class="card lab-card"><h3>🎯 Tìm nghiệm hữu tỉ</h3><div id="w5"></div></div>
-        <div class="card lab-card"><h3>🧮 Giải bậc 3 bằng Cardano</h3><div id="w6"></div></div>
-      </div>`;
-    const W = D.widgets;
-    W.plane(T.querySelector("#w1"), { a: -1, b: 1 }); W.roots(T.querySelector("#w2"), { n: 6, a: -27, b: 0 });
-    W.division(T.querySelector("#w3")); W.euclid(T.querySelector("#w4")); W.rational(T.querySelector("#w5")); W.cardano(T.querySelector("#w6"));
+      <div class="lab-grid">${labs.map((l, i) => `<div class="card lab-card"><h3>${l.icon || "🧪"} ${l.title}</h3>${l.desc ? `<p class="muted" style="font-size:13.5px">${l.desc}</p>` : ""}<div id="w${i}"></div></div>`).join("") || '<div class="card empty">Chương này chưa có công cụ tương tác.</div>'}</div>`;
+    labs.forEach((l, i) => D.widgets[l.widget](T.querySelector("#w" + i), Object.assign({}, l.opts || {})));
   }
 
   /* ---------- Flashcard (Leitner) ---------- */
@@ -472,7 +473,8 @@
         let score = 0, combo = 0, t = 60, cur;
         host.innerHTML = `<div class="card game-stage"><div class="mono"><span id="g-t">60</span>s · Điểm <b id="g-s">0</b> · Combo <b id="g-c">×1</b></div><div class="timerbar"><i style="width:100%"></i></div><div class="game-q"></div><div class="game-opts"></div></div>`;
         const next = () => {
-          cur = gen(); host.querySelector(".game-q").innerHTML = cur.q;
+          const gq = host.querySelector(".game-q"); if (!gq || t <= 0) return; // đã rời game hoặc hết giờ
+          cur = gen(); gq.innerHTML = cur.q;
           const o = host.querySelector(".game-opts"); o.innerHTML = cur.opts.map((x, i) => `<button data-i="${i}">${x}</button>`).join("");
           D.math(host.querySelector(".game-stage"));
           $$("button", o).forEach((b) => (b.onclick = () => {
@@ -523,7 +525,7 @@
       intro("✅❌ Đúng/Sai siêu tốc", `Phán đúng/sai từng mệnh đề trong 60 giây (phím ← = Đúng, → = Sai). Ngân hàng ${all.length} mệnh đề.`, (S.best.tfr || 0) + " câu", () => {
         let score = 0, t = 60, q; const bag = D.shuffle(all); let k = 0;
         host.innerHTML = `<div class="card game-stage"><div class="mono"><span id="g-t">60</span>s · Điểm <b id="g-s">0</b></div><div class="timerbar"><i style="width:100%"></i></div><div class="muted stem"></div><div class="game-q"></div><div class="game-opts"><button data-v="1">✅ Đúng</button><button data-v="0">❌ Sai</button></div><div class="fb muted" style="min-height:40px;margin-top:10px"></div></div>`;
-        const next = () => { q = bag[k++ % bag.length]; host.querySelector(".stem").innerHTML = q.stem; host.querySelector(".game-q").innerHTML = q.s; D.math(host.querySelector(".game-stage")); };
+        const next = () => { if (!host.querySelector(".stem")) return; q = bag[k++ % bag.length]; host.querySelector(".stem").innerHTML = q.stem; host.querySelector(".game-q").innerHTML = q.s; D.math(host.querySelector(".game-stage")); };
         const ans = (v) => { if (!q) return; const ok = v === q.a; if (ok) score++; host.querySelector("#g-s").textContent = score; const fb = host.querySelector(".fb"); fb.innerHTML = `${ok ? "✅" : "❌"} ${q.e}`; D.math(fb); next(); };
         $$(".game-opts button", host).forEach((b) => (b.onclick = () => ans(b.dataset.v === "1")));
         const key = (e) => { if (e.key === "ArrowLeft") ans(true); if (e.key === "ArrowRight") ans(false); };

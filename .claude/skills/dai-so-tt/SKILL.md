@@ -1,0 +1,98 @@
+---
+name: dai-so-tt
+description: Làm tiếp web ôn tập "AT ĐSTT" (Đại số & Hình học giải tích 1, ĐH Đà Lạt) trong thư mục này — soạn trọn một chương (video có giọng đọc, lý thuyết tóm tắt, dạng bài, công cụ tương tác, flashcard, bài tập trắc nghiệm / đúng-sai / trả lời ngắn / tự luận, bài giảng LaTeX PDF), kiểm tra web, cập nhật README và đẩy lên GitHub. Dùng khi người dùng gõ /dai-so-tt, "đại-số-tt", "làm tiếp chương", "làm chương N" cho web ôn tập này.
+argument-hint: "[số chương 0-5, bỏ trống = chương tiếp theo chưa làm]"
+---
+
+# dai-so-tt — làm tiếp một chương của web AT ĐSTT
+
+Người dùng là sinh viên sư phạm Toán ĐH Đà Lạt, ôn môn **Đại số và Hình học giải tích 1** (giáo trình Tạ Lê Lợi). Mọi nội dung viết **tiếng Việt**. Chương 0 là **mẫu chuẩn**: chương mới phải đạt cùng chất lượng và cùng cấu trúc.
+
+Đối số: `$ARGUMENTS` (số chương). Nếu trống thì chọn chương nhỏ nhất trong 1..5 chưa có `data/cN-content.js`. Nếu cả 6 chương đã xong, hỏi người dùng muốn bổ sung hay sửa gì.
+
+## 0. Nạp bối cảnh (đọc trước khi viết gì)
+
+1. Đọc `README.md` (bảng tiến độ) và [reference.md](reference.md) — **schema dữ liệu bắt buộc**.
+2. Đọc mẫu: `data/c0-content.js`, `data/c0-exercises.js` (đọc lướt đủ để bắt chước giọng văn, độ dài, kiểu mẹo nhớ / bẫy), `bai-giang/chuong0.tex` (khung LaTeX, macro `\vd`, `\loigiai`, môi trường `dn`, `dl`, `meo`, `bay`, `ct`, `dang`).
+3. Đọc **toàn bộ** PDF lý thuyết `Chương N.pdf` (dùng Read với `pages`, tối đa 20 trang/lần) và **toàn bộ** `Bài tập 5 chương.pdf` (14 trang) để lấy đúng phần bài tập của chương N (tiêu đề phần: "I. Không gian vector hình học", "II. Ma trận - Hệ phương trình tuyến tính", "III…", "IV…", "V…").
+4. Nếu chưa chắc một công thức, ký hiệu hay hình vẽ trong PDF (chữ mờ, mâu thuẫn): **hỏi người dùng** bằng AskUserQuestion thay vì đoán. Gom các câu hỏi lại, hỏi một lần.
+
+## 1. Giải và kiểm chứng toán học TRƯỚC khi soạn
+
+- Giải **mọi** bài tập của chương trong file bài tập. Kiểm chứng đáp số bằng **SymPy** (`python` có sẵn sympy): ma trận, định thức, hạng, nghịch đảo, hệ phương trình, khoảng cách, góc, tọa độ…
+- **Giữ nguyên** đề bài, số liệu, đáp án gốc. Nếu phát hiện giáo trình in sai: KHÔNG tự sửa đề; thêm khối `warn` "Lưu ý về…" trên web + `bay` trong LaTeX, và báo người dùng ở cuối.
+- Viết script kiểm tra vào thư mục scratchpad, không để trong dự án.
+
+## 2. Soạn dữ liệu chương — `data/cN-content.js` và `data/cN-exercises.js`
+
+Theo đúng schema trong reference.md. Mục tiêu tối thiểu (tương đương Chương 0):
+
+| Phần | Số lượng gợi ý |
+|---|---|
+| `goals` | 4–6 mục tiêu |
+| `mindmap` | 4–5 nhánh, mỗi nhánh có `t` trỏ tới id mục lý thuyết |
+| `theory` | 6–10 mục; mỗi mục có def/thm/formula + ít nhất 1 `tip` (mẹo nhớ) và `warn` (bẫy) khi hợp lý |
+| `methods` | 10–14 dạng bài (nhận diện, các bước, ví dụ có lời giải, `related` tới bài tự luận) |
+| `videos` | 4–5 video, mỗi video 3–4 cảnh, mỗi cảnh 2–4 bước; `say` là lời đọc tiếng Việt **đọc thành tiếng được** (viết “a cộng i b”, “ma trận A chuyển vị”, không viết ký hiệu LaTeX) |
+| `lab` | 4–6 công cụ tương tác (xem mục 3) |
+| `flashcards` | 25–35 thẻ |
+| `match` | 12–14 cặp, **vế phải không trùng nhau** |
+| `mcq` | ≥ 30 câu, 4 phương án, có giải thích; không viết “cả A và B”, vì phương án được xáo thứ tự |
+| `tf` | ≥ 12 câu × 4 ý (trộn đúng/sai, không để toàn Đúng) |
+| `short` | ≥ 20 câu đáp số là **một số** (có `tol` nếu làm tròn) |
+| `essay` | **mọi** bài trong file bài tập của chương (`src: "Bài k — Giáo trình"`, id `e1..`), các bài tập nằm trong phần lý thuyết (`lt1..`), và ≥ 5 bài bổ sung (`x1..`); mỗi bài có 2–3 `hints` và `sol` chi tiết |
+
+Chuyển bài tự luận gốc thành trắc nghiệm, đúng/sai, trả lời ngắn khi phù hợp, và bổ sung bài mới cùng dạng.
+Mọi `t` của câu hỏi phải trỏ tới một id có thật trong `methods`.
+
+Quy ước LaTeX trong chuỗi `R\`...\``: `$...$` inline, `$$...$$` display; dùng `\dfrac` khi cần, vectơ dùng `\vec{u}` (hoặc `\overrightarrow{AB}`); ma trận dùng `\begin{pmatrix}...\end{pmatrix}`. **Không** viết chuỗi `${` (sẽ bị hiểu là nội suy JS) và không dùng dấu backtick trong nội dung.
+
+## 3. Công cụ tương tác (Phòng thí nghiệm + hình trong video)
+
+Thêm widget mới vào `assets/js/widgets.js` dạng `W.ten = function (host, opt) {...}` (theo mẫu `W.division`, `W.euclid`). Tôn trọng `opt.dark`/`opt.mini` nếu widget dùng trong video (`<div data-widget="ten" data-a="1"></div>`). Dùng `D.Fr` (phân số BigInt chính xác) cho tính toán ma trận/Gauss để ra kết quả đúng tuyệt đối. Gợi ý theo chương:
+
+- **C1 Vector hình học:** vẽ vectơ 2D/3D (phép chiếu đơn giản) và cộng vectơ; máy tính tích vô hướng / có hướng / hỗn tạp; khoảng cách và góc giữa điểm, đường, mặt; lập phương trình mặt phẳng qua 3 điểm.
+- **C2 Ma trận – Gauss:** máy tính ma trận (cộng, nhân, chuyển vị, lũy thừa); **khử Gauss từng bước** (ghi phép biến đổi dòng); Gauss–Jordan tìm ma trận nghịch đảo; giải hệ, biện luận theo hạng.
+- **C3 Không gian vector:** kiểm tra độc lập tuyến tính / hạng hệ vectơ; tìm cơ sở và số chiều của span; tọa độ theo cơ sở, ma trận chuyển cơ sở.
+- **C4 Ánh xạ tuyến tính:** ma trận của ánh xạ theo cặp cơ sở; Ker / Im (cơ sở, số chiều, kiểm tra định lý số chiều); đổi cơ sở $P^{-1}AP$.
+- **C5 Định thức:** Sarrus, khai triển Laplace từng bước, tính bằng Gauss (theo dõi dấu); quy tắc Cramer; ma trận phụ hợp và nghịch đảo.
+
+Nếu cần tiện ích ma trận dùng chung, thêm vào `assets/js/core.js` (ví dụ `D.M`) — không phá các API hiện có (`D.Fr`, `D.P`, `D.Cx`).
+
+## 4. Nối vào web
+
+- `index.html`: thêm 2 thẻ `<script defer src="data/cN-content.js">` và `cN-exercises.js` **giữa** hai dòng chú thích `CHAPTER-DATA` (giữ thứ tự chương).
+- `assets/js/app.js`: mảng `COURSE` đã có đủ 6 chương; chỉ sửa `outline` nếu cần cho khớp giáo trình. Không cần sửa router.
+- Sau khi thêm, chạy `node --check` cho mọi file JS đã sửa và chạy kiểm tra dữ liệu bằng node (xem reference.md, mục “Kiểm tra dữ liệu”).
+
+## 5. Bài giảng PDF — `bai-giang/chuongN.tex`
+
+Sao chép khung từ `bai-giang/chuong0.tex` (preamble, macro, màu); nội dung gồm: Phần I tóm tắt lý thuyết, Phần II các dạng bài + ví dụ giải mẫu, Phần III bảng công thức, Phần IV đáp số nhanh bài tập chương. Không thêm gói LaTeX mới nếu chưa hỏi người dùng.
+Biên dịch **2 lần**: `cd bai-giang && xelatex -interaction=nonstopmode chuongN.tex` (×2). Đọc `chuongN.log`, sửa mọi dòng bắt đầu bằng `!`; xem 2–3 trang PDF bằng Read để kiểm tra trình bày.
+Lưu ý: không định nghĩa macro `\lg` (đã có sẵn trong LaTeX).
+
+## 6. Kiểm tra web bằng trình duyệt
+
+```bash
+S="<scratchpad>/pt"; mkdir -p "$S" && cd "$S" && [ -d node_modules/puppeteer-core ] || npm i puppeteer-core@23 --silent
+MSYS_NO_PATHCONV=1 NODE_PATH="$S/node_modules" node "<dự án>/.claude/skills/dai-so-tt/scripts/check-site.js" "<dự án dạng D:/...>" N "$S/shots"
+```
+
+Yêu cầu: `KHÔNG CÓ LỖI JS`, `katex-errors: 0`, `unrendered: []` ở mọi trang. Xem vài ảnh chụp (video, lý thuyết, lab, match, mobile_video) bằng Read để kiểm tra giao diện. Sửa đến khi sạch lỗi.
+Mẹo shell trên máy này: Bash tool làm mất `\\` trong heredoc → viết script sửa file bằng Write rồi chạy; Git Bash đổi `#/c/0` thành đường dẫn → luôn đặt `MSYS_NO_PATHCONV=1`.
+
+## 7. README và GitHub
+
+1. Cập nhật bảng giữa `<!-- PROGRESS-TABLE -->` … `<!-- /PROGRESS-TABLE -->` trong `README.md`: trạng thái `✅ Hoàn thành` và số lượng thực tế (video, lý thuyết, dạng bài, TN, Đ/S, TLN, tự luận). Cập nhật mục Phòng thí nghiệm nếu có công cụ mới.
+2. Commit bằng email của người dùng (đã cấu hình trong repo: `git config user.email` phải là `anhtuan13112007@gmail.com`; nếu khác thì đặt lại bằng `git config user.email anhtuan13112007@gmail.com` — chỉ cấu hình cục bộ cho repo này).
+3. `git add` các file của chương (data, tex, pdf, js/css đã sửa, README) — không add file build LaTeX (.aux/.log/.out/.toc đã có trong .gitignore).
+4. Commit message tiếng Việt, ví dụ `Chương N: <tên chương> — video, lý thuyết, dạng bài, lab, bài tập 4 dạng, bài giảng PDF`, kết thúc bằng dòng attribution theo hướng dẫn hệ thống (Co-Authored-By).
+5. `git push origin main`. GitHub Pages tự cập nhật sau ~1 phút; kiểm tra `gh api repos/anhtuan13112007-bit/on-tap-dai-so-hhgt1/pages/builds/latest --jq .status` và `curl` tới `https://anhtuan13112007-bit.github.io/on-tap-dai-so-hhgt1/data/cN-content.js` trả 200. Nếu người dùng đã nối Vercel thì Vercel cũng tự deploy.
+
+## 8. Báo cáo cuối (tiếng Việt, ngắn gọn)
+
+- Đã làm chương nào, số lượng từng phần, công cụ tương tác mới.
+- Kết quả kiểm tra (SymPy, trình duyệt, LaTeX — nêu cảnh báo còn lại nếu có).
+- **Những chỗ nghi giáo trình in sai** (đã giữ nguyên đề, thêm lưu ý).
+- Link web + link repo; file đã tạo/sửa.
+- Gợi ý chương tiếp theo: "Gõ `/dai-so-tt` để làm Chương N+1".

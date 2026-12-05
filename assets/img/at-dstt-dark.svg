@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 82" role="img" aria-label="AT ĐSTT">
+<title>AT ĐSTT</title>
+<g transform="translate(5 0) skewX(-3)">
+  <g fill="#BCC6BD" fill-rule="evenodd">
+    <path d="M1 74 24 15Q27 8 34 8H44L62 74H47L43 58H23L29 46H40L34 23 15 74Z"/>
+    <path transform="translate(53 0)" d="M3 8H65L57 20H39V64Q39 71 34 74H24V20H0Z"/>
+    <path transform="translate(140 0)" d="M2 8H30C50 8 62 21 62 41S50 74 30 74H11Q2 74 2 66ZM16 20V62H29C41 62 48 54 48 41S41 20 29 20Z"/>
+    <path transform="translate(140 0)" d="M-5 36H24L19 46H-10Z"/>
+    <path transform="translate(277 0)" d="M3 8H65L57 20H39V64Q39 71 34 74H24V20H0Z"/>
+    <path transform="translate(339 0)" d="M3 8H65L57 20H39V64Q39 71 34 74H24V20H0Z"/>
+  </g>
+  <g transform="translate(212 0)" fill="none" stroke-width="12.5" stroke-linecap="butt">
+    <path stroke="#ACB7ED" d="M53 21Q46 14 31 14C18 14 10 20 10 29C10 39 20 41 31 43"/>
+    <path stroke="#E3A082" d="M31 43C45 45 54 48 54 57C54 66 45 68 30 68C18 68 10 64 6 59"/>
+  </g>
+</g>
+</svg>
