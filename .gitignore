@@ -1,0 +1,14 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+bai-giang/build.log
+# misc
+Promt.txt
+.DS_Store
+Thumbs.db

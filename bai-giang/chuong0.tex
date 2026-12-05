@@ -1,0 +1,332 @@
+% =========================================================
+%  BÀI GIẢNG TÓM TẮT — CHƯƠNG 0: KIẾN THỨC CHUẨN BỊ
+%  Môn: Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Theo giáo trình của Tạ Lê Lợi. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\renewcommand{\contentsname}{Mục lục}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Đại số và Hình học giải tích 1}\rhead{\small Chương 0. Kiến thức chuẩn bị}\cfoot{\thepage}
+\setlist{itemsep=1pt,topsep=3pt}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+
+\begin{document}
+\begin{center}
+{\small TRƯỜNG ĐẠI HỌC ĐÀ LẠT — KHOA TOÁN – TIN HỌC}\\[4pt]
+{\LARGE\bfseries\color{c1} BÀI GIẢNG TÓM TẮT — CHƯƠNG 0}\\[2pt]
+{\Large\bfseries KIẾN THỨC CHUẨN BỊ}\\[4pt]
+{\small Nhóm – Vành – Trường \(\cdot\) Số phức \(\cdot\) Đa thức \(\cdot\) Phân thức}\\[2pt]
+{\small\itshape Tóm tắt theo giáo trình “Đại số và Hình học giải tích 1” — Tạ Lê Lợi (ĐH Đà Lạt, 2008)}
+\end{center}
+\tableofcontents
+\vspace{4pt}
+\begin{tcolorbox}[colback=c1!4,colframe=c1!60,title=Cách dùng tài liệu]
+Mỗi mục gồm: \textbf{định nghĩa / định lý} (khung xanh, tím), \textbf{mẹo nhớ} (khung cam), \textbf{bẫy hay gặp} (khung đỏ). Phần II tổng hợp \textbf{14 dạng bài} kèm phương pháp và ví dụ giải mẫu. Học xong hãy làm bài tập trên web \texttt{ĐSTT·Lab} (trắc nghiệm, đúng/sai, trả lời ngắn, tự luận).
+\end{tcolorbox}
+
+% =========================================================
+\part*{Phần I. Tóm tắt lý thuyết}
+\addcontentsline{toc}{part}{Phần I. Tóm tắt lý thuyết}
+
+\section{Các cấu trúc đại số cơ bản}
+\begin{dn}{Phép toán hai ngôi}
+Cho tập \(A\). Một \textbf{phép toán hai ngôi} trên \(A\) là ánh xạ \(\star: A\times A\to A\), \((x,y)\mapsto x\star y\).
+\begin{itemize}
+\item \textbf{Kết hợp}: \((x\star y)\star z=x\star(y\star z)\); \quad \textbf{giao hoán}: \(x\star y=y\star x\), với mọi \(x,y,z\in A\).
+\item \textbf{Phần tử đơn vị} \(e\): \(x\star e=e\star x=x\) với mọi \(x\) (lối cộng: phần tử \textbf{không} \(0\); lối nhân: \(1\)).
+\item \(x\) \textbf{khả nghịch} nếu có \(x'\) với \(x\star x'=x'\star x=e\) (lối cộng: phần tử \textbf{đối} \(-x\); lối nhân: \textbf{nghịch đảo} \(x^{-1}\)).
+\end{itemize}
+Phần tử đơn vị (nếu có) là duy nhất; nếu \(\star\) kết hợp thì nghịch đảo (nếu có) là duy nhất.
+\end{dn}
+
+\begin{dn}{Nhóm, vành, trường}
+\begin{itemize}
+\item \textbf{Nhóm} \((G,\star)\): (G1) kết hợp; (G2) có đơn vị; (G3) mọi phần tử khả nghịch. Thêm (G4) giao hoán \(\Rightarrow\) \textbf{nhóm Abel}.
+\item \textbf{Vành} \((R,+,\cdot)\): (R1) \((R,+)\) là nhóm Abel; (R2) nhân kết hợp; (R3) phân phối hai phía. Nhân giao hoán \(\Rightarrow\) vành giao hoán.
+\item \textbf{Trường}: vành giao hoán, có đơn vị \(1\neq0\), mọi phần tử khác \(0\) đều có nghịch đảo (9 tiên đề F1–F9).
+\item \textbf{Đặc số} \(\operatorname{char}K\): số nguyên dương nhỏ nhất \(n\) với \(\underbrace{1+\cdots+1}_{n}=0\); không có thì \(\operatorname{char}K=0\).
+\end{itemize}
+\end{dn}
+
+\begin{meo}{Nhóm = “K – Đ – N”}
+\textbf{K}ết hợp – \textbf{Đ}ơn vị – \textbf{N}ghịch đảo; thêm \textbf{G}iao hoán thành \textbf{Abel}.
+Bậc thang: Nhóm \(\to\) Nhóm Abel \(\to\) Vành \(\to\) Vành giao hoán \(\to\) \textbf{Trường} (mỗi bậc thêm điều kiện).
+\end{meo}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Cấu trúc & Là / Không là & Lý do \\\midrule
+\((\N,+)\) & không là nhóm & thiếu phần tử đối \\
+\((\Z,+)\), \((\Q,+)\), \((\R,+)\) & nhóm Abel & \\
+\((\Q,\cdot)\) & không là nhóm & \(0\) không có nghịch đảo \\
+\((\Q\setminus\{0\},\cdot)\) & nhóm Abel & \\
+\(\Z\) & vành, không là trường & \(2^{-1}\notin\Z\) \\
+\(\Q,\R,\C\) & trường, đặc số \(0\) & \\
+\(\Z_p\) (\(p\) nguyên tố) & trường, đặc số \(p\) & \\
+\(\Z_6\) & không là trường & \([2][3]=[0]\) \\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{bay}{Phần tử 0}
+Trong định nghĩa trường chỉ đòi hỏi phần tử \textbf{khác 0} có nghịch đảo. Còn khi xét \((G,\cdot)\) là nhóm thì \textbf{mọi} phần tử phải khả nghịch — vì vậy \((\Q,\cdot)\) không là nhóm.
+\end{bay}
+
+\section{Trường số phức}
+\begin{dn}{Số phức}
+\(i^2=-1\); \(\C=\{z=a+ib:\ a,b\in\R\}\), \(a=\Re z\), \(b=\Im z\).
+\[(a+ib)+(c+id)=(a+c)+i(b+d),\qquad (a+ib)(c+id)=(ac-bd)+i(ad+bc),\]
+\[\dfrac{a+ib}{c+id}=\dfrac{ac+bd}{c^2+d^2}+i\,\dfrac{bc-ad}{c^2+d^2}\quad(c+id\neq0).\]
+\textbf{Liên hợp} \(\bar z=a-ib\): \(\overline{z_1+z_2}=\bar z_1+\bar z_2\), \(\overline{z_1z_2}=\bar z_1\bar z_2\), \(z\bar z=a^2+b^2=|z|^2\). \((\C,+,\cdot)\) là một trường.
+\end{dn}
+
+\begin{meo}{Chia số phức \& lũy thừa của \(i\)}
+Nhân tử và mẫu với \textbf{liên hợp của mẫu}: \(\dfrac{2-5i}{3+4i}=\dfrac{(2-5i)(3-4i)}{25}=\dfrac{-14-23i}{25}\).\\
+\(i^n\) tuần hoàn chu kỳ 4: \(i,-1,-i,1\). Ví dụ \(i^{2026}=i^2=-1\). Nhớ thêm \((1\pm i)^2=\pm2i\).
+\end{meo}
+
+\begin{ct}{Dạng lượng giác — Modul — Argument}
+\(z=a+ib=r(\cos\varphi+i\sin\varphi)\) với \(r=|z|=\sqrt{a^2+b^2}\), \(\cos\varphi=\dfrac ar\), \(\sin\varphi=\dfrac br\).
+\(\operatorname{Arg}z=\arg z+2k\pi\), giá trị chính \(\arg z\in(-\pi,\pi]\).
+\[|z_1z_2|=|z_1||z_2|,\qquad \operatorname{Arg}(z_1z_2)=\operatorname{Arg}z_1+\operatorname{Arg}z_2\quad(\text{nhân modul, cộng góc}).\]
+\textbf{Công thức de Moivre:}\quad \(\big(r(\cos\varphi+i\sin\varphi)\big)^n=r^n(\cos n\varphi+i\sin n\varphi)\).
+\end{ct}
+
+\begin{bay}{Chọn đúng góc phần tư}
+Đừng chỉ dùng \(\arctan\dfrac ba\): phải xét dấu \(a,b\). Ví dụ \(-1+i\) có \(\arg=\dfrac{3\pi}4\) (không phải \(-\dfrac\pi4\)); \(-1-i\sqrt3\) có \(\arg=-\dfrac{2\pi}3\).\\
+\textit{Lưu ý:} giáo trình (tr.~5) ghi \(\arg(\sqrt3-i)=-\dfrac\pi3\); thực ra \(\cos\varphi=\dfrac{\sqrt3}2,\ \sin\varphi=-\dfrac12\) nên \(\arg(\sqrt3-i)=-\dfrac\pi6\).
+\end{bay}
+
+\begin{ct}{Căn bậc \(n\)}
+Nếu \(z=r(\cos\varphi+i\sin\varphi)\neq0\) thì \(z\) có đúng \(n\) căn bậc \(n\):
+\[w_k=\sqrt[n]{r}\left(\cos\dfrac{\varphi+2k\pi}{n}+i\sin\dfrac{\varphi+2k\pi}{n}\right),\qquad k=0,1,\dots,n-1,\]
+là \(n\) đỉnh của một \textbf{đa giác đều} nội tiếp đường tròn tâm \(O\), bán kính \(\sqrt[n]r\).
+Căn bậc \(n\) của \(1\): \(1,\omega,\dots,\omega^{n-1}\), \(\omega=\cos\dfrac{2\pi}n+i\sin\dfrac{2\pi}n\), và \(1+\omega+\cdots+\omega^{n-1}=0\) (\(n\ge2\)).
+\end{ct}
+
+\section{Đa thức}
+\begin{dn}{Đa thức và phép chia Euclid}
+\(P(X)=a_0+a_1X+\cdots+a_nX^n\in K[X]\); \(a_n\neq0\Rightarrow\deg P=n\), \(\operatorname{lc}P=a_n\); \(\deg0=-\infty\). \(K[X]\) là vành giao hoán và \(\deg(PQ)=\deg P+\deg Q\).\\
+\textbf{Chia Euclid:} với \(P_1\neq0\), tồn tại duy nhất \(Q,R\): \(P_0=QP_1+R\), \(\deg R<\deg P_1\).
+\end{dn}
+
+\begin{dl}{UCLN — Thuật toán Euclid — Đẳng thức Bézout}
+\(\gcd(P_0,P_1)=\gcd(P_1,R)\) và \(\gcd(R,0)=R\) \(\Rightarrow\) UCLN là \textbf{phần dư khác 0 cuối cùng} của dãy chia \(P_{k-2}=Q_{k-1}P_{k-1}+P_k\).\\
+Với \(U_0=1,V_0=0,U_1=0,V_1=1\), \(U_k=U_{k-2}-Q_{k-1}U_{k-1}\), \(V_k=V_{k-2}-Q_{k-1}V_{k-1}\) ta có \(P_k=U_kP_0+V_kP_1\).
+\textbf{Bézout:} tồn tại \(U,V\) với \(UP_0+VP_1=\gcd(P_0,P_1)\).\\
+\textit{(Giáo trình in nhầm \(V(X)P_2(X)\); đúng là \(V(X)P_1(X)\).)}
+\end{dl}
+
+\begin{dl}{Horner — Định lý Bézout — Nghiệm bội}
+\textbf{Horner:} \(P(c)=(\cdots((a_nc+a_{n-1})c+a_{n-2})c+\cdots)c+a_0\); bảng \(b_{n-1}=a_n\), \(b_{k-1}=b_kc+a_k\) cho thương khi chia cho \(X-c\), số cuối là dư \(=P(c)\).\\
+\textbf{Định lý Bézout:} \(c\) là nghiệm của \(P\iff P=(X-c)Q\). Đa thức bậc \(n\) có không quá \(n\) nghiệm.\\
+\textbf{Nghiệm bội \(m\):} \(P=(X-c)^mP_1\), \(P_1(c)\neq0\).
+\end{dl}
+
+\begin{dl}{Đa thức trên \(\C\) và trên \(\R\)}
+\textbf{Định lý cơ bản của đại số:} mọi đa thức bậc \(>0\) trên \(\C\) có nghiệm; do đó \(P=a_n(X-c_1)^{m_1}\cdots(X-c_s)^{m_s}\), \(\sum m_i=n\).\\
+\textbf{Đa thức thực:} (i) \(c\) là nghiệm \(\Rightarrow\bar c\) là nghiệm; (ii) \(P\) phân tích thành tích các nhân tử bậc 1 và tam thức bậc 2 vô nghiệm thực; (iii) bậc lẻ \(\Rightarrow\) có nghiệm thực.\\
+\textbf{Viète:} \(a_0z^n+a_1z^{n-1}+\cdots+a_n=0\) có \(\sum z_k=-\dfrac{a_1}{a_0}\), \(\prod z_k=(-1)^n\dfrac{a_n}{a_0}\).
+\end{dl}
+\begin{meo}{Ghép cặp liên hợp}
+\((X-c)(X-\bar c)=X^2-2\Re(c)\,X+|c|^2\). Với \(c=e^{i\theta}\): \(X^2-2\cos\theta\,X+1\).
+\end{meo}
+
+\section{Giải phương trình đa thức}
+\begin{ct}{Bậc 2, 3, 4}
+\textbf{Bậc 2:} \(x=\dfrac{-b\pm r}{2a}\), \(r\) là một căn bậc hai (phức) của \(\Delta=b^2-4ac\).\\
+\textbf{Bậc 3 (Cardano):} đặt \(x=X-\dfrac b{3a}\) được \(X^3+pX+q=0\); đặt \(X=u+v\), \(uv=-\dfrac p3\) thì \(u^3,v^3\) là nghiệm của \(t^2+qt-\dfrac{p^3}{27}=0\):
+\[x=-\dfrac b{3a}+\sqrt[3]{-\dfrac q2+\sqrt{\dfrac{q^2}4+\dfrac{p^3}{27}}}+\sqrt[3]{-\dfrac q2-\sqrt{\dfrac{q^2}4+\dfrac{p^3}{27}}};\]
+ba nghiệm \(u_0+v_0,\ ju_0+j^2v_0,\ j^2u_0+jv_0\) với \(j=\cos\dfrac{2\pi}3+i\sin\dfrac{2\pi}3\).\\
+\textbf{Bậc 4 (Ferrari):} đưa về \(X^4+pX^2+qX+r=0\), tách \((X^2+\alpha X+\beta)(X^2-\alpha X+\gamma)\); \(\alpha^2\) là nghiệm của \(\alpha^2(p+\alpha^2)^2-4r\alpha^2-q^2=0\).\\
+\textbf{Bậc \(\ge5\):} không có công thức nghiệm tổng quát bằng căn thức (Abel, Galois).
+\end{ct}
+\begin{dl}{Nghiệm hữu tỉ}
+\(P\in\Z[X]\), \(\dfrac pq\) tối giản là nghiệm \(\Rightarrow p\mid a_0\) và \(q\mid a_n\).
+\end{dl}
+\begin{bay}{Cardano “vô dụng” trong thực hành}
+\(x^3-21x+20=0\) có nghiệm \(1,4,-5\) nhưng Cardano cho \(\sqrt[3]{-10+i\sqrt{243}}+\sqrt[3]{-10-i\sqrt{243}}\). \textbf{Luôn thử nghiệm hữu tỉ trước!}
+\end{bay}
+
+\section{Phân thức}
+\begin{dl}{Phân tích thành phân thức đơn giản}
+Nếu \(Q=Q_1^{k_1}\cdots Q_s^{k_s}\) (các \(Q_i\) đôi một nguyên tố cùng nhau) thì tồn tại duy nhất
+\(\dfrac PQ=A+\displaystyle\sum_{i=1}^s\sum_{j=1}^{k_i}\dfrac{P_{ij}}{Q_i^{\,j}}\), \(\deg P_{ij}<\deg Q_i\).\\
+\textbf{Trên \(\C\):} các khối \(\dfrac{a_{ij}}{(X-c_i)^j}\). \textbf{Trên \(\R\):} thêm \(\dfrac{b_{ij}X+c_{ij}}{(X^2+p_iX+q_i)^j}\) với tam thức vô nghiệm thực.
+\end{dl}
+\begin{meo}{Quy trình 4 bước}
+\textcircled{1} \(\deg P\ge\deg Q\): chia lấy phần nguyên. \textcircled{2} Phân tích \(Q\). \textcircled{3} Viết dạng tổng quát. \textcircled{4} Tìm hệ số: \textbf{che nhân tử} (nghiệm đơn \(a\): \(A=\dfrac{P(a)}{Q'(a)}\)), thay giá trị, đồng nhất hệ số.
+\end{meo}
+
+% =========================================================
+\part*{Phần II. Các dạng bài tập và phương pháp giải}
+\addcontentsline{toc}{part}{Phần II. Các dạng bài tập và phương pháp giải}
+
+\begin{dang}{1}{Tính phần thực, phần ảo (dạng đại số)}
+\textbf{Cách làm:} khai triển, thay \(i^2=-1\); phép chia thì nhân liên hợp mẫu; gom về \(a+ib\).
+\vd Tìm phần thực, phần ảo của \(\dfrac{(1+2i)^3-(1-i)^3}{(3+2i)^3-(2+i)^3}\) \hfill(Bài 1b)
+\loigiai \((1+2i)^3=-11-2i\), \((1-i)^3=-2-2i\) \(\Rightarrow\) tử \(=-9\). \((3+2i)^3=-9+46i\), \((2+i)^3=2+11i\) \(\Rightarrow\) mẫu \(=-11+35i\).
+\(\dfrac{-9}{-11+35i}=\dfrac{-9(-11-35i)}{1346}=\dfrac{99}{1346}+\dfrac{315}{1346}i\).
+\end{dang}
+
+\begin{dang}{2}{Modul, argument, dạng lượng giác}
+\textbf{Cách làm:} \(r=\sqrt{a^2+b^2}\); tìm \(\varphi\) từ \(\cos\varphi,\sin\varphi\) (xét góc phần tư); với tích, thương, lũy thừa: nhân/chia modul, cộng/trừ góc rồi đưa về \((-\pi,\pi]\).
+\vd \(\left(\dfrac{1+i\sqrt3}{1-i}\right)^{20}\). \hfill(Bài 2)
+\loigiai \(\dfrac{1+i\sqrt3}{1-i}=\dfrac{2(\cos\frac\pi3+i\sin\frac\pi3)}{\sqrt2(\cos(-\frac\pi4)+i\sin(-\frac\pi4))}=\sqrt2\left(\cos\dfrac{7\pi}{12}+i\sin\dfrac{7\pi}{12}\right)\).
+Mũ 20: modul \(2^{10}=1024\), góc \(\dfrac{35\pi}{3}\equiv-\dfrac\pi3\). Vậy \(|z|=1024\), \(\arg z=-\dfrac\pi3\).
+\end{dang}
+
+\begin{dang}{3}{Lũy thừa bằng de Moivre}
+\vd \((1+i)^n+(1-i)^n\). \hfill(Bài 1e)
+\loigiai \(1\pm i=\sqrt2\left(\cos\frac\pi4\pm i\sin\frac\pi4\right)\Rightarrow(1+i)^n+(1-i)^n=2^{n/2}\cdot2\cos\dfrac{n\pi}4=2^{\frac n2+1}\cos\dfrac{n\pi}{4}\).
+\end{dang}
+
+\begin{dang}{4}{Giải \(z^n=w\); căn bậc hai dạng đại số}
+\textbf{Cách làm:} viết \(w=r(\cos\varphi+i\sin\varphi)\), áp dụng công thức \(w_k\), liệt kê đủ \(n\) nghiệm. Căn bậc hai \(x+iy\) của \(a+ib\): giải \(x^2-y^2=a\), \(2xy=b\), \(x^2+y^2=\sqrt{a^2+b^2}\).
+\vd Giải \(z^6+27=0\). \hfill(Bài 3)
+\loigiai \(-27=27(\cos\pi+i\sin\pi)\Rightarrow z_k=\sqrt3\left(\cos\dfrac{\pi+2k\pi}6+i\sin\dfrac{\pi+2k\pi}6\right)\), \(k=0,\dots,5\):
+\(\pm\left(\frac32+\frac{\sqrt3}2i\right)\), \(\pm i\sqrt3\), \(\pm\left(-\frac32+\frac{\sqrt3}2i\right)\).
+\end{dang}
+
+\begin{dang}{5}{Biểu diễn \(\cos nx,\sin nx\); hạ bậc \(\sin^nx,\cos^nx\)}
+\textbf{Góc bội \(\to\) lũy thừa:} \(\cos nx+i\sin nx=(\cos x+i\sin x)^n\), khai triển Newton, tách thực/ảo.
+\textbf{Hạ bậc:} \(\cos x=\dfrac{e^{ix}+e^{-ix}}2\), \(\sin x=\dfrac{e^{ix}-e^{-ix}}{2i}\) (ký hiệu \(e^{ix}=\cos x+i\sin x\)).
+\vd \(\cos5x=\cos^5x-10\cos^3x\sin^2x+5\cos x\sin^4x\); \(\sin^3x=\dfrac{3\sin x-\sin3x}{4}\);
+\(\cos^6x=\dfrac{10+15\cos2x+6\cos4x+\cos6x}{32}\). \hfill(Bài 4, 5)
+\end{dang}
+
+\begin{dang}{6}{Tổng lũy thừa các căn bậc \(n\) của đơn vị}
+\textbf{Cách làm:} dùng tổng cấp số nhân, phân biệt công bội bằng 1 hay khác 1.
+\vd \(S=\omega_0^p+\cdots+\omega_{n-1}^p\). \hfill(Bài 7)
+\loigiai \(S=\sum_{k=0}^{n-1}(\omega^p)^k\). Nếu \(n\mid p\): \(S=n\); nếu \(n\nmid p\): \(S=\dfrac{1-\omega^{pn}}{1-\omega^p}=0\).
+\end{dang}
+
+\begin{dang}{7}{Chia đa thức, Horner, tìm dư}
+\vd Chia \(2X^4-3X^3+4X^2-5X+6\) cho \(X^2-3X+1\); chia \(X^4-2X^3+4X^2-6X+8\) cho \(X-1\). \hfill(Bài 8)
+\loigiai Thương \(2X^2+3X+11\), dư \(25X-5\). Horner với \(c=1\): \(1,-1,3,-3\mid5\) \(\Rightarrow\) thương \(X^3-X^2+3X-3\), dư \(5\).
+\end{dang}
+
+\begin{dang}{8}{UCLN và hệ số Bézout}
+\vd \(P=X^6-7X^4+8X^3-7X+7\), \(Q=3X^5-7X^3+3X^2-7\). \hfill(Bài 9a, 10a)
+\loigiai \(P=\dfrac X3Q-\dfrac73(2X-3)(X^3+1)\); tiếp tục chia được dư \(-\dfrac14(X^3+1)\), rồi dư \(0\). Vậy \(\gcd=X^3+1\) và
+\(U=\dfrac{-18X-27}{7}\), \(V=\dfrac{6X^2+9X-28}{7}\) thỏa \(UP+VQ=X^3+1\).
+\end{dang}
+
+\begin{dang}{9}{Viète và các hệ thức nghiệm}
+\vd Chứng minh \(a^2(x_1-x_2)^2=b^2-4ac\). \hfill(Bài 12)
+\loigiai \(a^2[(x_1+x_2)^2-4x_1x_2]=a^2\left[\dfrac{b^2}{a^2}-\dfrac{4c}{a}\right]=b^2-4ac\).
+Tương tự (Bài 13): với \(x^3+px+q\), \(\prod_{i<j}(x_i-x_j)^2=-4p^3-27q^2\).
+\end{dang}
+
+\begin{dang}{10}{Giải phương trình bậc 3, bậc 4}
+\textbf{Cách làm:} thử nghiệm hữu tỉ \(\to\) chia Horner \(\to\) giải phần còn lại; không có nghiệm đẹp thì dùng Cardano / Ferrari / nhóm hạng tử.
+\vd \(x^3+45x-98=0\). \hfill(Bài 14b)
+\loigiai \(\dfrac{q^2}4+\dfrac{p^3}{27}=2401+3375=76^2\); \(u^3=125\), \(v^3=-27\Rightarrow x=5-3=2\); \(x^2+2x+49=0\Rightarrow x=-1\pm4\sqrt3\,i\).
+\vd \(x^4-2x^3+2x^2+4x-8=0\). \hfill(Bài 15a)
+\loigiai \(=x^2(x^2-2)-2x(x^2-2)+4(x^2-2)=(x^2-2)(x^2-2x+4)\Rightarrow x=\pm\sqrt2,\ 1\pm i\sqrt3\).
+\end{dang}
+
+\begin{dang}{11}{Tìm nghiệm hữu tỉ}
+\vd \(X^5-2X^4-4X^3+4X^2-5X+6\). \hfill(Bài 16)
+\loigiai Ứng viên \(\pm1,\pm2,\pm3,\pm6\); thử được \(1,3,-2\); \(P=(X-1)(X-3)(X+2)(X^2+1)\).
+\textit{Chú ý:} \(10X^4-13X^3+15X^2-18X-24\) \textbf{không có} nghiệm hữu tỉ (thử hết các ứng viên).
+\end{dang}
+
+\begin{dang}{12}{Phân tích thành nhân tử trên \(\C\) rồi trên \(\R\)}
+\vd \(X^4+1\) và \(X^5-1\). \hfill(Bài 17)
+\loigiai \(X^4+1=(X^2+1)^2-2X^2=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)\).
+\(X^5-1=(X-1)\left(X^2-2\cos\dfrac{2\pi}5X+1\right)\left(X^2-2\cos\dfrac{4\pi}5X+1\right)=(X-1)\left(X^2-\dfrac{\sqrt5-1}2X+1\right)\left(X^2+\dfrac{\sqrt5+1}2X+1\right)\).
+\end{dang}
+
+\begin{dang}{13}{Phân tích phân thức đơn giản}
+\vd \(\dfrac{2}{(X-1)(X-2)(X-3)}\) và \(\dfrac{X^6-X^2+1}{(X-1)^3}\). \hfill(Bài 19)
+\loigiai Che nhân tử: \(\dfrac1{X-1}-\dfrac2{X-2}+\dfrac1{X-3}\).
+Đặt \(Y=X-1\): tử \(=Y^6+6Y^5+15Y^4+20Y^3+14Y^2+4Y+1\) nên
+\(\dfrac{X^6-X^2+1}{(X-1)^3}=X^3+3X^2+6X+10+\dfrac{14}{X-1}+\dfrac{4}{(X-1)^2}+\dfrac{1}{(X-1)^3}\).
+\end{dang}
+
+\begin{dang}{14}{Kiểm tra nhóm / vành / trường}
+\textbf{Cách làm:} kiểm tra phép toán đóng, rồi từng tiên đề; bác bỏ chỉ cần một phản ví dụ.
+\vd \(\Z_n\) là trường \(\iff n\) nguyên tố.
+\loigiai Nếu \(n=ab\) (\(1<a,b<n\)) thì \([a][b]=[0]\) nên \([a]\) không khả nghịch. Nếu \(n=p\) nguyên tố và \(p\nmid a\) thì Bézout cho \(ua+vp=1\Rightarrow[u][a]=[1]\).
+\end{dang}
+
+% =========================================================
+\part*{Phần III. Bảng công thức cần thuộc}
+\addcontentsline{toc}{part}{Phần III. Bảng công thức cần thuộc}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{5.2cm}p{11.3cm}@{}}\toprule
+Lũy thừa của \(i\) & \(i^{4k}=1,\ i^{4k+1}=i,\ i^{4k+2}=-1,\ i^{4k+3}=-i\) \\
+Chia số phức & \(\dfrac{a+ib}{c+id}=\dfrac{(a+ib)(c-id)}{c^2+d^2}\) \\
+Modul — argument & \(r=\sqrt{a^2+b^2}\), \(\cos\varphi=\dfrac ar\), \(\sin\varphi=\dfrac br\), \(\arg z\in(-\pi,\pi]\) \\
+De Moivre & \((r(\cos\varphi+i\sin\varphi))^n=r^n(\cos n\varphi+i\sin n\varphi)\) \\
+Căn bậc \(n\) & \(w_k=\sqrt[n]r\left(\cos\frac{\varphi+2k\pi}n+i\sin\frac{\varphi+2k\pi}n\right)\), \(k=0,\dots,n-1\) \\
+Euler & \(\cos x=\frac{e^{ix}+e^{-ix}}2,\ \sin x=\frac{e^{ix}-e^{-ix}}{2i}\) \\
+Chia Euclid & \(P_0=QP_1+R,\ \deg R<\deg P_1\) \\
+Bézout (UCLN) & \(UP_0+VP_1=\gcd(P_0,P_1)\); \(U_k=U_{k-2}-Q_{k-1}U_{k-1}\) \\
+Bézout (nghiệm) & dư của \(P\) chia \(X-c\) bằng \(P(c)\) \\
+Viète & \(\sum z_k=-\frac{a_1}{a_0}\), \(\prod z_k=(-1)^n\frac{a_n}{a_0}\) \\
+Biệt thức bậc 3 & \(x^3+px+q\): \(\prod_{i<j}(x_i-x_j)^2=-4p^3-27q^2\) \\
+Cardano & \(u^3,v^3\) là nghiệm của \(t^2+qt-\frac{p^3}{27}=0\), \(uv=-\frac p3\) \\
+Nghiệm hữu tỉ & \(\frac pq\): \(p\mid a_0,\ q\mid a_n\) \\
+Che nhân tử & nghiệm đơn \(a\) của \(Q\): hệ số của \(\frac1{X-a}\) là \(\frac{P(a)}{Q'(a)}\) \\
+Ghép liên hợp & \((X-e^{i\theta})(X-e^{-i\theta})=X^2-2\cos\theta X+1\) \\\bottomrule
+\end{tabular}
+\end{center}
+
+\part*{Phần IV. Đáp số nhanh 19 bài tập Chương 0}
+\addcontentsline{toc}{part}{Phần IV. Đáp số nhanh 19 bài tập Chương 0}
+\begin{multicols}{2}\small
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item \(-i\); \(\frac{99}{1346}+\frac{315}{1346}i\); \(16-16\sqrt3i\); \(1\); \(2^{\frac n2+1}\cos\frac{n\pi}4\); \(\pm\left(\sqrt{\frac{3+2\sqrt3}2}+i\sqrt{\frac{2\sqrt3-3}2}\right)\).
+\item \(\sqrt2,\frac{3\pi}4\); \(2,-\frac{2\pi}3\); \(1024,-\frac\pi3\); \(2^n\cos^n\frac\varphi2\), \(\frac{n\varphi}2\) (khi \(\cos\frac\varphi2>0\)).
+\item \(z^3=-1\): \(-1,\frac12\pm\frac{\sqrt3}2i\); \(z^5=1\): \(e^{2k\pi i/5}\); \(z^6=-27\): \(\sqrt3e^{i(2k+1)\pi/6}\); \(z^8\): \(2^{-1/16}e^{i(\frac{5\pi}{96}+\frac{k\pi}4)}\).
+\item Khai triển \((\cos x+i\sin x)^n\).
+\item \(\frac{3\sin x-\sin3x}4\); \(\frac{3-4\cos2x+\cos4x}8\); \(\frac{10\cos x+5\cos3x+\cos5x}{16}\); \(\frac{10+15\cos2x+6\cos4x+\cos6x}{32}\).
+\item \(n\) nếu \(\omega=1\); \(0\) nếu \(\omega\ne1\).
+\item a) \(n\); b) \(0\).
+\item \(Q=2X^2+3X+11,R=25X-5\); \(Q=X^3-X^2+3X-3,R=5\).
+\item a) \(X^3+1\); b) \(1\).
+\item a) \(U=\frac{-18X-27}7,V=\frac{6X^2+9X-28}7\); b) \(U=\frac{19X^3-48X^2+5X-37}{6}\), \(V=-\frac{19X^4+9X^3-25X^2-44X-31}6\).
+\item Đồng nhất hệ số; áp dụng cho \(z^n-1\).
+\item \(a^2[(x_1+x_2)^2-4x_1x_2]\).
+\item Dùng \(\prod f'(x_i)=-\Delta\).
+\item a) \(-3,\frac{3\pm i\sqrt3}2\); b) \(2,-1\pm4\sqrt3i\); c) \(-7,-1\pm i\sqrt3\); d) \(-1,\frac{-5\pm5\sqrt3i}2\).
+\item a) \(\pm\sqrt2,1\pm i\sqrt3\); b) \(\pm\sqrt2,\frac{1\pm i\sqrt3}2\).
+\item \(2\); \(1,3,-2\); không có.
+\item Ghép cặp nghiệm liên hợp \(e^{\pm i\theta}\).
+\item Viết \(Q=(X-a)Q_1\), \(Q'(a)=Q_1(a)\).
+\item Xem lời giải chi tiết trên web.
+\end{enumerate}
+\end{multicols}
+\end{document}
