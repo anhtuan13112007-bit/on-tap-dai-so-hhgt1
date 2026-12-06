@@ -857,4 +857,219 @@
     }
     wrap.querySelector("button").onclick = run; [ty, side].forEach((x) => (x.onchange = run)); run(); host.appendChild(wrap);
   };
+
+  /* =========================================================
+     CHƯƠNG 3 — KHÔNG GIAN VECTOR (độc lập tuyến tính, cơ sở, tọa độ, chuyển cơ sở, tổng & giao)
+     Vector của Kⁿ nhập mỗi dòng một vector; đa thức được đồng nhất với vector hệ số theo 1, X, X², …
+     ========================================================= */
+  function polyParse(s) { // "2X^2 + X - 1/2" → [hệ số của 1, X, X², …]
+    const t = String(s).replace(/\s+/g, "").replace(/x/g, "X").replace(/\*/g, "").replace(/−/g, "-");
+    if (!t) throw new Error("Đa thức rỗng");
+    const co = [];
+    (t.match(/[+-]?[^+-]+/g) || []).forEach((tm) => {
+      const m = tm.match(/^([+-]?)([0-9./]*)(X(?:\^\{?(\d+)\}?)?)?$/);
+      if (!m || (!m[2] && !m[3])) throw new Error("Không đọc được hạng tử: " + tm);
+      const k = m[3] ? (m[4] ? parseInt(m[4], 10) : 1) : 0;
+      let c = m[2] ? Fr.parse(m[2]) : new Fr(1n);
+      if (m[1] === "-") c = c.neg();
+      while (co.length <= k) co.push(new Fr(0n));
+      co[k] = co[k].add(c);
+    });
+    return co;
+  }
+  const pvars = (n) => Array.from({ length: n }, (_, k) => (k === 0 ? "" : k === 1 ? "X" : `X^{${k}}`));
+  const polyTex = (co) => linTex(co, pvars(co.length));
+  const vecTex = (v) => `(${v.map((x) => x.tex()).join(",\\,")})`;
+  /* đọc danh sách vector/đa thức; extra = các vector thêm (vd x) cùng không gian */
+  function readVecs(txt, mode, extra = []) {
+    const lines = String(txt).split(/\n|;/).map((x) => x.trim()).filter(Boolean);
+    if (!lines.length) throw new Error("Chưa nhập vector nào");
+    const ex = extra.map((x) => String(x || "").trim()).filter(Boolean);
+    let P = lines.concat(ex).map((l) => (mode === "poly" ? polyParse(l) : MX.parse(l)[0]));
+    const N = Math.max(...P.map((p) => p.length));
+    if (mode === "poly") P = P.map((p) => p.concat(Array.from({ length: N - p.length }, () => new Fr(0n))));
+    else if (P.some((p) => p.length !== N)) throw new Error("Các vector phải có cùng số tọa độ");
+    const poly = mode === "poly";
+    return { V: P.slice(0, lines.length), X: P.slice(lines.length), N, tex: poly ? polyTex : vecTex, sp: poly ? `\\mathbb R_{${N - 1}}[X]` : `K^{${N}}`, nm: poly ? "p" : "v", poly };
+  }
+  /* cơ sở không gian nghiệm của Ax = 0 (từ dạng bậc thang rút gọn) */
+  function kernel(A) {
+    const G = MX.gauss(A, { jordan: true }), n = A[0].length, piv = G.pivots.map((p) => p[1]);
+    const free = [...Array(n).keys()].filter((j) => !piv.includes(j));
+    const basis = free.map((f) => { const v = Array.from({ length: n }, () => new Fr(0n)); v[f] = new Fr(1n); G.pivots.forEach(([i, j]) => { v[j] = G.R[i][f].neg(); }); return v; });
+    return { G, free, piv, basis };
+  }
+  const nonzeroRows = (R) => R.filter((r) => r.some((x) => !x.isZero()));
+  const vecLine = (I, names, V) => V.map((v, i) => `$${names[i]}=${I.tex(v)}$`).join(", ");
+  const modeHtml = (sel) => `<label>Loại:</label><select class="inp mode"><option value="vec"${sel === "vec" ? " selected" : ""}>Vector trong Kⁿ</option><option value="poly"${sel === "poly" ? " selected" : ""}>Đa thức trong Rₙ[X]</option></select>`;
+  const vecHint = `<p class="muted" style="font-size:12.5px;margin:4px 0">Mỗi dòng <b>một vector</b> (các tọa độ cách nhau bằng dấu cách hoặc dấu phẩy, phân số viết <b>1/2</b>) hoặc <b>một đa thức</b> (ví dụ <b>2X^2+X+1</b>).</p>`;
+  /* hộp chọn ví dụ: EX = [[nhãn, loại, nội dung, nội dung 2?, nội dung 3?], …] */
+  function exSelect(EX) { return `<label>Ví dụ:</label><select class="inp ex">${EX.map((e, i) => `<option value="${i}">${e[0]}</option>`).join("")}<option value="-1">Tự nhập</option></select>`; }
+
+  /* ---------- C3.1 Độc lập tuyến tính & hạng hệ vector (mini dùng trong video: data-m="1 1 0;0 1 1") ---------- */
+  W.linind = function (host, opt = {}) {
+    mxCss();
+    if (opt.mini) {
+      const V = MX.parse(String(opt.m || "1 1 0;0 1 1;2 6 4").replace(/_/g, " ")), m = V.length, A = MX.T(V);
+      const G = MX.gauss(A), K = kernel(A), names = V.map((_, i) => `v_{${i + 1}}`);
+      const rel = K.basis.length ? linTex(intVec(K.basis[0]), names) + "=0" : "";
+      const wrap = h(`<div style="text-align:center;color:#e6edff"><div class="g-m"></div><div style="font-size:14px"></div></div>`);
+      wrap.querySelector(".g-m").innerHTML = `<div style="font-size:12.5px">Các cột: $${names.join(",\\ ")}$</div>` + mxBox(MX.tex(A), true) + mxBox(`\\xrightarrow{\\text{Gauss}}${MX.tex(G.R, { hl: G.pivots })}`, true);
+      wrap.lastElementChild.innerHTML = `Hạng $=${G.rank}$, số vector $=${m}$ ⇒ ${G.rank === m ? "<b>độc lập tuyến tính</b>" : `<b>phụ thuộc tuyến tính</b>: $${rel}$`}`;
+      D.math(wrap); host.appendChild(wrap); return;
+    }
+    const EX = [["Bài 7: a, b, x", "vec", "1 1 0\n0 1 1\n2 6 4"], ["Bài 8 với α = 3, β = 7/5", "vec", "1 2 3 1\n3 1 2 3\n0 1 7/5 0"], ["Bài 10 với m = −3/5", "poly", "2X^2+X+1\nX^2+3X+1\n-2X^2+X-3/5"], ["Bài 10 với m = 1", "poly", "2X^2+X+1\nX^2+3X+1\n-2X^2+X+1"], ["Bài 17: e₂, e₃, e₄", "vec", "1 2 1 0\n3 2 5 2\n6 6 9 2"], ["4 vector trong R³", "vec", "1 0 1\n2 1 0\n0 1 1\n1 1 1"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}${modeHtml(EX[0][1])}</div>${mxArea(EX[0][2], 4)}${vecHint}
+      <button class="btn primary sm">Kiểm tra</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), mode = wrap.querySelector(".mode"), ta = wrap.querySelector("textarea"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { mode.value = e[1]; ta.value = e[2]; run(); } };
+    function run() {
+      try {
+        const I = readVecs(ta.value, mode.value), V = I.V, m = V.length, A = MX.T(V);
+        const names = V.map((_, i) => `${I.nm}_{${i + 1}}`);
+        let s = `<p>Hệ ${m} vector trong $${I.sp}$: ${vecLine(I, names, V)}.</p>`;
+        if (I.poly) s += `<p class="muted">Đồng nhất mỗi đa thức với <b>vector hệ số</b> theo cơ sở chính tắc $1,X,\\dots,X^{${I.N - 1}}$ (tọa độ trong cơ sở đó).</p>`;
+        s += `<p>Xét $\\alpha_1${names[0]}+\\cdots+\\alpha_{${m}}${names[m - 1]}=0$. So sánh từng tọa độ được <b>hệ thuần nhất</b> có ma trận hệ số là ma trận mà <b>các cột</b> là các vector. Khử Gauss:</p>`;
+        const G = MX.gauss(A); s += gaussHtml(A, G);
+        const r = G.rank;
+        s += `<div class="readout">Hạng của hệ vector $=\\operatorname{rank}=${r}$ (số dòng khác 0). `;
+        if (r === m) s += `$r=${m}$ = số vector ⇒ hệ chỉ có nghiệm tầm thường $\\alpha_1=\\cdots=\\alpha_{${m}}=0$ ⇒ <b>độc lập tuyến tính</b>.${m === I.N ? ` Vì có đúng $${m}=\\dim ${I.sp}$ vector nên đây là một <b>cơ sở</b> của $${I.sp}$.` : ""}</div>`;
+        else {
+          const K = kernel(A), c = intVec(K.basis[0]), piv = K.piv;
+          s += `$r=${r}<${m}$ ⇒ hệ có ẩn tự do ⇒ có nghiệm <b>không tầm thường</b>, ví dụ $(\\alpha_i)=${vecTex(c)}$ ⇒ <b>phụ thuộc tuyến tính</b>:<div class="big" style="font-size:17px">$${linTex(c, names)}=0$</div>`;
+          if (m > I.N) s += `(Có thể kết luận ngay: số vector $${m}$ lớn hơn số chiều $${I.N}$.) `;
+          s += `Hệ con độc lập tuyến tính tối đại: các vector ở <b>cột có trụ</b> $${piv.map((j) => names[j]).join(",\\ ")}$ — chúng là một cơ sở của $L(${names.join(",")})$.</div>`;
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "mỗi dòng một vector hoặc một đa thức"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; mode.onchange = run; D.math(wrap); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C3.2 Cơ sở & số chiều của L(S); x có thuộc L(S)? ---------- */
+  W.spanbasis = function (host) {
+    mxCss();
+    const EX = [["Bài 17b: L(e₁, e₂, e₃)", "vec", "1 0 2 1\n1 2 1 0\n3 2 5 2", "6 6 9 2"], ["Bài 7: x ∈ L(a, b)?", "vec", "1 1 0\n0 1 1", "2 6 4"], ["Đa thức", "poly", "1+X\nX+X^2\n1-X^2", "3+2X-X^2"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}${modeHtml("vec")}</div><label class="muted">Hệ sinh $S$</label>${mxArea(EX[0][2], 4)}${vecHint}
+      <div class="field"><label>Vector $x$ (tùy chọn):</label><input type="text" class="wfull xin" value="${EX[0][3]}" style="max-width:260px"></div>
+      <button class="btn primary sm">Tìm cơ sở</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), mode = wrap.querySelector(".mode"), ta = wrap.querySelector("textarea"), xin = wrap.querySelector(".xin"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { mode.value = e[1]; ta.value = e[2]; xin.value = e[3] || ""; run(); } };
+    function run() {
+      try {
+        const I = readVecs(ta.value, mode.value, [xin.value]), V = I.V, m = V.length, names = V.map((_, i) => `${I.nm}_{${i + 1}}`);
+        let s = `<p>$S$: ${vecLine(I, names, V)}. Xếp các vector thành <b>các dòng</b> rồi khử Gauss (biến đổi dòng không làm đổi không gian sinh bởi các dòng):</p>`;
+        const G = MX.gauss(V); s += gaussHtml(V, G);
+        const B = nonzeroRows(G.R).map((r) => intVec(r));
+        s += `<div class="readout">$\\dim L(S)=\\operatorname{rank}S=${G.rank}$. Một cơ sở (các dòng khác 0, đã nhân cho gọn): $${B.map(I.tex).join(";\\ ") || "\\varnothing"}$.`;
+        const Kc = kernel(MX.T(V));
+        s += `<br>Hoặc chọn ngay trong $S$: $${Kc.piv.map((j) => names[j]).join(",\\ ")}$ (các vector ở cột có trụ khi xếp vector thành cột) cũng là một cơ sở.</div>`;
+        if (I.X.length) {
+          const x = I.X[0], Ab = MX.T(V).map((row, i) => row.concat([x[i]])), GX = MX.gauss(Ab, { cols: m, jordan: true });
+          const bad = GX.R.some((row) => row.slice(0, m).every((t) => t.isZero()) && !row[m].isZero());
+          s += `<p>Kiểm tra $x=${I.tex(x)}\\in L(S)$: giải $\\alpha_1${names[0]}+\\cdots+\\alpha_{${m}}${names[m - 1]}=x$, ma trận mở rộng (cột là các vector):</p>` + gaussHtml(Ab, GX, { sep: [m] });
+          if (bad) s += `<div class="readout">Có dòng $0=b\\neq0$ ⇒ hệ vô nghiệm ⇒ <b>$x\\notin L(S)$</b>.</div>`;
+          else {
+            const c = Array.from({ length: m }, () => new Fr(0n)); GX.pivots.forEach(([i, j]) => { c[j] = GX.R[i][m]; });
+            s += `<div class="readout">Hệ có nghiệm ⇒ <b>$x\\in L(S)$</b>, chẳng hạn $x=${linTex(c, names)}$${GX.rank < m ? " (hệ $S$ phụ thuộc nên cách biểu diễn không duy nhất)" : ""}.</div>`;
+          }
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "mỗi dòng một vector hoặc một đa thức"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; mode.onchange = run; D.math(wrap); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C3.3 Tọa độ của vector theo một cơ sở ---------- */
+  W.coords = function (host) {
+    mxCss();
+    const EX = [["Bài 15b (R³)", "vec", "1 1 1\n1 1 2\n1 2 3", "6 9 14"], ["Bài 16 (R⁴)", "vec", "1 2 -1 -2\n2 3 0 -1\n1 2 1 4\n1 3 -1 0", "7 14 -1 2"], ["Bài 20: cơ sở 1, X+1, X²+1, X³+1", "poly", "1\nX+1\nX^2+1\nX^3+1", "1+X+X^2"], ["Không phải cơ sở", "vec", "1 2 3\n2 4 6\n0 1 1", "1 1 1"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}${modeHtml("vec")}</div><label class="muted">Cơ sở $\\mathcal B=(e_1,\\dots,e_n)$</label>${mxArea(EX[0][2], 4)}${vecHint}
+      <div class="field"><label>Vector $x$:</label><input type="text" class="wfull xin" value="${EX[0][3]}" style="max-width:260px"></div>
+      <button class="btn primary sm">Tìm tọa độ</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), mode = wrap.querySelector(".mode"), ta = wrap.querySelector("textarea"), xin = wrap.querySelector(".xin"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { mode.value = e[1]; ta.value = e[2]; xin.value = e[3]; run(); } };
+    function run() {
+      try {
+        const I = readVecs(ta.value, mode.value, [xin.value]), V = I.V, n = I.N, m = V.length, names = V.map((_, i) => `e_{${i + 1}}`);
+        if (!I.X.length) throw new Error("Hãy nhập vector x");
+        const x = I.X[0];
+        let s = `<p>${vecLine(I, names, V)}; $x=${I.tex(x)}$ trong $${I.sp}$ ($\\dim=${n}$).</p>`;
+        if (m !== n) { out.innerHTML = s + `<div class="readout">❌ Có ${m} vector nhưng $\\dim=${n}$ ⇒ <b>không phải cơ sở</b> (một cơ sở phải có đúng $n$ vector).</div>`; D.math(out); return; }
+        const Ab = MX.T(V).map((row, i) => row.concat([x[i]])), G = MX.gauss(Ab, { cols: n, jordan: true });
+        s += `<p>Tìm $x_1,\\dots,x_${n}$ với $x=x_1e_1+\\cdots+x_${n}e_${n}$: lập ma trận mở rộng (các <b>cột</b> là $e_1,\\dots,e_${n}$ và $x$), Gauss–Jordan:</p>` + gaussHtml(Ab, G, { sep: [n] });
+        if (G.rank < n) s += `<div class="readout">❌ Ma trận các cột $e_i$ có hạng $${G.rank}<${n}$ ⇒ $e_1,\\dots,e_${n}$ phụ thuộc tuyến tính ⇒ <b>không phải cơ sở</b>.</div>`;
+        else {
+          const c = G.R.map((row) => row[n]);
+          s += `<div class="readout">✅ Hạng $=${n}$ ⇒ $\\mathcal B$ là <b>cơ sở</b> (độc lập tuyến tính và đủ $n$ vector). Tọa độ: $[x]_{\\mathcal B}=${vecTex(c)}$, tức $x=${linTex(c, names)}$.</div>`;
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "nhập n vector của cơ sở và vector x"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; mode.onchange = run; D.math(wrap); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C3.4 Ma trận chuyển cơ sở ---------- */
+  W.chbasis = function (host) {
+    mxCss();
+    const EX = [["R²: chính tắc → (1,1), (1,2)", "vec", "1 0\n0 1", "1 1\n1 2", "3 5"], ["R³: Bài 15a → Bài 15b", "vec", "1 0 0\n0 1 0\n0 0 1", "1 1 1\n1 1 2\n1 2 3", "6 9 14"], ["R₂[X]: (1, X, X²) → (1, X−1, (X−1)²)", "poly", "1\nX\nX^2", "1\nX-1\nX^2-2X+1", "2+3X+X^2"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}${modeHtml("vec")}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><div><label class="muted">Cơ sở cũ $(e)$</label>${mxArea(EX[0][2], 3)}</div><div><label class="muted">Cơ sở mới $(e')$</label>${mxArea(EX[0][3], 3)}</div></div>${vecHint}
+      <div class="field"><label>Vector $x$ (tùy chọn):</label><input type="text" class="wfull xin" value="${EX[0][4]}" style="max-width:260px"></div>
+      <button class="btn primary sm">Tính ma trận chuyển</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), mode = wrap.querySelector(".mode"), [t1, t2] = wrap.querySelectorAll("textarea"), xin = wrap.querySelector(".xin"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { mode.value = e[1]; t1.value = e[2]; t2.value = e[3]; xin.value = e[4] || ""; run(); } };
+    function run() {
+      try {
+        const n1 = String(t1.value).split(/\n|;/).filter((l) => l.trim()).length;
+        const I = readVecs(t1.value + "\n" + t2.value, mode.value, [xin.value]), n = I.N;
+        const E = I.V.slice(0, n1), E2 = I.V.slice(n1);
+        if (E.length !== n || E2.length !== n) throw new Error(`Mỗi cơ sở của $${I.sp}$ phải có đúng ${n} vector`);
+        if (MX.rank(E) < n) throw new Error("Hệ (e) không độc lập tuyến tính nên không phải cơ sở");
+        if (MX.rank(E2) < n) throw new Error("Hệ (e') không độc lập tuyến tính nên không phải cơ sở");
+        const Aug = MX.T(E).map((row, i) => row.concat(MX.T(E2)[i])), G = MX.gauss(Aug, { cols: n, jordan: true }), T = G.R.map((r) => r.slice(n));
+        let s = `<p>Cột thứ $j$ của ma trận chuyển $T$ từ $(e)$ sang $(e')$ là <b>tọa độ của $e'_j$ trong cơ sở $(e)$</b>. Giải đồng thời $n$ hệ: $(e_1\\cdots e_${n}\\mid e'_1\\cdots e'_${n})\\to(I\\mid T)$:</p>` + gaussHtml(Aug, G, { sep: [n] });
+        s += `<div class="readout">${mxBox("T=" + MX.tex(T), false)}Công thức đổi tọa độ: $[x]_{(e)}=T\\,[x]_{(e')}$, và $T^{-1}$ là ma trận chuyển từ $(e')$ về $(e)$: ${mxBox("T^{-1}=" + MX.tex(MX.inv(T)), false)}</div>`;
+        if (I.X.length) {
+          const x = I.X[0], solve = (B) => MX.gauss(MX.T(B).map((row, i) => row.concat([x[i]])), { cols: n, jordan: true }).R.map((r) => r[n]);
+          const c = solve(E), c2 = solve(E2), Tc2 = MX.mul(T, c2.map((v) => [v])).map((r) => r[0]);
+          s += `<div class="readout">Với $x=${I.tex(x)}$: $[x]_{(e)}=${vecTex(c)}$, $[x]_{(e')}=${vecTex(c2)}$. Kiểm tra $T\\,[x]_{(e')}=${vecTex(Tc2)}$ ${Tc2.every((v, i) => v.eq(c[i])) ? "✔ bằng $[x]_{(e)}$" : "✘"}.</div>`;
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "mỗi cơ sở mỗi dòng một vector"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; mode.onchange = run; D.math(wrap); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C3.5 Tổng và giao hai không gian con, công thức số chiều ---------- */
+  W.sumint = function (host) {
+    mxCss();
+    const EX = [["Hai mặt phẳng trong R³", "vec", "1 0 0\n0 1 0", "0 1 1\n1 1 1"], ["Tổng trực tiếp trong R⁴", "vec", "1 0 1 0\n0 1 0 1", "1 0 0 0\n0 0 1 1"], ["Đa thức trong R₃[X]", "poly", "1+X\nX^2+X^3", "1-X^2\nX+X^3\n1+X+X^2+X^3"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}${modeHtml("vec")}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><div><label class="muted">Hệ sinh của $U$</label>${mxArea(EX[0][2], 3)}</div><div><label class="muted">Hệ sinh của $W$</label>${mxArea(EX[0][3], 3)}</div></div>${vecHint}
+      <button class="btn primary sm">Tính</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), mode = wrap.querySelector(".mode"), [t1, t2] = wrap.querySelectorAll("textarea"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { mode.value = e[1]; t1.value = e[2]; t2.value = e[3]; run(); } };
+    function run() {
+      try {
+        const p = String(t1.value).split(/\n|;/).filter((l) => l.trim()).length;
+        const I = readVecs(t1.value + "\n" + t2.value, mode.value), U = I.V.slice(0, p), Wv = I.V.slice(p), n = I.N;
+        if (!U.length || !Wv.length) throw new Error("Mỗi không gian cần ít nhất một vector sinh");
+        const dU = MX.rank(U), dW = MX.rank(Wv), GS = MX.gauss(I.V), dS = GS.rank;
+        const bS = nonzeroRows(GS.R).map((r) => intVec(r));
+        // giao: a·u = b·w  ⇔  [u_1 … u_p | −w_1 … −w_q] (a; b) = 0
+        const Mcols = MX.T(U.concat(Wv.map((w) => w.map((x) => x.neg()))));
+        const K = kernel(Mcols);
+        let inter = K.basis.map((c) => U.reduce((acc, u, i) => acc.map((x, k) => x.add(c[i].mul(u[k]))), Array.from({ length: n }, () => new Fr(0n))));
+        inter = inter.length ? nonzeroRows(MX.gauss(inter).R).map((r) => intVec(r)) : [];
+        let s = `<p>$U=L(${U.map(I.tex).join(",\\ ")})$, $W=L(${Wv.map(I.tex).join(",\\ ")})$ trong $${I.sp}$.</p>`;
+        s += `<div class="readout">$\\dim U=\\operatorname{rank}=${dU}$, $\\dim W=${dW}$.<br>$U+W$ sinh bởi <b>hợp hai hệ sinh</b> ⇒ $\\dim(U+W)=${dS}$, một cơ sở: $${bS.map(I.tex).join(";\\ ")}$.<br>`;
+        s += `$U\\cap W$: giải $a_1u_1+\\cdots=b_1w_1+\\cdots$ (hệ thuần nhất) ⇒ $\\dim(U\\cap W)=${inter.length}$${inter.length ? `, một cơ sở: $${inter.map(I.tex).join(";\\ ")}$` : ", tức $U\\cap W=\\{0\\}$"}.<br>`;
+        s += `Kiểm tra công thức số chiều: $\\dim(U+W)+\\dim(U\\cap W)=${dS}+${inter.length}=${dS + inter.length}$ và $\\dim U+\\dim W=${dU}+${dW}=${dU + dW}$ ${dS + inter.length === dU + dW ? "✔" : "✘"}.<br>`;
+        s += inter.length ? `$U\\cap W\\neq\\{0\\}$ ⇒ tổng $U+W$ <b>không</b> là tổng trực tiếp.` : `$U\\cap W=\\{0\\}$ ⇒ $U+W=U\\oplus W$ là <b>tổng trực tiếp</b>${dS === n ? ` và bằng cả $${I.sp}$` : ""}.`;
+        out.innerHTML = s + `</div>`; D.math(out);
+      } catch (e) { err(out, e, "mỗi dòng một vector hoặc một đa thức"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; mode.onchange = run; D.math(wrap); run(); host.appendChild(wrap);
+  };
 })();

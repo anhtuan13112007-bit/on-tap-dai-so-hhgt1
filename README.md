@@ -20,7 +20,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 0 | Kiến thức chuẩn bị (Nhóm – Vành – Trường, Số phức, Đa thức) | ✅ Hoàn thành | 3 bài giảng (≈ 34 + 41 + 52 phút) + 5 ôn nhanh | 10 | 14 | 32 | 12 | 22 | 30 |
 | 1 | Không gian vector hình học | ✅ Hoàn thành | 4 bài giảng (≈ 22 + 23 + 30 + 31 phút) + 5 ôn nhanh | 10 | 14 | 40 | 15 | 24 | 30 |
 | 2 | Ma trận – Phương pháp khử Gauss | ✅ Hoàn thành | 3 bài giảng (≈ 20 + 39 + 31 phút) + 5 ôn nhanh | 10 | 14 | 41 | 15 | 28 | 46 |
-| 3 | Không gian vector | ⏳ Chưa làm | | | | | | | |
+| 3 | Không gian vector | ✅ Hoàn thành | 3 bài giảng (≈ 23 + 33 + 23 phút) + 5 ôn nhanh | 9 | 14 | 42 | 15 | 25 | 36 |
 | 4 | Ánh xạ tuyến tính | ⏳ Chưa làm | | | | | | | |
 | 5 | Định thức | ⏳ Chưa làm | | | | | | | |
 <!-- /PROGRESS-TABLE -->
@@ -32,7 +32,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 🎬 Video bài giảng | **Mỗi mục lớn của chương một video dài 20–60 phút.** Với từng mục nhỏ (1.1, 1.2, …): ví dụ quen thuộc ở THPT → khái niệm mới (nhắc lại kiến thức cũ) → chứng minh dễ hiểu (chỉ khi giáo trình có chứng minh) → tóm tắt → bài luyện tập theo đúng dạng bài, giải chậm từng bước; cuối video tổng ôn. Có mục lục bấm nhảy tới từng mục, thanh tiến độ, nhớ vị trí đang xem, giọng đọc tiếng Việt, phụ đề, chỉnh tốc độ, toàn màn hình. Kèm 5 video ôn nhanh 5–7 phút |
 | 📘 Lý thuyết tóm tắt | Định nghĩa, định lý, công thức, **mẹo nhớ**, **bẫy hay gặp**; nút “Đã nắm vững” |
 | 🧭 Dạng bài | Mỗi dạng gồm: nhận diện → các bước giải → ví dụ mẫu → luyện đúng dạng đó |
-| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp) |
+| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp; Chương 3: độc lập tuyến tính và hệ thức liên hệ (cả vector lẫn đa thức), cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con) |
 | 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
 | 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước |
 | 📖 Lời giải chi tiết | **Mọi câu** đều có: 🧠 hướng suy nghĩ → lời giải đánh số từng bước kèm *vì sao* → đáp số; khung **“Kiến thức sử dụng”** ghi rõ mục giáo trình (bấm để mở lý thuyết hoặc nhảy tới đúng đoạn video); khung **“Kiến thức ngoài giáo trình”** giải thích kỹ phần dùng từ THPT (hằng đẳng thức, nhị thức Newton, cấp số nhân, đạo hàm, Viète…) |
@@ -116,6 +116,16 @@ Khi CLI hỏi *“In which directory is your code located?”*, giữ `./`. Khi 
 - Bài 17: với $A$ đã cho, $A^2=A+2I$ (đề in $A+I$); từ đó $A^{-1}=\frac12(A-I)$.
 - Bài 1: tích $CD$ không xác định ($C$ cấp $4\times2$, $D$ cấp $4\times4$) — đã nêu rõ trong lời giải.
 - Bài 35: ma trận thứ nhất không khả nghịch (hạng 2), dù đề yêu cầu tìm ma trận ngược.
+
+**Chương 3**
+
+- Trang 46, Bổ đề thay thế: in $e_1=x_1^{-1}(f_1-x_2e_2+\cdots+x_ne_n)$, đúng là $f_1-x_2e_2-\cdots-x_ne_n$; bước hai in $e_2=y_2^{-1}(f_2-y_1f_1-y_2e_2+\cdots+y_ne_n)$, đúng là $f_2-y_1f_1-y_3e_3-\cdots-y_ne_n$.
+- Trang 47, Mệnh đề 2.4(v): in $\dim W\le V$, đúng là $\dim W\le\dim V$.
+- Trang 47, công thức $A^{-1}$ từ đa thức triệt tiêu: thiếu dấu trừ, đúng là $A^{-1}=-\frac1{a_0}(a_1I+\cdots+a_kA^{k-1})$ (Bài 19b in đúng).
+- Trang 49, ví dụ tính hạng: ma trận trung gian in sai (hai dòng dưới đều phải là $(0,-1,1,-4)$) và cơ sở in $(0,1,1,4)$ không thuộc $L(a_1,a_2,a_3)$; cơ sở đúng là $(1,0,2,2)$, $(0,1,-1,4)$ (hạng 2 vẫn đúng).
+- Trang 50: in $(V_1\times V_{s-1})\times V_s$, đúng là $(V_1\times\cdots\times V_{s-1})\times V_s$.
+- Trang 51, chứng minh $\dim V/W$: in $x_1[e_1]+\cdots+x_n[e_n]$, đúng là $\cdots+x_m[e_m]$.
+- Bài 20: hệ $\{X+4,X^2-1,X^3-X\}$ chỉ có 3 vector trong $\mathbb R_3[X]$ (4 chiều) nên không là cơ sở (đề giữ nguyên).
 
 ## 🤖 Làm tiếp các chương bằng Claude Code
 

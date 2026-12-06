@@ -1,0 +1,518 @@
+% =========================================================
+%  BÀI GIẢNG TÓM TẮT — CHƯƠNG 3: KHÔNG GIAN VECTOR
+%  Môn: Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Theo giáo trình của Tạ Lê Lợi. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\renewcommand{\contentsname}{Mục lục}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Đại số và Hình học giải tích 1}\rhead{\small Chương 3. Không gian vector}\cfoot{\thepage}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+\begin{center}
+{\small TRƯỜNG ĐẠI HỌC ĐÀ LẠT — KHOA TOÁN – TIN HỌC}\\[4pt]
+{\LARGE\bfseries\color{c1} BÀI GIẢNG TÓM TẮT — CHƯƠNG 3}\\[2pt]
+{\Large\bfseries KHÔNG GIAN VECTOR}\\[4pt]
+{\small Không gian con \(\cdot\) Độc lập tuyến tính \(\cdot\) Cơ sở – Số chiều – Tọa độ \(\cdot\) Hạng \(\cdot\) Tổng – Tích – Thương}\\[2pt]
+{\small\itshape Tóm tắt theo giáo trình “Đại số và Hình học giải tích 1” — Tạ Lê Lợi (ĐH Đà Lạt, 2008)}
+\end{center}
+\tableofcontents
+\vspace{4pt}
+\begin{tcolorbox}[colback=c1!4,colframe=c1!60,title=Cách dùng tài liệu]
+Mỗi mục gồm: \textbf{định nghĩa / định lý} (khung xanh, tím), \textbf{mẹo nhớ} (khung cam), \textbf{bẫy hay gặp} (khung đỏ). Phần II tổng hợp \textbf{14 dạng bài} kèm phương pháp và ví dụ giải mẫu. Học xong hãy làm bài tập trên web \textbf{AT ĐSTT} (trắc nghiệm, đúng/sai, trả lời ngắn, tự luận) và dùng \textbf{Phòng thí nghiệm} (độc lập tuyến tính và hạng, cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con) để tự kiểm tra đáp số.
+\end{tcolorbox}
+
+% =========================================================
+\part*{Phần I. Tóm tắt lý thuyết}
+\addcontentsline{toc}{part}{Phần I. Tóm tắt lý thuyết}
+
+\section{Không gian vector – Không gian vector con}
+\begin{dn}{1.1 Không gian vector (8 tiên đề)}
+Cho trường \(K\) (\(K=\R\) hay \(\mathbb C\)). Một \textbf{không gian vector} (không gian tuyến tính) trên \(K\) là bộ ba \((V,+,\cdot)\), \(V\neq\varnothing\), với \textbf{phép cộng} \(V\times V\to V\), \((x,y)\mapsto x+y\) và \textbf{phép nhân với số} \(K\times V\to V\), \((\alpha,x)\mapsto\alpha x\) thỏa, với mọi \(x,y,z\in V\), \(\alpha,\beta\in K\):
+\par\smallskip\noindent
+\begin{tabular}{@{}llll@{\hspace{14pt}}}
+(V1) & \(x+y=y+x\) & (V5) & \((\alpha+\beta)x=\alpha x+\beta x\)\\
+(V2) & \((x+y)+z=x+(y+z)\) & (V6) & \(\alpha(x+y)=\alpha x+\alpha y\)\\
+(V3) & \(\exists O:\ x+O=x\) & (V7) & \(\alpha(\beta x)=(\alpha\beta)x\)\\
+(V4) & \(\exists -x:\ x+(-x)=O\) & (V8) & \(1x=x\)
+\end{tabular}
+\par\smallskip
+Phần tử của \(V\) gọi là \textbf{vector}, phần tử của \(K\) gọi là \textbf{vô hướng} (số). Phép trừ: \(x-y=x+(-y)\).
+\end{dn}
+\begin{ct}{Các mô hình quan trọng}
+\begin{itemize}
+\item Không gian vector hình học (Chương 1) — mô hình trực quan.
+\item \(K^n=\{(x_1,\dots,x_n):x_i\in K\}\), cộng và nhân số \textbf{theo từng tọa độ} (viết dạng cột khi làm với ma trận).
+\item \(Mat_K(m,n)\) với phép cộng ma trận và nhân số với ma trận (Chương 2).
+\item \(K[X]\) các đa thức, \(K_n[X]\) các đa thức bậc \(\le n\).
+\item Không gian hàm: \(F[a,b]\) (mọi hàm trên \([a,b]\)), \(C[a,b]\) (liên tục), \(C^k(a,b)\) (khả vi liên tục đến cấp \(k\)), \(R[a,b]\) (khả tích).
+\end{itemize}
+\end{ct}
+\begin{dl}{Mệnh đề (tính chất)}
+Với mọi \(x,y,z\in V\), \(\alpha\in K\): (1) \(O\) là vector \textbf{duy nhất} thỏa \(O+x=x+O=x\); (2) \(-x\) \textbf{duy nhất}; (3) \textbf{giản ước}: \(x+z=y+z\Rightarrow x=y\); (4) \textbf{chuyển vế}: \(x+y=z\Rightarrow x=z-y\); (5) \(0x=O\) và \(\alpha O=O\); (6) \((-1)x=-x\).
+\par\smallskip\textit{Chứng minh (1).} Nếu \(O'\) cũng có tính chất như \(O\) thì \(O'\overset{(V3)}{=}O'+O\overset{(gt)}{=}O\).
+\par\textit{Chứng minh (5).} \(x\overset{(V8)}{=}1x=(1+0)x\overset{(V5)}{=}1x+0x=x+0x\), giản ước \(\Rightarrow 0x=O\). \(\square\)
+\end{dl}
+\begin{meo}{“4 cho phép cộng, 4 cho phép nhân”}
+(V1)–(V4) chỉ nói về \textbf{phép cộng}: giao hoán, kết hợp, có \(O\), có đối — giống hệt nhóm Abel. (V5)–(V8) nói về \textbf{phép nhân số}: hai luật phân phối, “kết hợp” \(\alpha(\beta x)=(\alpha\beta)x\) và \(1x=x\). Mọi thứ làm được với vector tọa độ ở lớp 10 đều làm được trong một không gian vector bất kỳ.
+\end{meo}
+\begin{bay}{kiểm đủ 8 tiên đề}
+Muốn chứng minh một tập \textbf{là} không gian vector phải kiểm \textbf{đủ 8 tiên đề} (và hai phép toán phải \textbf{đóng} trong \(V\)). Muốn chứng minh \textbf{không phải} chỉ cần \textbf{một} tiên đề sai với \textbf{một} ví dụ cụ thể. Vector không \(O\) của không gian hàm là \textbf{hàm hằng 0}; của \(Mat_K(m,n)\) là ma trận không; của \(K[X]\) là đa thức 0 — không phải số \(0\).
+\end{bay}
+
+\begin{dn}{1.2 Không gian vector con}
+Tập con khác trống \(W\subset V\) là \textbf{không gian vector con} của \(V\) nếu \(W\) là không gian vector với các phép toán của \(V\) hạn chế trên \(W\). Tương đương:
+\[\forall x,y\in W,\ \forall\alpha,\beta\in K:\ \alpha x+\beta y\in W,\]
+tức là \(W\) \textbf{đóng} với phép cộng và phép nhân với số. Mọi không gian con đều chứa vector \(O\) (lấy \(\alpha=\beta=0\)); mọi \(V\) có hai không gian con tầm thường: \(V\) và \(\{O\}\).
+\end{dn}
+\begin{ct}{Ví dụ về không gian con}
+\begin{itemize}
+\item Trong \(\mathbb R^3\) hình học: gốc \(O\), \textbf{đường thẳng qua gốc}, \textbf{mặt phẳng qua gốc}, cả \(\mathbb R^3\).
+\item Tập nghiệm của hệ thuần nhất \(Ax=O\), \(A\in Mat_K(m,n)\), là không gian con của \(K^n\).
+\item \(K_n[X]\subset K[X]\); \(C^k[a,b]\subset C[a,b]\subset R[a,b]\subset F[a,b]\).
+\item Tập nghiệm của phương trình vi phân tuyến tính \(a_ny^{(n)}+\cdots+a_0y=0\) là không gian con của \(C^n(a,b)\).
+\end{itemize}
+\end{ct}
+\begin{dl}{Mệnh đề (giao các không gian con)}
+\textbf{Giao} của một họ không gian con là một không gian con.
+\par\smallskip\textit{Chứng minh.} Nếu \(x,y\in W=\bigcap_{i\in I}W_i\) thì \(\alpha x+\beta y\in W_i\) với mọi \(i\), nên \(\alpha x+\beta y\in W\). \(\square\)
+\par\smallskip\textbf{Nhận xét:} \textbf{hợp} hai không gian con nói chung \textbf{không} là không gian con (hợp hai đường thẳng qua gốc trong mặt phẳng).
+\end{dl}
+\begin{meo}{“3 câu hỏi kiểm tra không gian con”}
+(1) Có chứa \(O\) không? (Không \(\Rightarrow\) dừng, \textbf{không phải}.) (2) Cộng hai phần tử có còn ở trong không? (3) Nhân một số (kể cả số âm, phân số) có còn ở trong không? Điều kiện dạng “\(=0\)”, “tuyến tính thuần nhất” thường cho không gian con; điều kiện dạng “\(=1\)”, “\(\ge0\)”, “là số nguyên”, “tích bằng 0”, “bậc đúng bằng \(k\)” thường \textbf{không}.
+\end{meo}
+\begin{bay}{hay nhầm với không gian con}
+\begin{itemize}
+\item \(x_1+\cdots+x_n=1\): không chứa \(O\) \(\Rightarrow\) không phải (Bài 5b). \(x_1x_2\cdots x_n=0\): chứa \(O\), đóng với nhân số nhưng \textbf{không đóng với phép cộng} (Bài 5c).
+\item Hàm không âm: đóng với phép cộng nhưng nhân với \(-1\) thì hỏng (Bài 1b). Ma trận hệ số nguyên: nhân với \(\frac12\) thì hỏng (Bài 3b).
+\item Câu “\(x+y\in W\Rightarrow x,y\in W\)” là \textbf{sai} (Bài 22a): \(x=v\notin W\), \(y=-v\) cho \(x+y=O\in W\).
+\end{itemize}
+\end{bay}
+
+\begin{dn}{1.3 Không gian con sinh bởi một tập}
+Cho \(A\subset V\), \(A\neq\varnothing\). Tồn tại duy nhất \textbf{không gian con bé nhất chứa \(A\)}, ký hiệu \(L(A)\) — \textbf{không gian sinh bởi \(A\)}; nó là giao của mọi không gian con chứa \(A\). Nếu \(A=\{e_1,\dots,e_n\}\) thì
+\[L(A)=\{x_1e_1+\cdots+x_ne_n:\ x_i\in K\}.\]
+Nếu \(A\) vô hạn: \(L(A)\) gồm các tổng \textbf{hữu hạn} \(\sum x_ie_i\) (\(e_i\in A\)).
+\end{dn}
+\begin{meo}{không gian sinh}
+\(L(e)\) = \textbf{đường thẳng} qua gốc (nếu \(e\neq O\)); \(L(e_1,e_2)\) = \textbf{mặt phẳng} qua gốc (nếu \(e_1,e_2\) không cùng phương). “Sinh ra” = “lấy mọi tổ hợp tuyến tính”.
+\end{meo}
+\begin{bay}{chứng minh \(L(A)=L(B)\)}
+Chỉ cần chỉ ra \textbf{mỗi vector của \(A\)} thuộc \(L(B)\) và \textbf{mỗi vector của \(B\)} thuộc \(L(A)\) (vì \(L\) là không gian con bé nhất) — Bài 12.
+\end{bay}
+
+\section{Cơ sở – Số chiều – Tọa độ}
+\begin{dn}{2.1 Tổ hợp tuyến tính, hệ sinh, hữu hạn chiều}
+Vector \(x=x_1e_1+\cdots+x_ne_n\) (\(x_i\in K\)) gọi là \textbf{tổ hợp tuyến tính} của \(e_1,\dots,e_n\). \(A\) là \textbf{hệ sinh} của \(V\) nếu \(L(A)=V\). \(V\) \textbf{hữu hạn chiều} nếu có một hệ sinh hữu hạn; ngược lại là \textbf{vô hạn chiều} (ví dụ \(K[X]\), \(F[a,b]\)).
+\end{dn}
+\begin{dl}{Nhận xét (kiểm tra trong \(K^n\))}
+\(b\) là tổ hợp tuyến tính của \(a_1,\dots,a_n\in K^n\) \(\iff\) hệ \(x_1a_1+\cdots+x_na_n=b\) \textbf{có nghiệm} — giải bằng Gauss trên ma trận mở rộng \((a_1\ \cdots\ a_n\mid b)\) với \(a_i\) là \textbf{cột}.
+\par\smallskip\textit{Ví dụ (tr. 44–45).} \(b=(7,6,1)\) có là tổ hợp tuyến tính của \(a_1=(1,2,3)\), \(a_2=(-2,-5,2)\)?
+\[\left(\begin{array}{rr|r}1&-2&7\\2&-5&6\\3&2&1\end{array}\right)\to\left(\begin{array}{rr|r}1&-2&7\\0&-1&-8\\0&8&-20\end{array}\right)\to\left(\begin{array}{rr|r}1&-2&7\\0&-1&-8\\0&0&-84\end{array}\right)\]
+Dòng cuối \(0=-84\Rightarrow\) vô nghiệm \(\Rightarrow b\) \textbf{không} là tổ hợp tuyến tính của \(a_1,a_2\).
+\end{dl}
+\begin{bay}{dòng hay cột?}
+Xếp \(a_i\) thành \textbf{cột} khi giải \(x_1a_1+\cdots=b\); xếp thành \textbf{dòng} khi tính hạng / tìm cơ sở của \(L\) (mục 2.6). Đừng lẫn.
+\end{bay}
+
+\begin{dn}{2.2 Độc lập tuyến tính – phụ thuộc tuyến tính}
+Hệ \(e_1,\dots,e_n\) \textbf{phụ thuộc tuyến tính} (PTTT) nếu có \(x_1,\dots,x_n\in K\) \textbf{không đồng thời bằng 0} sao cho \(x_1e_1+\cdots+x_ne_n=O\). Ngược lại hệ \textbf{độc lập tuyến tính} (ĐLTT):
+\[x_1e_1+\cdots+x_ne_n=O\ \Longrightarrow\ x_1=\cdots=x_n=0.\]
+\end{dn}
+\begin{dl}{Nhận xét}
+\begin{itemize}
+\item Hệ PTTT \(\iff\) có một \(e_i\) là \textbf{tổ hợp tuyến tính của các vector còn lại}.
+\item Hệ ĐLTT \textbf{không chứa} vector \(O\); hệ con của hệ ĐLTT là ĐLTT.
+\item Trong \(K^n\): \(a_1,\dots,a_p\) ĐLTT \(\iff\) hệ thuần nhất \(x_1a_1+\cdots+x_pa_p=O\) chỉ có \textbf{nghiệm tầm thường} \(\iff\rank(a_1\cdots a_p)=p\).
+\end{itemize}
+\textit{Ví dụ (tr. 45–46).} \(a_1=(1,-2,-1)\), \(a_2=(-1,1,0)\), \(a_3=(1,0,1)\): \(a_1+2a_2+a_3=(0,0,0)\) \(\Rightarrow\) PTTT, tức ba vector \textbf{đồng phẳng}.
+\end{dl}
+\begin{ct}{Hình học (Chương 1) \(\leftrightarrow\) đại số}
+\[\begin{array}{ll}\text{2 vector PTTT}&\iff\text{cùng phương (song song)}\\ \text{3 vector PTTT}&\iff\text{đồng phẳng}\\ \text{trong }\mathbb R^3:\ u,v,w\text{ ĐLTT}&\iff[u,v,w]=(u\times v)\cdot w\neq0\end{array}\]
+\end{ct}
+\begin{meo}{“ĐLTT = không ai thừa”}
+Một hệ ĐLTT là hệ mà \textbf{không vector nào biểu diễn được qua các vector khác}. Kiểm tra trong \(K^n\): lập ma trận, khử Gauss, đếm số dòng khác 0: \textbf{bằng số vector} \(\Rightarrow\) ĐLTT; \textbf{nhỏ hơn} \(\Rightarrow\) PTTT. Có \(n\) vector trong \(K^n\): ĐLTT \(\iff\) định thức \(\neq0\).
+\end{meo}
+\begin{bay}{ĐLTT}
+\begin{itemize}
+\item “\(x_1e_1+\cdots=O\) với \(x_1=\cdots=0\)” thì \textbf{hệ nào cũng đúng} — ĐLTT nghĩa là đó là \textbf{cách duy nhất}.
+\item Số vector \(\le n\) trong \(K^n\) \textbf{chưa chắc} ĐLTT (Bài 22b); số vector \(>n\) thì \textbf{chắc chắn} PTTT (Bài 22c). Hợp hai hệ ĐLTT có thể PTTT (Bài 22e).
+\item Với hàm số: đẳng thức phải đúng \textbf{với mọi \(x\)} — được phép thay nhiều giá trị \(x\) hoặc lấy đạo hàm (Bài 13).
+\end{itemize}
+\end{bay}
+
+\begin{dn}{Cơ sở}
+Tập \(\mathcal B\subset V\) là một \textbf{cơ sở} của \(V\) nếu (B1) \(\mathcal B\) là \textbf{hệ sinh}: \(L(\mathcal B)=V\); và (B2) \(\mathcal B\) \textbf{ĐLTT}. Ví dụ: \textbf{cơ sở chính tắc} \(e_1=(1,0,\dots,0),\dots,e_n=(0,\dots,0,1)\) của \(K^n\); \(\{1,X,\dots,X^n\}\) của \(K_n[X]\); \(\{1,X,X^2,\dots\}\) của \(K[X]\).
+\end{dn}
+\begin{dl}{2.3 Định lý (cơ sở – số chiều)}
+(i) Mọi không gian vector \(V\neq\{O\}\) đều có cơ sở. (ii) Mọi cơ sở của \(V\) có \textbf{cùng số phần tử}. Từ đó định nghĩa \textbf{số chiều}:
+\[\dim_KV=\text{số phần tử của một cơ sở},\qquad \dim_K\{O\}=0.\]
+\textbf{Bổ đề (thay thế):} nếu \(\{e_1,\dots,e_n\}\) là cơ sở và \(f_1,\dots,f_m\) ĐLTT thì \(m\le n\).
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (tr. 46)}
+Bổ đề thay thế: giáo trình in \(e_1=x_1^{-1}(f_1-x_2e_2+\cdots+x_ne_n)\); đúng là \(e_1=x_1^{-1}(f_1-x_2e_2-\cdots-x_ne_n)\). Bước hai in \(e_2=y_2^{-1}(f_2-y_1f_1-y_2e_2+\cdots+y_ne_n)\); đúng là \(e_2=y_2^{-1}(f_2-y_1f_1-y_3e_3-\cdots-y_ne_n)\).
+\end{bay}
+\begin{ct}{Số chiều cần thuộc}
+\[\dim K^n=n,\quad \dim Mat_K(m,n)=mn\ (\text{cơ sở }E_{ij}),\quad \dim_{\R}\mathbb C=2\ (\text{cơ sở }1,i),\quad \dim K_n[X]=n+1.\]
+\end{ct}
+\begin{dl}{2.4 Mệnh đề (\(\dim V=n\))}
+(i) Mọi hệ sinh của \(V\) đều \textbf{chứa} một cơ sở. (ii) Mọi hệ \textbf{\(>n\) vector} đều PTTT. (iii) Mọi hệ \textbf{\(n\) vector ĐLTT} là cơ sở. (iv) Mọi hệ ĐLTT \textbf{\(<n\) vector} đều \textbf{bổ sung} được thành cơ sở. (v) \(W\) là không gian con \(\Rightarrow\dim W\le\dim V\), dấu “\(=\)” \(\iff W=V\).
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (tr. 47)}
+Mệnh đề 2.4(v) in “\(\dim W\le V\)”; đúng là \(\dim W\le\dim V\).
+\end{bay}
+\begin{dl}{Ví dụ — đa thức triệt tiêu ma trận}
+\(\dim Mat_K(n)=n^2\) nên \(n^2+1\) ma trận \(I,A,\dots,A^{n^2}\) PTTT \(\Rightarrow\) có đa thức \(P_A(X)=a_0+a_1X+\cdots+a_kX^k\neq0\), \(k\le n^2\), với \(P_A(A)=a_0I+a_1A+\cdots+a_kA^k=0\). Nếu \(a_0\neq0\):
+\[A^{-1}=-\frac1{a_0}\left(a_1I+a_2A+\cdots+a_kA^{k-1}\right).\]
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (tr. 47)}
+Công thức \(A^{-1}\) từ đa thức \(P_A\) in thiếu dấu trừ: từ \(a_0I+a_1A+\cdots+a_kA^k=0\) suy ra \(A\cdot\left(a_1I+\cdots+a_kA^{k-1}\right)=-a_0I\), nên phải có \(-\dfrac1{a_0}\) (Bài 19b in đúng).
+\end{bay}
+\begin{meo}{“đủ người + không ai thừa”}
+Cơ sở = hệ sinh (đủ người làm việc) + ĐLTT (không ai thừa). Khi \textbf{đã biết \(\dim V=n\)} và hệ có đúng \(n\) vector, chỉ cần kiểm \textbf{một} trong hai điều: ĐLTT \textbf{hoặc} sinh ra \(V\) (Mệnh đề 2.4 iii). \(\dim K_n[X]=n+1\) (đừng quên đơn thức \(1=X^0\)!).
+\end{meo}
+\begin{bay}{số chiều}
+\(\dim\mathbb C\) phụ thuộc trường: \(\dim_{\mathbb C}\mathbb C=1\) nhưng \(\dim_{\R}\mathbb C=2\). Hệ \(<n\) vector \textbf{không thể} sinh ra \(V\) (Bài 22d); hệ \(>n\) vector \textbf{không thể} ĐLTT — nên cơ sở luôn có đúng \(n\) vector (Bài 20: \(\{X+4,X^2-1,X^3-X\}\) chỉ có 3 vector trong \(\R_3[X]\) nên không là cơ sở).
+\end{bay}
+
+\begin{dn}{2.5 Tọa độ theo một cơ sở}
+Cho \(\mathcal B=(e_1,\dots,e_n)\) là cơ sở \textbf{được sắp thứ tự} của \(V\). Với mọi \(x\in V\) có \textbf{duy nhất} \((x_1,\dots,x_n)\in K^n\) với \(x=x_1e_1+\cdots+x_ne_n\). Ký hiệu
+\[x_{\mathcal B}=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}:\ \text{tọa độ của }x\text{ theo }\mathcal B.\]
+\textit{Tồn tại} vì \(\mathcal B\) là hệ sinh; \textit{duy nhất} vì \(\mathcal B\) ĐLTT. Tọa độ \textbf{phụ thuộc thứ tự} các vector trong cơ sở.
+\end{dn}
+\begin{dl}{Nhận xét: \((e_1,\dots,e_n)\) là cơ sở của \(K^n\) \(\iff\)}
+\begin{itemize}
+\item với mọi \(b\in K^n\), phương trình \(x_1e_1+\cdots+x_ne_n=b\) có \textbf{duy nhất} nghiệm;
+\item Gauss–Jordan đưa được \((e_1\cdots e_n)\to I_n\); \(\rank(e_1\cdots e_n)=n\);
+\item ma trận \(A=(e_1\cdots e_n)\) \textbf{khả nghịch}.
+\end{itemize}
+\end{dl}
+\begin{ct}{Sơ đồ tìm tọa độ}
+\[(e_1\ e_2\cdots e_n\mid x)\ \xrightarrow{\ \text{Gauss–Jordan}\ }\ (I_n\mid x_{\mathcal B})\qquad(e_i,\ x\text{ viết thành cột}).\]
+\textit{Ví dụ (tr. 48).} Trong \(K^2\) với \(f_1=(1,1)\), \(f_2=(-1,1)\): \(x=X_1f_1+X_2f_2\iff\begin{cases}x_1=X_1-X_2\\x_2=X_1+X_2\end{cases}\Rightarrow x_{\mathcal B}=\dfrac12\begin{pmatrix}x_1+x_2\\x_2-x_1\end{pmatrix}\). Chẳng hạn \(x=(3,5)\) có tọa độ \((4,1)\).
+\end{ct}
+\begin{dl}{Mệnh đề (tọa độ “tuyến tính”)}
+\((x+y)_{\mathcal B}=x_{\mathcal B}+y_{\mathcal B}\), \((\alpha x)_{\mathcal B}=\alpha x_{\mathcal B}\). Khi cố định cơ sở, \(V\) (\(n\) chiều) tương ứng 1–1 với \(K^n\), phép toán trên \(V\) \(\leftrightarrow\) phép toán trên tọa độ: \(K^n\) là “\textbf{bản sao}” của \(V\).
+\par\smallskip\textit{Mở rộng — ma trận chuyển cơ sở.} Cho hai cơ sở \((e)\), \((e')\); ma trận \(T\) có \textbf{cột \(j\) = tọa độ của \(e'_j\) trong \((e)\)} thỏa \(x_{(e)}=T\,x_{(e')}\); tính bằng \((e_1\cdots e_n\mid e'_1\cdots e'_n)\to(I_n\mid T)\) (dùng ở Chương 4).
+\end{dl}
+\begin{meo}{đa thức và ma trận}
+Với đa thức trong \(K_n[X]\) và ma trận trong \(Mat_K(m,n)\): đổi ngay sang \textbf{vector hệ số} theo cơ sở chính tắc (\(1,X,\dots,X^n\) hoặc \(E_{ij}\)) rồi làm như trong \(K^n\). Ví dụ \(p=1+X+X^2\) trong \(\{1,X,X^2,X^3\}\) có tọa độ \((1,1,1,0)\).
+\end{meo}
+\begin{bay}{tọa độ}
+Các \(e_i\) phải xếp thành \textbf{cột} trong sơ đồ; đổi thứ tự cơ sở thì đổi thứ tự tọa độ; phải kiểm tra hệ \textbf{là cơ sở} trước khi nói “tọa độ”.
+\end{bay}
+
+\begin{dn}{2.6 Hạng của hệ vector}
+\[\rank(a_1,\dots,a_m)=\dim L(a_1,\dots,a_m)=\text{số vector ĐLTT cực đại của hệ.}\]
+\end{dn}
+\begin{dl}{Mệnh đề (biến đổi sơ cấp giữ nguyên không gian sinh)}
+Với \(i\neq j\), \(\alpha\in K\setminus\{0\}\): (1) đổi chỗ \(a_i\leftrightarrow a_j\); (2) thay \(a_i\) bởi \(\alpha a_i\); (3) thay \(a_i\) bởi \(a_i+\alpha a_j\) — đều \textbf{không làm đổi} \(L(a_1,\dots,a_m)\). Suy ra hạng của hệ không đổi qua các biến đổi sơ cấp.
+\end{dl}
+\begin{ct}{Sơ đồ tính hạng hệ \(a_1,\dots,a_m\in K^n\)}
+\textbf{Bước 1:} lập ma trận \(A\) mà \textbf{mỗi dòng} là tọa độ một vector. \textbf{Bước 2:} thuật toán Gauss \(\Rightarrow\rank A=\rank(a_1,\dots,a_m)\); các \textbf{dòng khác 0} của dạng bậc thang là một \textbf{cơ sở} của \(L(a_1,\dots,a_m)\).
+\par\smallskip\textit{Ví dụ (tr. 49, đã tính lại).} \(a_1=(1,0,2,2)\), \(a_2=(1,-1,3,-2)\), \(a_3=(2,-1,5,0)\):
+\[\begin{pmatrix}1&0&2&2\\1&-1&3&-2\\2&-1&5&0\end{pmatrix}\xrightarrow{D_2-D_1,\ D_3-2D_1}\begin{pmatrix}1&0&2&2\\0&-1&1&-4\\0&-1&1&-4\end{pmatrix}\xrightarrow{D_3-D_2}\begin{pmatrix}1&0&2&2\\0&-1&1&-4\\0&0&0&0\end{pmatrix}\]
+\(\Rightarrow\rank=2\); một cơ sở của \(L(a_1,a_2,a_3)\): \((1,0,2,2)\), \((0,1,-1,4)\).
+\end{ct}
+\begin{bay}{Lưu ý về giáo trình (tr. 49)}
+Giáo trình in ma trận trung gian là \(\begin{pmatrix}1&0&2&2\\0&1&1&4\\0&1&-1&4\end{pmatrix}\) và cơ sở \((1,0,2,2)\), \((0,1,1,4)\). Tính đúng thì sau \(D_2-D_1\), \(D_3-2D_1\) \textbf{cả hai dòng dưới đều là \((0,-1,1,-4)\)}; vector \((0,1,1,4)\) \textbf{không thuộc} \(L(a_1,a_2,a_3)\), cơ sở đúng là \((1,0,2,2)\), \((0,1,-1,4)\). Kết luận hạng bằng 2 vẫn đúng.
+\end{bay}
+\begin{meo}{“dòng để tính hạng, cột để giải hệ”}
+Hạng hệ vector = hạng ma trận (Chương 2) — xếp dòng hay cột đều cho \textbf{cùng hạng}. Xếp \textbf{dòng} thì dạng bậc thang cho ngay cơ sở của \(L\). Xếp \textbf{cột} thì các cột có trụ chỉ ra những vector \textbf{gốc} tạo thành cơ sở, và cột không trụ cho hệ thức liên hệ.
+\end{meo}
+\begin{bay}{cơ sở gồm vector gốc}
+Các dòng khác 0 sau khi khử là cơ sở của \(L\) nhưng \textbf{không phải} là các vector gốc. Muốn chọn cơ sở \textbf{trong chính hệ đã cho}, hãy xếp vector thành cột và lấy các vector ứng với cột có trụ (Bài 17b: \(L(e_1,e_2,e_3)\) có cơ sở \(e_1,e_2\) vì \(e_3=2e_1+e_2\)).
+\end{bay}
+
+\section{Tổng – Tích – Thương}
+\begin{dn}{3.1 Tổng và tổng trực tiếp}
+Cho \(V_1,V_2\) là không gian con của \(V\).
+\[V_1+V_2=\{x_1+x_2:\ x_1\in V_1,x_2\in V_2\}=L(V_1\cup V_2).\]
+Tổng gọi là \textbf{tổng trực tiếp}, ký hiệu \(V_1\oplus V_2\), nếu \(V_1\cap V_2=\{O\}\). Tổng hai không gian con là không gian con.
+\end{dn}
+\begin{dl}{Mệnh đề}
+\(V_1+V_2\) là tổng trực tiếp \(\iff\) mọi \(x\in V_1+V_2\) có \textbf{duy nhất} cách viết \(x=x_1+x_2\), \(x_1\in V_1\), \(x_2\in V_2\).
+\par\smallskip\textit{Chứng minh.} Nếu \(x_1+x_2=y_1+y_2\) thì \(x_1-y_1=y_2-x_2\in V_1\cap V_2\); khi \(V_1\cap V_2=\{O\}\) suy ra \(x_1=y_1\), \(x_2=y_2\). Ngược lại, \(x\in V_1\cap V_2\) có hai cách viết \(x=x+O=O+x\), duy nhất \(\Rightarrow x=O\). \(\square\)
+\end{dl}
+\begin{dn}{3.2 Phần bù đại số – số đối chiều}
+Với mọi không gian con \(V_1\) của \(V\) tồn tại \(V_2\) sao cho \(V=V_1\oplus V_2\) — \(V_2\) là một \textbf{phần bù đại số} (lấy cơ sở \(\mathcal B_1\) của \(V_1\), bổ sung thành cơ sở \(\mathcal B\) của \(V\), đặt \(V_2=L(\mathcal B\setminus\mathcal B_1)\)). Phần bù \textbf{không duy nhất}, nhưng \(\dim V_2=\dim V-\dim V_1\) không đổi, gọi là \textbf{số đối chiều} \(\operatorname{codim}V_1\).
+\end{dn}
+\begin{ct}{Công thức số chiều (tr. 50)}
+\[\dim(V_1+V_2)=\dim V_1+\dim V_2-\dim(V_1\cap V_2),\qquad \dim V=\dim V_1+\operatorname{codim}V_1.\]
+Ý chứng minh: lấy cơ sở \(\{a_i\}\) của \(V_1\cap V_2\), bổ sung thành \(\{a_i,b_j\}\) của \(V_1\) và \(\{a_i,c_k\}\) của \(V_2\); khi đó \(\{a_i,b_j,c_k\}\) là cơ sở của \(V_1+V_2\).
+\end{ct}
+\begin{meo}{công thức “bao hàm – loại trừ”}
+Giống đếm phần tử hai tập hợp ở lớp 10: \(|A\cup B|=|A|+|B|-|A\cap B|\) — phần chung bị đếm hai lần nên trừ đi một lần. Tổng trực tiếp \(\iff\) phần chung chỉ là \(\{O\}\) \(\iff\dim(V_1+V_2)=\dim V_1+\dim V_2\).
+\end{meo}
+\begin{bay}{tổng, hợp, giao}
+\(V_1+V_2\) \textbf{khác} \(V_1\cup V_2\) (hợp thường không là không gian con). Tổng trực tiếp đòi hỏi giao bằng \(\{O\}\), \textbf{không phải} giao rỗng (giao hai không gian con luôn chứa \(O\)). Cơ sở của \(V_1+V_2\) \textbf{không phải} luôn là hợp hai cơ sở — phải loại phần phụ thuộc (dùng hạng).
+\end{bay}
+
+\begin{dn}{3.3 Tích các không gian vector}
+\(V_1\times V_2=\{(x_1,x_2):x_1\in V_1,x_2\in V_2\}\) với phép toán \textbf{theo từng thành phần}: \((x_1,x_2)+(y_1,y_2)=(x_1+y_1,x_2+y_2)\), \(\alpha(x_1,x_2)=(\alpha x_1,\alpha x_2)\). Tổng quát \(V_1\times\cdots\times V_s=(V_1\times\cdots\times V_{s-1})\times V_s\).
+\par\smallskip\textbf{Mệnh đề:} \(\dim\prod_{i=1}^sV_i=\sum_{i=1}^s\dim V_i\) (cơ sở \((e_i,O)\), \((O,f_j)\)). Ví dụ \(K^n=K\times\cdots\times K\).
+\end{dn}
+\begin{bay}{Lưu ý về giáo trình (tr. 50)}
+Giáo trình in \(V_1\times\cdots\times V_s=(V_1\times V_{s-1})\times V_s\); đúng là \((V_1\times\cdots\times V_{s-1})\times V_s\).
+\end{bay}
+\begin{dn}{3.4 Không gian thương}
+Cho \(W\) là không gian con của \(V\). Quan hệ \textbf{đồng dư modulo \(W\)}: \(x\equiv y\pmod W\iff x-y\in W\) — là quan hệ tương đương, chia \(V\) thành các lớp \([x]=x+W\).
+\[V/W=\{[x]=x+W:\ x\in V\},\qquad [x]+[y]=[x+y],\ \ \alpha[x]=[\alpha x].\]
+Định nghĩa hợp cách, \(V/W\) là không gian vector; vector không của \(V/W\) là \([O]=W\).
+\end{dn}
+\begin{dl}{Mệnh đề (số chiều của không gian thương)}
+\(V\) hữu hạn chiều \(\Rightarrow\dim V/W=\dim V-\dim W=\operatorname{codim}W\). (Nếu \(e_1,\dots,e_m\) là cơ sở của một phần bù của \(W\) thì \([e_1],\dots,[e_m]\) là cơ sở của \(V/W\).)
+\par\smallskip\textit{Ví dụ.} \(W\) là đường thẳng qua gốc trong \(\mathbb R^2\): \([x]\) = đường thẳng qua \(x\) \textbf{song song} với \(W\); \(\mathbb R^2/W\) = tập các đường thẳng song song với \(W\), \(\dim\mathbb R^2/W=2-1=1\).
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (tr. 51)}
+Trong chứng minh \(\dim V/W\), giáo trình in tổng cuối \(x_1[e_1]+\cdots+x_n[e_n]\); đúng là \(x_1[e_1]+\cdots+x_m[e_m]\) (cơ sở có \(m\) phần tử).
+\end{bay}
+\begin{meo}{thương và tích}
+Thương = “\textbf{coi mọi vector của \(W\) như bằng 0}” (giống đồng dư modulo \(n\): coi mọi bội của \(n\) như bằng 0); chiều “mất đi” đúng bằng \(\dim W\). Tích = “\textbf{ghép tọa độ}”: chiều cộng lại.
+\end{meo}
+\begin{bay}{lớp tương đương}
+\([x]=[y]\) \textbf{không} có nghĩa \(x=y\), mà là \(x-y\in W\). Trong \(V/W\): \([x]=[O]\iff x\in W\).
+\end{bay}
+
+% =========================================================
+\part*{Phần II. Các dạng bài tập và phương pháp giải}
+\addcontentsline{toc}{part}{Phần II. Các dạng bài tập và phương pháp giải}
+
+\begin{dang}{1}{Chứng minh một tập là không gian vector (kiểm 8 tiên đề)}
+\textbf{Nhận biết:} cho tập \(V\) với phép cộng, nhân số “theo từng thành phần”, “theo từng điểm” (hàm số, dãy số, ma trận, đa thức…); hỏi \(V\) có là không gian vector trên \(K\) không.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Kiểm hai phép toán \textbf{đóng} trong \(V\).
+\item Kiểm (V1)–(V8): thường quy về tính chất của số thực/phức áp dụng \textbf{tại từng điểm} (từng tọa độ, từng số hạng).
+\item Chỉ rõ vector không \(O\) và vector đối \(-x\) cụ thể.
+\end{enumerate}
+\vd Chứng minh tập \(S\) các dãy số thực với \((u_n)+(v_n)=(u_n+v_n)\), \(\alpha(u_n)=(\alpha u_n)\) là không gian vector trên \(\R\) (Bài 4).
+\loigiai Tổng hai dãy số thực và tích một số thực với dãy số thực vẫn là dãy số thực, nên hai phép toán đóng. (V1), (V2): số hạng thứ \(n\) của \(u+v\) là \(u_n+v_n=v_n+u_n\), đúng với từng \(n\). (V3), (V4): \(O=(0,0,0,\dots)\), \(-u=(-u_n)\). (V5)–(V8): ở số hạng thứ \(n\): \((\alpha+\beta)u_n=\alpha u_n+\beta u_n\), \(\alpha(u_n+v_n)=\alpha u_n+\alpha v_n\), \(\alpha(\beta u_n)=(\alpha\beta)u_n\), \(1u_n=u_n\) — các tính chất của số thực. Vậy \(S\) là không gian vector trên \(\R\).
+\end{dang}
+
+\begin{dang}{2}{Kiểm tra tập con là không gian con (hoặc đưa phản ví dụ)}
+\textbf{Nhận biết:} cho \(W\subset V\) xác định bởi một điều kiện (phương trình, bất đẳng thức, tính liên tục, bậc đa thức…).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Kiểm \(O\in W\) — nếu không thì \textbf{không phải}.
+\item Lấy \(x,y\in W\), \(\alpha,\beta\in K\) tùy ý, chứng minh \(\alpha x+\beta y\) thỏa điều kiện.
+\item Nếu nghi ngờ: tìm \textbf{phản ví dụ cụ thể} (nhân với \(-1\), \(\frac12\); cộng hai phần tử “lệch nhau”).
+\end{enumerate}
+\vd Trong \(K^n\) (\(n\ge2\)), \(W=\{x:x_1x_2\cdots x_n=0\}\) có là không gian con? (Bài 5c)
+\loigiai \(O\in W\) và \(W\) đóng với nhân số: \((\alpha x_1)\cdots(\alpha x_n)=\alpha^nx_1\cdots x_n=0\). Nhưng \(x=(1,0,\dots,0)\in W\), \(y=(0,1,\dots,1)\in W\) mà \(x+y=(1,1,\dots,1)\) có tích bằng \(1\neq0\), vi phạm tiêu chuẩn “\(\alpha x+\beta y\in W\)” với \(\alpha=\beta=1\). Vậy \(W\) \textbf{không} là không gian con.
+\end{dang}
+
+\begin{dang}{3}{Biểu diễn tuyến tính: \(x\) có thuộc \(L(a_1,\dots,a_m)\) không?}
+\textbf{Nhận biết:} hỏi \(x\) có là tổ hợp tuyến tính của các vector cho trước; tìm hệ số; tìm tham số để \(x\in L(\dots)\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Viết \(x=\alpha_1a_1+\cdots+\alpha_ma_m\); so sánh từng tọa độ \(\Rightarrow\) hệ phương trình ẩn \(\alpha_i\).
+\item Lập ma trận mở rộng \((a_1\cdots a_m\mid x)\) (các \(a_i\) là \textbf{cột}), khử Gauss.
+\item Hệ có nghiệm \(\iff x\in L(a_1,\dots,a_m)\); nghiệm cho hệ số.
+\end{enumerate}
+\vd Trong \(\mathbb R^3\): \(a=(1,1,0)\), \(b=(0,1,1)\), \(x=(2,6,4)\). \(x\) có là tổ hợp tuyến tính của \(a,b\)? (Bài 7)
+\loigiai \(\alpha a+\beta b=(\alpha,\ \alpha+\beta,\ \beta)=(2,6,4)\Rightarrow\alpha=2\), \(\beta=4\); kiểm tọa độ 2: \(\alpha+\beta=6\) đúng. Vậy \(x=2a+4b\).
+\end{dang}
+
+\begin{dang}{4}{Xét độc lập / phụ thuộc tuyến tính của hệ vector trong \(K^n\)}
+\textbf{Nhận biết:} cho các vector cụ thể trong \(K^n\) (hoặc đa thức, ma trận — đổi ra vector hệ số); hỏi ĐLTT hay PTTT.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Lập ma trận (dòng hoặc cột là các vector), khử Gauss, tính hạng \(r\).
+\item \(r=\) số vector \(\iff\) ĐLTT; \(r<\) số vector \(\iff\) PTTT.
+\item Số vector \(>n\) \(\Rightarrow\) PTTT ngay. Đúng \(n\) vector: ĐLTT \(\iff\) định thức \(\neq0\).
+\end{enumerate}
+\vd Xét \(a_1=(1,-2,-1)\), \(a_2=(-1,1,0)\), \(a_3=(1,0,1)\) (ví dụ giáo trình tr. 45).
+\loigiai Hệ \(x_1a_1+x_2a_2+x_3a_3=O\) có ma trận hệ số là ma trận các cột: \(\begin{pmatrix}1&-1&1\\-2&1&0\\-1&0&1\end{pmatrix}\xrightarrow{D_2+2D_1,\ D_3+D_1}\begin{pmatrix}1&-1&1\\0&-1&2\\0&-1&2\end{pmatrix}\xrightarrow{D_3-D_2}\begin{pmatrix}1&-1&1\\0&-1&2\\0&0&0\end{pmatrix}\), hạng \(2<3\). Ẩn tự do \(x_3=t\): \(x_2=2t\), \(x_1=t\); với \(t=1\) được \((1,2,1)\). Vậy hệ PTTT: \(a_1+2a_2+a_3=O\) (ba vector đồng phẳng).
+\end{dang}
+
+\begin{dang}{5}{Tìm tham số để hệ ĐLTT / PTTT, tìm hệ thức liên hệ}
+\textbf{Nhận biết:} các vector chứa tham số \(m,\alpha,\beta\); hỏi giá trị tham số để hệ ĐLTT (PTTT), rồi viết hệ thức liên hệ.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Đúng \(n\) vector trong không gian \(n\) chiều: tính định thức ma trận tọa độ, ĐLTT \(\iff\det\neq0\).
+\item Ít vector hơn: khử Gauss, PTTT \(\iff\) hạng \(<\) số vector \(\iff\) các dòng “thừa” triệt tiêu \(\Rightarrow\) phương trình theo tham số.
+\item Thay giá trị tham số, giải hệ thuần nhất để có hệ thức \(\sum\alpha_ia_i=O\).
+\end{enumerate}
+\vd Tìm \(m\) để \(p=2X^2+X+1\), \(q=X^2+3X+1\), \(r=-2X^2+X+m\) ĐLTT trong \(\R_2[X]\) (Bài 10).
+\loigiai Tọa độ theo \((1,X,X^2)\): \((1,1,2)\), \((1,3,1)\), \((m,1,-2)\). Ba vector trong không gian 3 chiều: ĐLTT \(\iff\det\neq0\). \(\begin{vmatrix}1&1&2\\1&3&1\\m&1&-2\end{vmatrix}=1(-6-1)-1(-2-m)+2(1-3m)=-5m-3\). Vậy \(p,q,r\) ĐLTT \(\iff m\neq-\dfrac35\).
+\end{dang}
+
+\begin{dang}{6}{ĐLTT của hệ biểu diễn qua hệ ĐLTT; mệnh đề lý thuyết đúng/sai}
+\textbf{Nhận biết:} cho \(e_1,e_2,e_3\) ĐLTT (không biết tọa độ), xét \(e_1+e_2,\ e_2+e_3,\dots\); hoặc các phát biểu tổng quát về ĐLTT, hệ sinh, không gian con.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Giả sử \(\sum\lambda_if_i=O\), khai triển theo \(e_j\), gom hệ số.
+\item Vì \(e_j\) ĐLTT, mỗi hệ số bằng 0 \(\Rightarrow\) hệ thuần nhất ẩn \(\lambda_i\); chỉ có nghiệm 0 \(\iff\) ĐLTT.
+\item Phát biểu sai: đưa phản ví dụ nhỏ trong \(\mathbb R^2\), \(\mathbb R^3\).
+\end{enumerate}
+\vd \(e_1,e_2,e_3\) ĐLTT. Xét \(e_1+e_2\), \(e_2+e_3\), \(e_3+e_1\) (Bài 9b).
+\loigiai Giả sử \(\lambda_1(e_1+e_2)+\lambda_2(e_2+e_3)+\lambda_3(e_3+e_1)=O\). Gom: \((\lambda_1+\lambda_3)e_1+(\lambda_1+\lambda_2)e_2+(\lambda_2+\lambda_3)e_3=O\). Vì \(e_1,e_2,e_3\) ĐLTT: \(\lambda_1+\lambda_3=\lambda_1+\lambda_2=\lambda_2+\lambda_3=0\). Cộng lại: \(2(\lambda_1+\lambda_2+\lambda_3)=0\), rồi trừ lần lượt từng phương trình \(\Rightarrow\lambda_1=\lambda_2=\lambda_3=0\). Vậy hệ ĐLTT.
+\end{dang}
+
+\begin{dang}{7}{ĐLTT trong không gian hàm; không gian sinh bởi các hàm}
+\textbf{Nhận biết:} hệ hàm \(e^{x},e^{2x},\sin x,\cos x,\cos kx,\cos^kx\)…: chứng minh ĐLTT, hoặc chứng minh hai không gian sinh bằng nhau.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Giả sử \(\sum\alpha_if_i(x)=0\) \textbf{với mọi \(x\)} (vector không của không gian hàm là hàm 0).
+\item Thay các giá trị \(x\) đặc biệt, hoặc \textbf{lấy đạo hàm} nhiều lần, hoặc chia cho hàm tăng nhanh nhất \(\Rightarrow\) hệ phương trình cho \(\alpha_i\).
+\item Không gian sinh: dùng công thức lượng giác biểu diễn mỗi hàm của hệ này qua hệ kia.
+\end{enumerate}
+\vd Chứng minh \(e^x,e^{2x},e^{3x}\) ĐLTT trong \(C[a,b]\) (Bài 13a).
+\loigiai Giả sử \(\alpha e^x+\beta e^{2x}+\gamma e^{3x}=0\) với mọi \(x\). Chia cho \(e^x>0\): \(\alpha+\beta e^x+\gamma e^{2x}=0\). Đạo hàm: \(\beta e^x+2\gamma e^{2x}=0\Rightarrow\beta+2\gamma e^x=0\); đạo hàm lần nữa: \(2\gamma e^x=0\Rightarrow\gamma=0\). Thay ngược: \(\beta=0\), rồi \(\alpha=0\). Vậy ĐLTT.
+\end{dang}
+
+\begin{dang}{8}{Chứng minh một hệ là cơ sở; cơ sở và số chiều của không gian quen thuộc}
+\textbf{Nhận biết:} hỏi hệ cho trước có là cơ sở của \(K^n\), \(K_n[X]\), \(Mat_K(m,n)\); tìm \(\dim\) của các không gian này.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Đếm số vector, so với \(\dim V\): khác \(\Rightarrow\) \textbf{không} là cơ sở.
+\item Đúng \(n\) vector: chỉ cần chứng minh ĐLTT (Mệnh đề 2.4 iii) — bằng hạng/định thức, hoặc lập luận bậc (đa thức).
+\item Không gian chưa biết chiều: chỉ ra hệ sinh + ĐLTT trực tiếp (\(E_{ij}\), \(1,X,\dots,X^n\)).
+\end{enumerate}
+\vd \((a,b)\), \((c,d)\) là cơ sở của \(\R^2\) khi nào? (Bài 14)
+\loigiai \(\dim\R^2=2\), hai vector: cơ sở \(\iff\) ĐLTT. Xét \(x(a,b)+y(c,d)=(0,0)\): \(ax+cy=0\), \(bx+dy=0\). Lấy \(d\cdot\)PT1 \(-\,c\cdot\)PT2: \((ad-bc)x=0\); tương tự \((ad-bc)y=0\). Nếu \(ad-bc\neq0\) thì \(x=y=0\), ĐLTT. Nếu \(ad-bc=0\) thì luôn có nghiệm khác 0 (\((x,y)=(d,-b)\); nếu \(b=d=0\) dùng \((c,-a)\); nếu cả bốn số bằng 0 thì \((1,1)\)), PTTT. Vậy là cơ sở \(\iff ad-bc\neq0\).
+\end{dang}
+
+\begin{dang}{9}{Tìm tọa độ của vector theo một cơ sở}
+\textbf{Nhận biết:} cho cơ sở \(\mathcal B\) và vector \(x\) (trong \(K^n\), đa thức, ma trận…), tìm \(x_{\mathcal B}\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Kiểm \(\mathcal B\) là cơ sở (Mệnh đề 2.4 iii).
+\item Lập \((e_1\cdots e_n\mid x)\), Gauss–Jordan đưa về \((I_n\mid x_{\mathcal B})\).
+\item Thử lại: \(x=x_1e_1+\cdots+x_ne_n\).
+\end{enumerate}
+\vd \(e_1=(1,1,1)\), \(e_2=(1,1,2)\), \(e_3=(1,2,3)\), \(x=(6,9,14)\) (Bài 15b).
+\loigiai \(\left(\begin{array}{rrr|r}1&1&1&6\\1&1&2&9\\1&2&3&14\end{array}\right)\xrightarrow{D_2-D_1,\ D_3-D_1}\left(\begin{array}{rrr|r}1&1&1&6\\0&0&1&3\\0&1&2&8\end{array}\right)\xrightarrow{D_2\leftrightarrow D_3}\left(\begin{array}{rrr|r}1&1&1&6\\0&1&2&8\\0&0&1&3\end{array}\right)\) — đủ 3 trụ nên \(e_1,e_2,e_3\) là cơ sở. Thế ngược: \(x_3=3\), \(x_2=8-6=2\), \(x_1=6-2-3=1\). Thử lại: \(1(1,1,1)+2(1,1,2)+3(1,2,3)=(6,9,14)\). Vậy \(x_{\mathcal B}=(1,2,3)\).
+\end{dang}
+
+\begin{dang}{10}{Tính hạng hệ vector; cơ sở và số chiều của \(L(a_1,\dots,a_m)\)}
+\textbf{Nhận biết:} cho hệ vector cụ thể, hỏi hạng, cơ sở và số chiều của không gian sinh, hệ con ĐLTT cực đại.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Xếp mỗi vector thành một \textbf{dòng}, khử Gauss.
+\item Hạng = số dòng khác 0 = \(\dim L\); các dòng khác 0 là một cơ sở.
+\item Muốn cơ sở gồm vector \textbf{gốc}: xếp cột, lấy các cột có trụ.
+\end{enumerate}
+\vd \(e_1=(1,0,2,1)\), \(e_2=(1,2,1,0)\), \(e_3=(3,2,5,2)\). Tìm hạng, cơ sở và \(\dim L(e_1,e_2,e_3)\) (Bài 17).
+\loigiai \(\begin{pmatrix}1&0&2&1\\1&2&1&0\\3&2&5&2\end{pmatrix}\xrightarrow{D_2-D_1,\ D_3-3D_1}\begin{pmatrix}1&0&2&1\\0&2&-1&-1\\0&2&-1&-1\end{pmatrix}\xrightarrow{D_3-D_2}\) dòng 3 bằng 0. Hạng 2, \(\dim L(e_1,e_2,e_3)=2\); cơ sở \((1,0,2,1)\), \((0,2,-1,-1)\), hoặc chọn ngay \(e_1,e_2\). Hệ thức: \(e_3=2e_1+e_2\).
+\end{dang}
+
+\begin{dang}{11}{Cơ sở và số chiều của không gian con cho bởi điều kiện (hệ thuần nhất)}
+\textbf{Nhận biết:} \(W=\{x\in K^n: Ax=O\}\), \(W=\{p\in K_n[X]:p(1)=0\}\), ma trận đối xứng, vết bằng 0…: tìm cơ sở, \(\dim W\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Viết điều kiện thành hệ thuần nhất theo tọa độ.
+\item Khử Gauss, chọn ẩn tự do; số ẩn tự do \(=n-\rank A=\dim W\).
+\item Cho lần lượt một ẩn tự do bằng 1, các ẩn tự do khác bằng 0 \(\Rightarrow\) các vector cơ sở.
+\end{enumerate}
+\vd \(W=\{x\in\mathbb R^4:x_1+x_2+x_3+x_4=0\}\). Tìm \(\dim W\).
+\loigiai \(W\) là tập nghiệm của hệ thuần nhất một phương trình, hạng 1, bốn ẩn \(\Rightarrow\) 3 ẩn tự do \(x_2,x_3,x_4\), \(x_1=-x_2-x_3-x_4\). Do đó \(x=x_2(-1,1,0,0)+x_3(-1,0,1,0)+x_4(-1,0,0,1)\); ba vector này ĐLTT (nhìn tọa độ 2, 3, 4). Vậy \(\dim W=3\), cơ sở \((-1,1,0,0)\), \((-1,0,1,0)\), \((-1,0,0,1)\).
+\end{dang}
+
+\begin{dang}{12}{Đa thức triệt tiêu ma trận và ma trận nghịch đảo (Bài 19)}
+\textbf{Nhận biết:} chứng minh tồn tại đa thức \(P\) với \(P(A)=0\); dùng hệ thức \(a_0I+a_1A+\cdots+a_kA^k=0\) để tìm \(A^{-1}\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \(\dim Mat_K(n)=n^2\) \(\Rightarrow\) \(n^2+1\) ma trận \(I,A,\dots,A^{n^2}\) PTTT.
+\item Hệ thức PTTT chính là \(P(A)=0\) với \(P\neq0\), \(\deg P\le n^2\).
+\item \(a_0\neq0\): chuyển vế \(A(a_1I+\cdots+a_kA^{k-1})=-a_0I\) \(\Rightarrow A^{-1}=-\dfrac1{a_0}(a_1I+\cdots+a_kA^{k-1})\).
+\end{enumerate}
+\vd \(A=\begin{pmatrix}1&2\\3&4\end{pmatrix}\) thỏa \(A^2-5A-2I=0\). Tìm \(A^{-1}\).
+\loigiai Kiểm tra: \(A^2=\begin{pmatrix}7&10\\15&22\end{pmatrix}\), \(A^2-5A=\begin{pmatrix}2&0\\0&2\end{pmatrix}=2I\). Ở đây \(a_0=-2\), \(a_1=-5\), \(a_2=1\): \(A^{-1}=-\dfrac1{-2}(-5I+A)=\dfrac12(A-5I)=\dfrac12\begin{pmatrix}-4&2\\3&-1\end{pmatrix}\) (nhớ dấu trừ ở \(-\frac1{a_0}\)).
+\end{dang}
+
+\begin{dang}{13}{Tổng, giao, tổng trực tiếp; công thức số chiều}
+\textbf{Nhận biết:} cho \(U=L(\dots)\), \(W=L(\dots)\) (hoặc cho bởi phương trình): tìm \(\dim(U+W)\), \(\dim(U\cap W)\), cơ sở; hỏi tổng có trực tiếp.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \(U+W=L(\text{hợp hai hệ sinh})\): xếp dòng, khử Gauss \(\Rightarrow\dim(U+W)\).
+\item \(\dim(U\cap W)=\dim U+\dim W-\dim(U+W)\); muốn cơ sở của giao: giải \(\sum a_iu_i=\sum b_jw_j\).
+\item Trực tiếp \(\iff U\cap W=\{O\}\iff\dim(U+W)=\dim U+\dim W\).
+\end{enumerate}
+\vd \(U=L((1,0,1,0),(0,1,0,1))\), \(W=L((1,1,0,0),(0,0,1,1))\) trong \(\mathbb R^4\).
+\loigiai Xếp dòng \(u_1,u_2,w_1,w_2\): \(D_3-D_1-D_2=(0,0,-1,-1)\), \(D_4+D_3=(0,0,0,0)\) \(\Rightarrow\) hạng 3, \(\dim(U+W)=3\). \(\dim U=\dim W=2\), nên \(\dim(U\cap W)=2+2-3=1\). Thấy ngay \(u_1+u_2=(1,1,1,1)=w_1+w_2\), nên \(U\cap W=L((1,1,1,1))\). Giao khác \(\{O\}\) \(\Rightarrow\) tổng không trực tiếp.
+\end{dang}
+
+\begin{dang}{14}{Bổ sung thành cơ sở, phần bù đại số, tích, không gian thương}
+\textbf{Nhận biết:} bổ sung một hệ ĐLTT thành cơ sở; tìm một phần bù, \(\operatorname{codim}\); tính \(\dim(V_1\times V_2)\), \(\dim V/W\); mô tả các lớp \([x]\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Bổ sung (Mệnh đề 2.4 iv): thêm vector chính tắc sao cho ma trận các dòng vẫn có dạng bậc thang đủ \(n\) trụ.
+\item Phần bù của \(V_1\) = không gian sinh bởi các vector đã bổ sung; \(\operatorname{codim}V_1=\dim V-\dim V_1\).
+\item \(\dim\prod V_i=\sum\dim V_i\); \(\dim V/W=\dim V-\dim W\), cơ sở \([e_1],\dots,[e_m]\) với \(e_i\) là cơ sở phần bù.
+\end{enumerate}
+\vd Bổ sung \((1,1,0,0)\), \((0,1,1,0)\) thành cơ sở của \(\mathbb R^4\).
+\loigiai Hai vector không tỉ lệ nên ĐLTT, bổ sung được. Thêm \(c=(0,0,1,0)\), \(d=(0,0,0,1)\): ma trận các dòng \(\begin{pmatrix}1&1&0&0\\0&1&1&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\) là tam giác trên, đường chéo toàn số 1 \(\Rightarrow\) hạng 4 \(\Rightarrow\) 4 vector ĐLTT trong không gian 4 chiều nên là cơ sở. Phần bù đại số: \(L\big((0,0,1,0),(0,0,0,1)\big)\); \(\operatorname{codim}=4-2=2\).
+\end{dang}
+
+% =========================================================
+\part*{Phần III. Bảng công thức cần thuộc}
+\addcontentsline{toc}{part}{Phần III. Bảng công thức cần thuộc}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{4.6cm}p{11.9cm}@{}}\toprule
+Không gian con & \(W\neq\varnothing\) là không gian con \(\iff\alpha x+\beta y\in W\ \forall x,y\in W,\ \alpha,\beta\in K\); luôn chứa \(O\); giao là không gian con \\
+Không gian sinh & \(L(e_1,\dots,e_n)=\{x_1e_1+\cdots+x_ne_n\}\), không gian con bé nhất chứa \(e_1,\dots,e_n\) \\
+Độc lập tuyến tính & \(\sum x_ie_i=O\Rightarrow x_i=0\ \forall i\); trong \(K^n\): \(\rank=\) số vector \\
+Cơ sở & hệ sinh \(+\) ĐLTT; mọi cơ sở có cùng số phần tử \(=\dim V\) \\
+Số chiều & \(\dim K^n=n\), \(\dim Mat_K(m,n)=mn\), \(\dim K_n[X]=n+1\), \(\dim_{\R}\mathbb C=2\) \\
+Mệnh đề 2.4 (\(\dim V=n\)) & \(>n\) vector \(\Rightarrow\) PTTT; \(n\) vector ĐLTT \(\Rightarrow\) cơ sở; \(<n\) vector ĐLTT bổ sung được; \(\dim W\le\dim V\) \\
+Tọa độ & \(x=\sum x_ie_i\iff x_{\mathcal B}=(x_1,\dots,x_n)\); \((e_1\cdots e_n\mid x)\to(I_n\mid x_{\mathcal B})\) \\
+Hạng hệ vector & \(\rank(a_1,\dots,a_m)=\dim L(a_1,\dots,a_m)\) \(=\) số dòng khác 0 của dạng bậc thang (xếp dòng) \\
+Tổng, tổng trực tiếp & \(V_1+V_2=L(V_1\cup V_2)\); \(V_1\oplus V_2\iff V_1\cap V_2=\{O\}\) \\
+Công thức số chiều & \(\dim(V_1+V_2)=\dim V_1+\dim V_2-\dim(V_1\cap V_2)\); \(\operatorname{codim}V_1=\dim V-\dim V_1\) \\
+Tích, thương & \(\dim\prod V_i=\sum\dim V_i\); \(\dim V/W=\dim V-\dim W\) \\
+Ma trận nghịch đảo & \(a_0I+a_1A+\cdots+a_kA^k=0,\ a_0\neq0\Rightarrow A^{-1}=-\dfrac1{a_0}(a_1I+\cdots+a_kA^{k-1})\) \\\bottomrule
+\end{tabular}
+\end{center}
+
+% =========================================================
+\part*{Phần IV. Đáp số nhanh 22 bài tập Chương 3}
+\addcontentsline{toc}{part}{Phần IV. Đáp số nhanh 22 bài tập Chương 3}
+\begin{multicols}{2}\small
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Tập các hàm \(\R\to\R\) là không gian vector; a), c), d), e), f), g) là không gian con; b) (hàm không âm) không phải.
+\item a) là không gian con; b) không.
+\item a) là không gian con; b) không.
+\item \(S\) là không gian vector; cả a) (dãy hội tụ) và b) (dãy bị chặn) đều là không gian con.
+\item Chỉ a) là không gian con (c) chỉ khi \(n=1\)).
+\item a) là không gian con; b) không.
+\item Có: \(x=2a+4b\).
+\item \(\alpha=3\), \(\beta=\dfrac75\); khi đó \(3x-y-5z=O\).
+\item Cả ba hệ đều ĐLTT.
+\item \(m\neq-\dfrac35\).
+\item Chiều thuận đúng; điều ngược lại sai.
+\item \(L(\varphi_0,\varphi_1,\varphi_2)=L(\psi_0,\psi_1,\psi_2)\).
+\item Cả hai hệ (a, b) đều ĐLTT.
+\item \((a,b),(c,d)\) là cơ sở của \(\mathbb R^2\) \(\iff ad-bc\neq0\).
+\item a) \(x_{\mathcal B}=(1,2,3)\); b) \(x_{\mathcal B}=(1,2,3)\).
+\item \((e_1,\dots,e_4)\) là cơ sở; \(x_{\mathcal B}=(0,2,1,2)\).
+\item a) hạng \(2,\ 2,\ 3\); b) \(e_3=2e_1+e_2\), \(L(e_1,e_2)=L(e_1,e_2,e_3)\) có cơ sở \(\{e_1,e_2\}\), \(\dim=2\).
+\item \(\dim Mat_K(m,n)=mn\), cơ sở \(\{E_{ij}:1\le i\le m,\ 1\le j\le n\}\).
+\item a) Tồn tại \(P\neq0\), \(\deg P\le n^2\), \(P(A)=0\); b) \(A^{-1}=-\dfrac1{a_0}(a_1I+a_2A+\cdots+a_kA^{k-1})\).
+\item \(\{1,X,X^2,X^3\}\): tọa độ \((1,1,1,0)\); \(\{X+4,X^2-1,X^3-X\}\) không là cơ sở (chỉ 3 vector); \(\{1,X+1,X^2+1,X^3+1\}\): tọa độ \((-1,1,1,0)\).
+\item a) \(\dim\R_n[X]=n+1\); b) \(\mathcal B\) là cơ sở; c) \(Q_{\mathcal B}=\left(1,\ h,\ \dfrac{h^2}{2!},\ \dots,\ \dfrac{h^n}{n!}\right)\).
+\item a) Sai; b) Sai; c) Đúng; d) Đúng; e) Sai; f) Sai.
+\end{enumerate}
+\end{multicols}
+\end{document}
