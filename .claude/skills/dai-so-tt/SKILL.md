@@ -10,11 +10,26 @@ Người dùng là sinh viên sư phạm Toán ĐH Đà Lạt, ôn môn **Đại
 
 Đối số: `$ARGUMENTS` (số chương). Nếu trống thì chọn chương nhỏ nhất trong 1..5 chưa có `data/cN-content.js`. Nếu cả 6 chương đã xong, hỏi người dùng muốn bổ sung hay sửa gì.
 
+## Phân công: việc nhẹ giao cho Sonnet (yêu cầu của người dùng)
+
+Người dùng **cho phép và yêu cầu** giao các việc nhẹ cho subagent Sonnet để tiết kiệm: gọi công cụ Agent với `model: "sonnet"`, `subagent_type: "general-purpose"` và `effort` **bằng đúng mức nỗ lực của phiên hiện tại** (ví dụ phiên đang `medium` thì truyền `effort: "medium"`). Các việc độc lập thì gọi song song trong cùng một lượt rồi chờ kết quả (Yield); không tự đoán kết quả khi agent chưa xong.
+
+| Giao cho Sonnet | Giữ ở mô hình chính |
+|---|---|
+| Đọc PDF giáo trình / file bài tập và **chép lại nguyên văn** (mục 0.3) | Giải toán, kiểm chứng SymPy, phát hiện lỗi in |
+| Soạn, sửa, biên dịch `bai-giang/chuongN.tex` → PDF, sửa lỗi `!` trong log, xem trang PDF (mục 5) | Soạn dữ liệu `cN-*.js`, video, lời giải |
+| Xem ảnh chụp màn hình và báo chỗ lỗi hiển thị (mục 6) | Viết widget, sửa JS/CSS |
+| Cập nhật bảng/danh sách trong README (mục 7.1) | Quyết định cuối, commit, push, báo cáo |
+
+Mỗi prompt giao việc phải **tự đủ** (agent không thấy hội thoại): đường dẫn tuyệt đối của file, việc cần làm, quy ước cần giữ (tiếng Việt; giữ nguyên đề và số liệu; không thêm gói LaTeX; không định nghĩa `\lg`; dùng Edit/Write thay vì sed khi có `\`), và dạng kết quả cần trả về. Với việc đọc PDF: yêu cầu chép **đầy đủ, nguyên văn** từng định nghĩa / định lý / chứng minh / ví dụ / bài tập kèm số trang, viết công thức bằng LaTeX, và **đánh dấu `[KHÔNG CHẮC]`** chỗ chữ mờ hoặc nghi in sai, thay vì tự sửa. Với PDF bài giảng: đưa sẵn nội dung toán (đáp số đã kiểm bằng SymPy, danh sách lỗi in) để agent chỉ trình bày, không tự giải lại.
+
+Mô hình chính vẫn chịu trách nhiệm về tính đúng: **đối chiếu** chỗ `[KHÔNG CHẮC]` (tự mở đúng trang PDF đó), kiểm lại log biên dịch và xem ít nhất 1–2 trang PDF trước khi commit.
+
 ## 0. Nạp bối cảnh (đọc trước khi viết gì)
 
 1. Đọc `README.md` (bảng tiến độ) và [reference.md](reference.md) — **schema dữ liệu bắt buộc**.
 2. Đọc mẫu: `data/c0-content.js`, `data/c0-exercises.js`, `data/c0-solutions.js`, `data/c0-solutions-essay.js`, `data/c0-video-1.js` (đọc lướt đủ để bắt chước giọng văn, độ dài, kiểu mẹo nhớ / bẫy), `bai-giang/chuong0.tex` (khung LaTeX, macro `\vd`, `\loigiai`, môi trường `dn`, `dl`, `meo`, `bay`, `ct`, `dang`).
-3. Đọc **toàn bộ** PDF lý thuyết `Chương N.pdf` (dùng Read với `pages`, tối đa 20 trang/lần) và **toàn bộ** `Bài tập 5 chương.pdf` (14 trang) để lấy đúng phần bài tập của chương N (tiêu đề phần: "I. Không gian vector hình học", "II. Ma trận - Hệ phương trình tuyến tính", "III…", "IV…", "V…").
+3. **Giao cho Sonnet** (song song 2 agent): một agent đọc **toàn bộ** PDF lý thuyết `Chương N.pdf` (Read với `pages`, tối đa 20 trang/lần), một agent đọc **toàn bộ** `Bài tập 5 chương.pdf` (14 trang) để lấy đúng phần bài tập của chương N (tiêu đề phần: "I. Không gian vector hình học", "II. Ma trận - Hệ phương trình tuyến tính", "III…", "IV…", "V…"). Mỗi agent ghi bản chép nguyên văn ra file `.md` trong scratchpad và trả về đường dẫn + danh sách chỗ `[KHÔNG CHẮC]`. Mô hình chính đọc các file `.md` đó, tự mở PDF đối chiếu những chỗ đáng ngờ.
 4. Nếu chưa chắc một công thức, ký hiệu hay hình vẽ trong PDF (chữ mờ, mâu thuẫn): **hỏi người dùng** bằng AskUserQuestion thay vì đoán. Gom các câu hỏi lại, hỏi một lần.
 
 ## 1. Giải và kiểm chứng toán học TRƯỚC khi soạn
@@ -84,6 +99,8 @@ Nếu cần tiện ích ma trận dùng chung, thêm vào `assets/js/core.js` (v
 - Sau khi thêm, chạy `node --check` cho mọi file JS đã sửa và chạy kiểm tra dữ liệu bằng node (xem reference.md, mục “Kiểm tra dữ liệu”).
 
 ## 5. Bài giảng PDF — `bai-giang/chuongN.tex`
+
+**Giao cho Sonnet** (có thể chạy song song với mục 6 sau khi dữ liệu chương đã xong): đưa trong prompt đường dẫn `chuong(N-1).tex` làm khung, các file `data/cN-*.js` làm nguồn nội dung, danh sách đáp số đã kiểm SymPy và danh sách lỗi in; yêu cầu agent soạn, biên dịch 2 lần, sửa hết dòng `!`, xem 2–3 trang và báo số trang + cảnh báo còn lại. Mô hình chính kiểm lại log và xem 1–2 trang.
 
 Sao chép khung từ `bai-giang/chuong0.tex` (preamble, macro, màu); nội dung gồm: Phần I tóm tắt lý thuyết, Phần II các dạng bài + ví dụ giải mẫu, Phần III bảng công thức, Phần IV đáp số nhanh bài tập chương. Không thêm gói LaTeX mới nếu chưa hỏi người dùng.
 Biên dịch **2 lần**: `cd bai-giang && xelatex -interaction=nonstopmode chuongN.tex` (×2). Đọc `chuongN.log`, sửa mọi dòng bắt đầu bằng `!`; xem 2–3 trang PDF bằng Read để kiểm tra trình bày.
