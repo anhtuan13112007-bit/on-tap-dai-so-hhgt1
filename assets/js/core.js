@@ -242,6 +242,82 @@
   };
   D.Cx = Cx;
 
+  /* Ma trận phân số chính xác (Chương 2+): mảng hàng, mỗi phần tử là Fr */
+  const M = {};
+  const F0 = () => new Fr(0n), F1 = () => new Fr(1n);
+  M.parse = (s) => {
+    const rows = String(s).trim().split(/\s*(?:\n|;)\s*/).filter((r) => r.trim() !== "");
+    const A = rows.map((r) => r.replace(/[()\[\]|]/g, " ").trim().split(/[\s,]+/).filter((x) => x !== "").map((x) => Fr.parse(x)));
+    if (!A.length || !A[0].length) throw new Error("Ma trận rỗng");
+    if (A.some((r) => r.length !== A[0].length)) throw new Error("Các dòng phải có cùng số phần tử");
+    return A;
+  };
+  M.size = (A) => [A.length, A[0] ? A[0].length : 0];
+  M.clone = (A) => A.map((r) => r.slice());
+  M.zero = (m, n) => Array.from({ length: m }, () => Array.from({ length: n }, F0));
+  M.eye = (n) => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? F1() : F0())));
+  M.add = (A, B) => { if (A.length !== B.length || A[0].length !== B[0].length) throw new Error("Hai ma trận phải cùng cấp"); return A.map((r, i) => r.map((x, j) => x.add(B[i][j]))); };
+  M.sub = (A, B) => M.add(A, M.scale(B, -1));
+  M.scale = (A, k) => A.map((r) => r.map((x) => x.mul(k)));
+  M.mul = (A, B) => {
+    if (A[0].length !== B.length) throw new Error(`Không nhân được: số cột của ma trận trái (${A[0].length}) ≠ số dòng của ma trận phải (${B.length})`);
+    return A.map((r) => B[0].map((_, k) => r.reduce((s, x, j) => s.add(x.mul(B[j][k])), F0())));
+  };
+  M.T = (A) => A[0].map((_, j) => A.map((r) => r[j]));
+  M.pow = (A, k) => { if (A.length !== A[0].length) throw new Error("Lũy thừa chỉ định nghĩa cho ma trận vuông"); let R = M.eye(A.length); for (let i = 0; i < k; i++) R = M.mul(R, A); return R; };
+  M.eq = (A, B) => A.length === B.length && A.every((r, i) => r.every((x, j) => x.eq(B[i][j])));
+  /* TeX; sep = chỉ số cột đặt vạch dọc (ma trận mở rộng); hl = {r,c} tô màu phần tử trụ */
+  M.tex = (A, o = {}) => {
+    const n = A[0].length, sep = o.sep || [];
+    const spec = Array.from({ length: n }, (_, j) => "r" + (sep.includes(j + 1) && j + 1 < n ? "|" : "")).join("");
+    const body = A.map((r, i) => r.map((x, j) => (o.hl && o.hl.some(([r, c]) => r === i && c === j) ? `{\\color{#f59e0b}\\boldsymbol{${x.tex()}}}` : x.tex())).join("&")).join("\\\\");
+    return `\\left(\\begin{array}{${spec}}${body}\\end{array}\\right)`;
+  };
+  const co = (k, first) => { // hệ số trong nhãn phép biến đổi: "+ 2D_1", "- \frac12 D_1"
+    const neg = k.n < 0n, a = neg ? k.neg() : k;
+    return (neg ? "-" : first ? "" : "+") + (a.eq(1) ? "" : a.tex());
+  };
+  M.opTex = (op, L = "D") => {
+    if (op.t === "swap") return `${L}_{${op.i + 1}}\\leftrightarrow ${L}_{${op.j + 1}}`;
+    if (op.t === "scale") return `${co(op.k, true)}${L}_{${op.i + 1}}`;
+    return `${L}_{${op.i + 1}}${co(op.k, false)}${L}_{${op.j + 1}}`;
+  };
+  M.apply = (A, op) => {
+    const B = M.clone(A);
+    if (op.t === "swap") [B[op.i], B[op.j]] = [B[op.j], B[op.i]];
+    else if (op.t === "scale") B[op.i] = B[op.i].map((x) => x.mul(op.k));
+    else B[op.i] = B[op.i].map((x, c) => x.add(op.k.mul(B[op.j][c])));
+    return B;
+  };
+  /* Thuật toán Gauss (giáo trình 2.9): trả về các bước {ops, A}; cols = số cột tham gia chọn trụ (mặc định tất cả);
+     jordan = true: chuẩn hóa trụ về 1 và khử cả phía trên (dạng bậc thang rút gọn) */
+  M.gauss = (A0, o = {}) => {
+    let A = M.clone(A0); const m = A.length, nc = o.cols || A[0].length, steps = [], pivots = [];
+    let k = 0;
+    for (let j = 0; j < nc && k < m; j++) {
+      let p = -1; for (let i = k; i < m; i++) if (!A[i][j].isZero()) { p = i; break; }
+      if (p < 0) continue;
+      if (p !== k) { const op = { t: "swap", i: k, j: p }; A = M.apply(A, op); steps.push({ ops: [op], A, why: `Đưa phần tử khác 0 lên vị trí trụ (dòng ${k + 1}, cột ${j + 1})` }); }
+      if (o.jordan && !A[k][j].eq(1)) { const op = { t: "scale", i: k, k: F1().div(A[k][j]) }; A = M.apply(A, op); steps.push({ ops: [op], A, why: `Chia dòng ${k + 1} cho trụ để trụ bằng 1` }); }
+      const ops = [];
+      for (let i = o.jordan ? 0 : k + 1; i < m; i++) {
+        if (i === k || A[i][j].isZero()) continue;
+        const op = { t: "add", i, j: k, k: A[i][j].div(A[k][j]).neg() }; ops.push(op); A = M.apply(A, op);
+      }
+      if (ops.length) steps.push({ ops, A, why: `Khử các phần tử ${o.jordan ? "khác" : "phía dưới"} trụ ở cột ${j + 1}` });
+      pivots.push([k, j]); k++;
+    }
+    return { steps, R: A, pivots, rank: pivots.length };
+  };
+  M.rank = (A) => M.gauss(A).rank;
+  M.inv = (A) => {
+    const n = A.length; if (n !== A[0].length) throw new Error("Chỉ ma trận vuông mới có thể khả nghịch");
+    const G = M.gauss(A.map((r, i) => r.concat(M.eye(n)[i])), { cols: n, jordan: true });
+    if (G.rank < n) return null;
+    return G.R.map((r) => r.slice(n));
+  };
+  D.M = M;
+
   /* Nhận diện góc đẹp: trả TeX dạng kπ/n */
   D.angleTex = (t) => {
     for (const n of [1, 2, 3, 4, 6, 12]) {

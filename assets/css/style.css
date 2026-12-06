@@ -244,7 +244,8 @@ table.horner td.hl { background: rgba(52, 211, 153, .2); color: #34d399; font-we
 .voice-warn { font-size: 13px; color: var(--amber); margin-top: 8px; }
 
 /* ---------- Widgets (lab) ---------- */
-.lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lab-card { min-width: 0; }
 .lab-card h3 { display: flex; gap: 8px; align-items: center; }
 .lab-card svg { width: 100%; height: auto; display: block; background: var(--bg2); border-radius: 12px; border: 1px solid var(--line); touch-action: none; }
 .lab-card .katex svg { width: 100%; height: inherit; background: none; border: 0; border-radius: 0; touch-action: auto; }

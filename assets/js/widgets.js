@@ -1,5 +1,5 @@
 /* =========================================================
-   PHÒNG THÍ NGHIỆM — các công cụ tương tác (Chương 0, Chương 1)
+   PHÒNG THÍ NGHIỆM — các công cụ tương tác (Chương 0, 1, 2)
    ========================================================= */
 (function () {
   const D = window.DSTT, { h, $, Cx, P, Fr } = D;
@@ -640,5 +640,221 @@
       } catch (e) { err(out, e, "nhập 3 số cho điểm/vector, 4 số A,B,C,D cho mặt phẳng"); }
     }
     wrap.querySelector("button").onclick = run; set(); host.appendChild(wrap);
+  };
+  /* =========================================================
+     CHƯƠNG 2 — MA TRẬN, KHỬ GAUSS (dùng D.M: phân số chính xác)
+     ========================================================= */
+  const MX = D.M;
+  const mxBox = (tex, dark) => `<div class="mx-scroll" style="overflow-x:auto;max-width:100%;padding:2px 0${dark ? ";color:#e6edff" : ""}">$$${tex}$$</div>`;
+  const mxArea = (v, rows = 3) => `<textarea class="wfull mono" rows="${rows}" spellcheck="false" style="min-height:${rows * 24 + 12}px;font-size:14px">${v}</textarea>`;
+  const mxHint = `<p class="muted" style="font-size:12.5px;margin:4px 0">Mỗi dòng của ma trận một dòng (hoặc ngăn bằng dấu <b>;</b>), các số cách nhau bằng dấu cách hoặc dấu phẩy. Phân số viết <b>1/2</b>.</p>`;
+  /* chuỗi các bước Gauss thành HTML */
+  function gaussHtml(A0, G, o = {}) {
+    let s = `<div class="mx-steps">` + `<div class="mx-step"><div class="mx-op">Ma trận ban đầu</div>${mxBox(MX.tex(A0, o), o.dark)}</div>`;
+    G.steps.forEach((st, i) => {
+      s += `<div class="mx-step"><div class="mx-op"><b>Bước ${i + 1}.</b> $${st.ops.map((op) => MX.opTex(op)).join(",\\ ")}$ <span class="muted">— ${st.why}</span></div>${mxBox(MX.tex(st.A, o), o.dark)}</div>`;
+    });
+    return s + `</div>`;
+  }
+  const mxCss = () => {
+    if (document.getElementById("mx-css")) return;
+    const st = document.createElement("style"); st.id = "mx-css";
+    st.textContent = `.mx-step{border-left:3px solid var(--green);padding:4px 10px;margin:8px 0;background:var(--bg2);border-radius:0 10px 10px 0}.mx-op{font-size:13.5px}.mx-scroll .katex-display{margin:.4em 0}`;
+    document.head.appendChild(st);
+  };
+
+  /* ---------- C2.1 Máy tính ma trận ---------- */
+  W.matcalc = function (host) {
+    mxCss();
+    const wrap = h(`<div>
+      <div class="two-col" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+        <div><label class="muted">Ma trận $A$</label>${mxArea("2 3\n1 4", 3)}</div>
+        <div><label class="muted">Ma trận $B$</label>${mxArea("1 2\n1 4", 3)}</div>
+      </div>${mxHint}
+      <div class="field"><label>Phép tính:</label><select class="inp">
+        <option value="add">A + B</option><option value="sub">A − B</option><option value="lin">αA + βB</option><option value="AB" selected>A·B</option><option value="BA">B·A</option>
+        <option value="tA">ᵗA (chuyển vị)</option><option value="pow">Aᵏ (lũy thừa)</option><option value="inv">A⁻¹ (nghịch đảo)</option><option value="comm">So sánh AB và BA</option></select>
+        <label>α =</label><input type="text" class="w60" value="2"><label>β =</label><input type="text" class="w60" value="-3"><label>k =</label><input type="number" class="w60" value="3" min="0" max="40"></div>
+      <button class="btn primary sm">Tính</button><div class="out"></div></div>`);
+    const [ta, tb] = wrap.querySelectorAll("textarea"), sel = wrap.querySelector("select"), [al, be, kk] = wrap.querySelectorAll("input"), out = wrap.querySelector(".out");
+    D.math(wrap);
+    function entry(A, B, i, k) { // c_ik = a_i1 b_1k + ...
+      return A[i].map((x, j) => `${pt(x)}\\cdot${pt(B[j][k])}`).join("+");
+    }
+    function run() {
+      try {
+        const A = MX.parse(ta.value), op = sel.value; let s = "";
+        const B = ["add", "sub", "lin", "AB", "BA", "comm"].includes(op) ? MX.parse(tb.value) : null;
+        const sz = (X) => `${X.length}\\times${X[0].length}`;
+        if (op === "add" || op === "sub") {
+          const R = op === "add" ? MX.add(A, B) : MX.sub(A, B);
+          s += `<p>Cộng/trừ <b>từng phần tử cùng vị trí</b> (mục 2.1), cần cùng cấp $${sz(A)}$:</p>` + mxBox(`${MX.tex(A)}${op === "add" ? "+" : "-"}${MX.tex(B)}=${MX.tex(R)}`);
+        } else if (op === "lin") {
+          const a = Fr.parse(al.value), b = Fr.parse(be.value), R = MX.add(MX.scale(A, a), MX.scale(B, b));
+          s += `<p>Nhân số rồi cộng (mục 2.1, 2.2):</p>` + mxBox(`${a.tex()}${MX.tex(A)}${b.n < 0n ? "" : "+"}${b.tex()}${MX.tex(B)}=${MX.tex(MX.scale(A, a))}+${MX.tex(MX.scale(B, b))}=${MX.tex(R)}`);
+        } else if (op === "AB" || op === "BA" || op === "comm") {
+          const pairs = op === "comm" ? [[A, B, "AB"], [B, A, "BA"]] : op === "AB" ? [[A, B, "AB"]] : [[B, A, "BA"]];
+          pairs.forEach(([X, Y, nm]) => {
+            if (X[0].length !== Y.length) { s += `<p style="color:var(--red)">⚠ $${nm}$ <b>không xác định</b>: ma trận trái cấp $${sz(X)}$ có ${X[0].length} cột, ma trận phải cấp $${sz(Y)}$ có ${Y.length} dòng (mục 2.3: cần số cột trái = số dòng phải).</p>`; return; }
+            const R = MX.mul(X, Y);
+            s += `<p>$${nm}$: cấp $(${sz(X)})\\cdot(${sz(Y)})\\to ${sz(R)}$. Phần tử $c_{ik}$ = <b>dòng $i$ của trái × cột $k$ của phải</b>:</p>`;
+            s += `<div style="overflow-x:auto"><table class="steps-table"><tr><th>Phần tử</th><th>Tính</th></tr>${R.map((r, i) => r.map((x, k) => `<tr><td>$c_{${i + 1}${k + 1}}$</td><td>$${entry(X, Y, i, k)}=${x.tex()}$</td></tr>`).join("")).join("")}</table></div>`;
+            s += mxBox(`${nm}=${MX.tex(R)}`);
+          });
+          if (op === "comm" && A[0].length === B.length && B[0].length === A.length) {
+            const same = A.length === B.length && MX.eq(MX.mul(A, B), MX.mul(B, A));
+            s += `<div class="readout">${same ? "✅ Ở đây $AB=BA$ (hai ma trận này giao hoán được)." : "❌ $AB\\neq BA$ — phép nhân ma trận <b>không giao hoán</b> (mục 2.3, tính chất iv)."}</div>`;
+          }
+        } else if (op === "tA") {
+          s += `<p>Chuyển dòng thành cột (mục 2.5): $({}^tA)_{ij}=a_{ji}$, cấp $${sz(A)}\\to${A[0].length}\\times${A.length}$.</p>` + mxBox(`{}^t${MX.tex(A)}=${MX.tex(MX.T(A))}`);
+        } else if (op === "pow") {
+          const k = Math.max(0, Math.min(40, parseInt(kk.value, 10) || 0));
+          if (A.length !== A[0].length) throw new Error("Lũy thừa chỉ định nghĩa cho ma trận vuông (mục 2.6)");
+          s += `<p>$A^0=I$, $A^{j+1}=A^j\\cdot A$ (mục 2.6). Các lũy thừa đầu để dự đoán quy luật:</p>`;
+          let P = MX.eye(A.length); const show = [];
+          for (let j = 1; j <= k; j++) { P = MX.mul(P, A); if (j <= 4 || j === k) show.push(`A^{${j}}=${MX.tex(P)}`); else if (j === 5) show.push("\\cdots"); }
+          if (!k) show.push(`A^0=${MX.tex(P)}`);
+          s += mxBox(show.join(",\\quad "));
+        } else if (op === "inv") {
+          const X = MX.inv(A);
+          if (!X) s += `<div class="readout">❌ $\\operatorname{rank}A<${A.length}$ ⇒ $A$ <b>không khả nghịch</b> (mục 3.7, Nhận xét). Xem từng bước ở công cụ Gauss–Jordan.</div>`;
+          else s += mxBox(`A^{-1}=${MX.tex(X)}`) + `<div class="readout">Kiểm tra: $A\\cdot A^{-1}=${MX.tex(MX.mul(A, X))}$ ✔</div>`;
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "kiểm tra lại cách nhập ma trận"); }
+    }
+    wrap.querySelector("button").onclick = run; sel.onchange = run; run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C2.2 Khử Gauss từng bước & hạng (dùng được trong video: data-m="1 2;3 4") ---------- */
+  W.gauss = function (host, opt = {}) {
+    mxCss();
+    const dark = !!opt.dark, mini = !!opt.mini;
+    if (mini) { // bản video: bấm để đi từng bước
+      const A = MX.parse(String(opt.m || "1 0 2 2;1 -1 3 -2;2 -1 5 0").replace(/_/g, " "));
+      const sep = opt.sep ? [Number(opt.sep)] : [];
+      const G = MX.gauss(A, { jordan: !!opt.jordan, cols: opt.sep ? Number(opt.sep) : undefined });
+      const frames = [{ t: "Ma trận ban đầu", A }].concat(G.steps.map((s, i) => ({ t: `Bước ${i + 1}: $${s.ops.map((o) => MX.opTex(o)).join(",\\ ")}$`, A: s.A })));
+      let i = 0;
+      const wrap = h(`<div style="text-align:center;color:#e6edff"><div class="g-t" style="font-size:13px;min-height:20px"></div><div class="g-m"></div><button class="btn sm" style="margin-top:4px">▶ Bước tiếp</button></div>`);
+      const show = () => {
+        const f = frames[i];
+        wrap.querySelector(".g-t").innerHTML = f.t; wrap.querySelector(".g-m").innerHTML = mxBox(MX.tex(f.A, { sep, hl: i === frames.length - 1 ? G.pivots : [] }), dark);
+        wrap.querySelector("button").textContent = i < frames.length - 1 ? "▶ Bước tiếp" : `↺ Hạng = ${G.rank} · xem lại`;
+        D.math(wrap);
+      };
+      wrap.querySelector("button").onclick = () => { i = (i + 1) % frames.length; show(); };
+      show(); host.appendChild(wrap); return;
+    }
+    const wrap = h(`<div>${mxArea(opt.m || "1 0 2 2\n1 -1 3 -2\n2 -1 5 0", 4)}${mxHint}
+      <div class="field"><label><input type="checkbox" class="aug"> Ma trận mở rộng (cột cuối là vế phải $b$)</label><label><input type="checkbox" class="jor"> Gauss–Jordan (đưa về bậc thang rút gọn)</label></div>
+      <button class="btn primary sm">Khử từng bước</button><div class="out"></div></div>`);
+    const ta = wrap.querySelector("textarea"), aug = wrap.querySelector(".aug"), jor = wrap.querySelector(".jor"), out = wrap.querySelector(".out");
+    D.math(wrap);
+    function run() {
+      try {
+        const A = MX.parse(ta.value), n = A[0].length, isAug = aug.checked && n > 1;
+        const G = MX.gauss(A, { jordan: jor.checked, cols: isAug ? n - 1 : n }), sep = isAug ? [n - 1] : [];
+        let s = gaussHtml(A, G, { sep });
+        s += `<div class="readout">Dạng bậc thang: ${mxBox(MX.tex(G.R, { sep, hl: G.pivots }), false)}Phần tử trụ (tô vàng) ở các cột ${G.pivots.map((p) => p[1] + 1).join(", ") || "—"} ⇒ <b>${isAug ? "rank A" : "rank"} = ${G.rank}</b> (số dòng khác 0 — mục 2.9).`;
+        if (isAug) { const rAb = MX.rank(A); s += ` Hạng ma trận mở rộng $= ${rAb}$ ⇒ ${rAb > G.rank ? "<b>hệ vô nghiệm</b> (có dòng $0=b\\neq0$)" : rAb === n - 1 ? "<b>hệ có nghiệm duy nhất</b>" : `<b>hệ vô số nghiệm</b>, bậc tự do $${n - 1 - G.rank}$`}. Xem công cụ “Giải và biện luận hệ”.`; }
+        out.innerHTML = s + `</div>`; D.math(out);
+      } catch (e) { err(out, e, "kiểm tra lại cách nhập ma trận"); }
+    }
+    wrap.querySelector("button").onclick = run; aug.onchange = run; jor.onchange = run; run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C2.3 Giải và biện luận hệ Ax = b ---------- */
+  W.linsys = function (host) {
+    mxCss();
+    const wrap = h(`<div>
+      <div class="field"><label>Ví dụ:</label><select class="inp"><option value="0">Bài 24a (nghiệm duy nhất)</option><option value="1">Bài 24c (vô số nghiệm)</option><option value="2">Ví dụ trang 37, cột b đầu (vô nghiệm)</option><option value="3">Ví dụ trang 37, cột b sau (bậc tự do 2)</option><option value="4">Tự nhập</option></select></div>
+      ${mxArea("-1 1 1 8\n1 -1 1 4\n1 1 -1 0", 4)}<p class="muted" style="font-size:12.5px;margin:4px 0">Nhập <b>ma trận mở rộng</b> $(A\\mid b)$: mỗi phương trình một dòng, <b>cột cuối là vế phải</b>.</p>
+      <button class="btn primary sm">Giải</button><div class="out"></div></div>`);
+    const EX = ["-1 1 1 8\n1 -1 1 4\n1 1 -1 0", "1 -1 1 -1 5 10\n-1 2 -3 2 -1 -1\n0 0 1 -1 1 2", "0 1 1 -3 2 6\n2 -1 0 2 -6 4\n6 -3 0 7 -10 -8\n2 0 1 1 12 15", "0 1 1 -3 2 3\n2 -1 0 2 -6 6\n6 -3 0 7 -10 10\n2 0 1 1 12 -7"];
+    const sel = wrap.querySelector("select"), ta = wrap.querySelector("textarea"), out = wrap.querySelector(".out");
+    sel.onchange = () => { if (EX[sel.value]) { ta.value = EX[sel.value]; run(); } };
+    D.math(wrap);
+    function run() {
+      try {
+        const Ab = MX.parse(ta.value), m = Ab.length, n = Ab[0].length - 1;
+        if (n < 1) throw new Error("Cần ít nhất 1 cột hệ số và 1 cột vế phải");
+        const X = (j) => `x_{${j + 1}}`;
+        let s = `<p>Hệ ${m} phương trình, ${n} ẩn. <b>Bước 1</b> (mục 3.5): dùng thuật toán Gauss đưa $(A\\mid b)$ về bậc thang; <b>Bước 2</b>: thế ngược.</p>`;
+        const G = MX.gauss(Ab, { cols: n, jordan: true }), R = G.R, r = G.rank;
+        s += gaussHtml(Ab, G, { sep: [n] });
+        const bad = R.findIndex((row) => row.slice(0, n).every((x) => x.isZero()) && !row[n].isZero());
+        s += `<div class="readout">$r=\\operatorname{rank}A=${r}$, $m=${m}$, $n=${n}$. `;
+        if (bad >= 0) {
+          s += `Dòng ${bad + 1} cho phương trình $0=${R[bad][n].tex()}$ ⇒ <b>Trường hợp 3b: hệ vô nghiệm</b> ($\\operatorname{rank}(A\\mid b)=${r + 1}>\\operatorname{rank}A$).</div>`;
+        } else {
+          const piv = G.pivots.map((p) => p[1]), free = [...Array(n).keys()].filter((j) => !piv.includes(j));
+          const cs = r === n ? (r === m ? "Trường hợp 1 ($r=m=n$)" : "Trường hợp 3a với $r=n$") : r === m ? "Trường hợp 2 ($r=m<n$)" : "Trường hợp 3a ($r<m$, các $b_{r+1},\\dots,b_m$ đều bằng 0)";
+          s += `${cs}: hệ ${free.length ? `<b>vô số nghiệm</b>, bậc tự do $n-r=${free.length}$, biến tự do $${free.map(X).join(",")}$` : "<b>có nghiệm duy nhất</b>"}.<br>`;
+          const T = free.map((j, t) => (free.length === 1 ? "t" : `t_{${t + 1}}`));
+          const comp = Array(n).fill("");
+          free.forEach((j, t) => { comp[j] = T[t]; });
+          G.pivots.forEach(([i, j]) => {
+            const parts = [R[i][n], ...free.map((f) => R[i][f].neg())];
+            comp[j] = linTex(parts, ["", ...T]);
+          });
+          s += `Nghiệm: $${free.length ? "(" + comp.join(",\\ ") + ")" : "(" + comp.join(",\\ ") + ")"}$${free.length ? `, $${T.join(",")}\\in\\mathbb R$` : ""}.</div>`;
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "nhập ma trận mở rộng, cột cuối là vế phải"); }
+    }
+    wrap.querySelector("button").onclick = () => { sel.value = "4"; run(); }; run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C2.4 Gauss–Jordan tìm ma trận ngược ---------- */
+  W.gaussinv = function (host) {
+    mxCss();
+    const wrap = h(`<div>${mxArea("0 1 2\n2 -1 1\n-1 1 0", 3)}${mxHint}
+      <button class="btn primary sm">Tìm A⁻¹ từng bước</button><div class="out"></div></div>`);
+    const ta = wrap.querySelector("textarea"), out = wrap.querySelector(".out");
+    function run() {
+      try {
+        const A = MX.parse(ta.value), n = A.length;
+        if (n !== A[0].length) throw new Error("Ma trận phải vuông");
+        const AI = A.map((r, i) => r.concat(MX.eye(n)[i]));
+        const G = MX.gauss(AI, { cols: n, jordan: true });
+        let s = `<p>Lập $(A\\mid I_${n})$ rồi biến đổi sơ cấp <b>trên dòng</b> (mục 3.7): nếu đưa được về $(I_${n}\\mid X)$ thì $A^{-1}=X$.</p>` + gaussHtml(AI, G, { sep: [n] });
+        if (G.rank < n) s += `<div class="readout">❌ Phần bên trái chỉ có ${G.rank} trụ: $\\operatorname{rank}A=${G.rank}<${n}$ ⇒ <b>$A$ không khả nghịch</b>.</div>`;
+        else { const X = G.R.map((r) => r.slice(n)); s += `<div class="readout">✅ ${mxBox("A^{-1}=" + MX.tex(X), false)}Kiểm tra: $A\\cdot A^{-1}=${MX.tex(MX.mul(A, X))}$.</div>`; }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "nhập ma trận vuông"); }
+    }
+    wrap.querySelector("button").onclick = run; run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C2.5 Ma trận sơ cấp ---------- */
+  W.elem = function (host) {
+    mxCss();
+    const wrap = h(`<div>
+      <div class="field"><label>Phép biến đổi:</label><select class="inp"><option value="swap">Biến đổi 1: đổi chỗ hai dòng (cột)</option><option value="scale">Biến đổi 2: nhân một dòng (cột) với α ≠ 0</option><option value="add" selected>Biến đổi 3: cộng α lần dòng (cột) j vào dòng (cột) i</option></select></div>
+      <div class="field"><label>Trên</label><select class="inp side"><option value="D">dòng (nhân bên trái)</option><option value="C">cột (nhân bên phải)</option></select><label>i =</label><input type="number" class="w60" value="2" min="1"><label>j =</label><input type="number" class="w60" value="1" min="1"><label>α =</label><input type="text" class="w60" value="-2"></div>
+      <label class="muted">Ma trận $A$</label>${mxArea("1 2 3\n2 5 4\n0 1 7", 3)}
+      <button class="btn primary sm">Xem</button><div class="out"></div></div>`);
+    const [ty, side] = wrap.querySelectorAll("select"), [ii, jj, aa] = wrap.querySelectorAll("input"), ta = wrap.querySelector("textarea"), out = wrap.querySelector(".out");
+    D.math(wrap);
+    function run() {
+      try {
+        const A = MX.parse(ta.value), L = side.value, rows = L === "D", n = rows ? A.length : A[0].length;
+        const i = parseInt(ii.value, 10) - 1, j = parseInt(jj.value, 10) - 1, k = Fr.parse(aa.value);
+        if (!(i >= 0 && i < n) || (ty.value !== "scale" && !(j >= 0 && j < n && j !== i))) throw new Error(`Chỉ số dòng/cột phải từ 1 đến ${n}, và i ≠ j`);
+        if (ty.value === "scale" && k.isZero()) throw new Error("Biến đổi 2 cần α ≠ 0");
+        const op = ty.value === "swap" ? { t: "swap", i, j } : ty.value === "scale" ? { t: "scale", i, k } : { t: "add", i, j, k };
+        const inv = ty.value === "swap" ? op : ty.value === "scale" ? { t: "scale", i, k: new Fr(1n).div(k) } : { t: "add", i, j, k: k.neg() };
+        const E = rows ? MX.apply(MX.eye(n), op) : MX.T(MX.apply(MX.eye(n), op)), Ei = rows ? MX.apply(MX.eye(n), inv) : MX.T(MX.apply(MX.eye(n), inv));
+        const R = rows ? MX.mul(E, A) : MX.mul(A, E);
+        let s = `<p>Ma trận sơ cấp = áp dụng phép biến đổi lên <b>ma trận đơn vị</b> $I_${n}$ (mục 2.7):</p>`;
+        s += mxBox(`E=${rows ? "d" : "c"}(I_${n})=${MX.tex(E)},\\qquad E^{-1}=${MX.tex(Ei)}\\ \\ (\\text{phép ngược: }${MX.opTex(inv, L)})`);
+        s += `<p>Mệnh đề (mục 2.7): biến đổi trên ${rows ? "dòng" : "cột"} của $A$ = nhân ${rows ? "<b>bên trái</b>" : "<b>bên phải</b>"} với $E$:</p>`;
+        s += mxBox(rows ? `E\\cdot A=${MX.tex(E)}${MX.tex(A)}=${MX.tex(R)}` : `A\\cdot E=${MX.tex(A)}${MX.tex(E)}=${MX.tex(R)}`);
+        s += `<div class="readout">Phép $${MX.opTex(op, L)}$ ${MX.eq(R, rows ? MX.apply(A, op) : MX.T(MX.apply(MX.T(A), op))) ? "✔ đúng bằng kết quả biến đổi trực tiếp" : "?"}; $E\\cdot E^{-1}=${MX.tex(MX.mul(E, Ei))}$.</div>`;
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, ""); }
+    }
+    wrap.querySelector("button").onclick = run; [ty, side].forEach((x) => (x.onchange = run)); run(); host.appendChild(wrap);
   };
 })();

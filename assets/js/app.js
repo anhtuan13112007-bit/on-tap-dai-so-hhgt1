@@ -500,7 +500,21 @@
       () => { const n = rv(); if (!n[0] && !n[1] && !n[2]) n[0] = 1; const d = R(-5, 5); const sg = (x, v) => (x === 0 ? "" : `${x < 0 ? "-" : "+"}${Math.abs(x) === 1 ? "" : Math.abs(x)}${v}`); let eq = sg(n[0], "x") + sg(n[1], "y") + sg(n[2], "z") + (d ? (d < 0 ? "-" : "+") + Math.abs(d) : ""); eq = eq.replace(/^\+/, ""); const t = vt(n); return { q: `Vector pháp của $${eq}=0$?`, ans: t, opts: uniq(t, [vt([n[0], n[1], d]), vt([n[1], n[2], d]), vt([n[0], -n[1], n[2]]), vt([d, n[1], n[2]])]) }; },
       () => { const n = [R(1, 3), R(-3, 3), R(-3, 3)], d1 = R(-4, 4), k = pick([1, 2, -1, 3]), kind = R(0, 2); let n2 = n.map((x) => k * x), d2 = kind === 0 ? k * d1 : k * d1 + pick([1, 2, -3]); if (kind === 2) n2 = [n2[0], n2[1] + 1, n2[2]]; const LB = ["trùng nhau $(P_1\\equiv P_2)$", "song song $(P_1\\parallel P_2)$", "cắt nhau $(P_1\\cap P_2=\\Delta)$", "chéo nhau $(P_1,P_2)$"]; const t = LB[kind]; const f = (m, d) => `${m[0]}x${m[1] < 0 ? "" : "+"}${m[1]}y${m[2] < 0 ? "" : "+"}${m[2]}z${d < 0 ? "" : "+"}${d}=0`; return { q: `Vị trí của $${f(n, d1)}$ và $${f(n2, d2)}$?`, ans: t, opts: LB }; }
     ];
-    const g = pick(ch === 1 ? G1 : G)(); const ans = g.ans; const opts = D.shuffle(g.opts.map((o) => (o.includes("$") ? o : `$${o}$`)));
+    // Chương 2: ma trận – Gauss
+    const pm = (M) => `\\begin{pmatrix}${M.map((r) => r.join("&")).join("\\\\")}\\end{pmatrix}`;
+    const r2 = () => [[R(-3, 4), R(-3, 4)], [R(-3, 4), R(-3, 4)]];
+    const mul2 = (A, B) => A.map((r) => [0, 1].map((k) => r[0] * B[0][k] + r[1] * B[1][k]));
+    const G2 = [
+      () => { const A = r2(), B = r2(); const t = pm(mul2(A, B)); return { q: `$${pm(A)}${pm(B)}=\\ ?$`, ans: t, opts: uniq(t, [pm(mul2(B, A)), pm(A.map((r, i) => r.map((x, j) => x * B[i][j]))), pm(mul2(A, B).map((r) => [r[1], r[0]]))]) }; },
+      () => { const m = R(1, 5), n = R(1, 5), p = R(1, 5); const t = `${m}\\times${p}`; return { q: `$A$ cấp $${m}\\times${n}$, $B$ cấp $${n}\\times${p}$. Cấp của $AB$?`, ans: t, opts: uniq(t, [`${n}\\times${n}`, `${p}\\times${m}`, `${m}\\times${n}`, `${m + 1}\\times${p}`]) }; },
+      () => { const [a, b, c, d] = pick([[2, 1, 3, 2], [3, 1, 5, 2], [1, 2, 1, 3], [2, 5, 1, 3], [4, 3, 1, 1], [5, 2, 2, 1], [3, 2, 4, 3]]); const t = pm([[d, -b], [-c, a]]); return { q: `$${pm([[a, b], [c, d]])}^{-1}=\\ ?$`, ans: t, opts: uniq(t, [pm([[a, -b], [-c, d]]), pm([[d, b], [c, a]]), pm([[-d, b], [c, -a]])]) }; },
+      () => { const kind = R(1, 3); const u = [1, R(-2, 2), R(-2, 2)], v = [0, 1, R(-2, 2)]; let rows; if (kind === 3) rows = [u, v, [0, 0, pick([1, 2, -1, 3])]]; else if (kind === 2) { const a = R(1, 2), b = pick([-1, 1, 2]); rows = [u, v, u.map((x, i) => a * x + b * v[i])]; } else { const a = pick([2, -1, 3]), b = pick([-2, 2, -3]); rows = [u, u.map((x) => a * x), u.map((x) => b * x)]; } return { q: `$\\operatorname{rank}${pm(rows)}=\\ ?$`, ans: `${kind}`, opts: ["0", "1", "2", "3"] }; },
+      () => { const A = [[R(-3, 5), R(-3, 5), R(-3, 5)], [R(-3, 5), R(-3, 5), R(-3, 5)]]; const T = [0, 1, 2].map((j) => [A[0][j], A[1][j]]); const t = pm(T); return { q: `$\\,{}^t${pm(A)}=\\ ?$`, ans: t, opts: uniq(t, [pm([A[1], A[0]]), pm([0, 1, 2].map((j) => [A[1][j], A[0][j]])), pm([[A[0][2], A[1][2]], [A[0][1], A[1][1]], [A[0][0], A[1][0]]])]) }; },
+      () => { const n = R(3, 5), r = R(1, n), kind = R(0, 2); const rb = kind === 0 ? r + 1 : r, nn = kind === 1 ? r : n; const LB = ["Vô nghiệm $(\\operatorname{rank}A<\\operatorname{rank}(A|b))$", "Duy nhất nghiệm $(r=n)$", `Vô số nghiệm, bậc tự do $${nn - r}$`, `Vô số nghiệm, bậc tự do $${nn - r + 1}$`]; const t = kind === 0 ? LB[0] : kind === 1 ? LB[1] : r === nn ? LB[1] : LB[2]; return { q: `Hệ $Ax=b$ có $${nn}$ ẩn, $\\operatorname{rank}A=${r}$, $\\operatorname{rank}(A|b)=${rb}$. Kết luận?`, ans: t, opts: LB }; },
+      () => { const k = pick([-3, -2, -1, 2, 3, 4]); const t = pm([[1, 0], [k, 1]]); return { q: `Ma trận sơ cấp cấp 2 của phép $D_2${k < 0 ? "-" : "+"}${Math.abs(k) === 1 ? "" : Math.abs(k)}D_1$?`, ans: t, opts: uniq(t, [pm([[1, k], [0, 1]]), pm([[1, 0], [-k, 1]]), pm([[k, 0], [0, 1]])]) }; },
+      () => { const k = pick([-2, -1, 1, 2, 3]), n = R(2, 9); const t = pm([[1, n * k], [0, 1]]); return { q: `$${pm([[1, k], [0, 1]])}^{${n}}=\\ ?$`, ans: t, opts: uniq(t, [pm([[1, k ** n], [0, 1]]), pm([[n, n * k], [0, n]]), pm([[1, n + k], [0, 1]])]) }; }
+    ];
+    const g = pick(ch === 1 ? G1 : ch === 2 ? G2 : G)(); const ans = g.ans; const opts = D.shuffle(g.opts.map((o) => (o.includes("$") ? o : `$${o}$`)));
     return { q: g.q, opts, a: opts.indexOf(ans.includes("$") ? ans : `$${ans}$`) };
   }
 
@@ -517,7 +531,7 @@
       host.querySelector("button").onclick = start;
     }
     function rush() {
-      intro("⚡ Thử thách 60 giây", "Câu hỏi tính nhanh được sinh ngẫu nhiên vô hạn (" + (ch === 1 ? "tích vô hướng, tích hữu hướng, tích hỗn hợp, độ dài, khoảng cách, vị trí hai mặt phẳng" : "số phức, căn của đơn vị, Horner, $\\mathbb Z_p$") + "…). Đúng liên tiếp để nhân combo!", (S.best.rush || 0) + " câu", () => {
+      intro("⚡ Thử thách 60 giây", "Câu hỏi tính nhanh được sinh ngẫu nhiên vô hạn (" + (ch === 1 ? "tích vô hướng, tích hữu hướng, tích hỗn hợp, độ dài, khoảng cách, vị trí hai mặt phẳng" : ch === 2 ? "nhân ma trận, ma trận ngược cấp 2, chuyển vị, hạng, lũy thừa, ma trận sơ cấp, biện luận số nghiệm" : "số phức, căn của đơn vị, Horner, $\\mathbb Z_p$") + "…). Đúng liên tiếp để nhân combo!", (S.best.rush || 0) + " câu", () => {
         let score = 0, combo = 0, t = 60, cur;
         host.innerHTML = `<div class="card game-stage"><div class="mono"><span id="g-t">60</span>s · Điểm <b id="g-s">0</b> · Combo <b id="g-c">×1</b></div><div class="timerbar"><i style="width:100%"></i></div><div class="game-q"></div><div class="game-opts"></div></div>`;
         const next = () => {

@@ -1,0 +1,299 @@
+% =========================================================
+%  BÀI GIẢNG TÓM TẮT — CHƯƠNG 2: MA TRẬN – PHƯƠNG PHÁP KHỬ GAUSS
+%  Môn: Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Theo giáo trình của Tạ Lê Lợi. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\renewcommand{\contentsname}{Mục lục}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Đại số và Hình học giải tích 1}\rhead{\small Chương 2. Ma trận – Phương pháp khử Gauss}\cfoot{\thepage}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+\begin{center}
+{\small TRƯỜNG ĐẠI HỌC ĐÀ LẠT — KHOA TOÁN – TIN HỌC}\\[4pt]
+{\LARGE\bfseries\color{c1} BÀI GIẢNG TÓM TẮT — CHƯƠNG 2}\\[2pt]
+{\Large\bfseries MA TRẬN – PHƯƠNG PHÁP KHỬ GAUSS}\\[4pt]
+{\small Ma trận \(\cdot\) Phép toán ma trận \(\cdot\) Biến đổi sơ cấp và hạng \(\cdot\) Hệ phương trình tuyến tính \(\cdot\) Gauss–Jordan}\\[2pt]
+{\small\itshape Tóm tắt theo giáo trình “Đại số và Hình học giải tích 1” — Tạ Lê Lợi (ĐH Đà Lạt, 2008)}
+\end{center}
+\tableofcontents
+\vspace{4pt}
+\begin{tcolorbox}[colback=c1!4,colframe=c1!60,title=Cách dùng tài liệu]
+Mỗi mục gồm: \textbf{định nghĩa / định lý} (khung xanh, tím), \textbf{mẹo nhớ} (khung cam), \textbf{bẫy hay gặp} (khung đỏ). Phần II tổng hợp \textbf{14 dạng bài} kèm phương pháp và ví dụ giải mẫu. Học xong hãy làm bài tập trên web \textbf{AT ĐSTT} (trắc nghiệm, đúng/sai, trả lời ngắn, tự luận) và dùng \textbf{Phòng thí nghiệm} (máy tính ma trận, khử Gauss từng bước, giải hệ, Gauss–Jordan, ma trận sơ cấp) để tự kiểm tra đáp số.
+\end{tcolorbox}
+
+% =========================================================
+\part*{Phần I. Tóm tắt lý thuyết}
+\addcontentsline{toc}{part}{Phần I. Tóm tắt lý thuyết}
+
+\section{Ma trận}
+\begin{dn}{1.1 Ma trận}
+Một \(m\times n\) ma trận trên trường \(K\) (\(K=\R\) hay \(\mathbb C\)) là bảng số \(m\) dòng, \(n\) cột:
+\[A=(a_{ij})_{m\times n}=\begin{pmatrix}a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{m1}&\cdots&a_{mn}\end{pmatrix},\qquad a_{ij}\in K \text{ ở dòng } i,\ \text{cột } j.\]
+\(A=B\iff\) cùng cấp và \(a_{ij}=b_{ij}\) với mọi \(i,j\). \(Mat_K(m,n)\): tập các \(m\times n\) ma trận.
+\end{dn}
+\begin{dn}{1.2 Các ma trận đặc biệt}
+Ma trận không \(O\); ma trận vuông cấp \(n\) (\(Mat_K(n)\)); đường chéo \(\diag(a_{11},\dots,a_{nn})\) (\(a_{ij}=0\) khi \(i\ne j\)); đơn vị \(I_n\); tam giác trên (\(a_{ij}=0\) khi \(i>j\)), tam giác dưới (\(a_{ij}=0\) khi \(i<j\)).
+\end{dn}
+\begin{bay}{dòng trước, cột sau}
+\(a_{ij}\): chỉ số đầu là \textbf{dòng}. Ma trận không vuông thì không gọi là đường chéo hay tam giác.
+\end{bay}
+
+\section{Các phép toán trên ma trận}
+\begin{dn}{2.1–2.2 Cộng và nhân số}
+\(A+B=(a_{ij}+b_{ij})\) (cùng cấp), \(\alpha A=(\alpha a_{ij})\). Giao hoán, kết hợp, có \(O\) và \(-A\); \(\alpha(\beta A)=(\alpha\beta)A\), \((\alpha+\beta)A=\alpha A+\beta A\), \(\alpha(A+B)=\alpha A+\alpha B\).
+\end{dn}
+\begin{dn}{2.3 Nhân ma trận}
+\(A\in Mat(m,n)\), \(B\in Mat(n,p)\): \(AB=(c_{ik})\in Mat(m,p)\), \(\displaystyle c_{ik}=\sum_{j=1}^n a_{ij}b_{jk}\) (dòng \(i\) của \(A\) × cột \(k\) của \(B\)).
+\end{dn}
+\begin{dl}{Tính chất phép nhân}
+(i) \(A(BC)=(AB)C\); (ii)–(iii) phân phối hai phía; \(I_mA=A=AI_n\); (iv) nói chung \(AB\ne BA\).
+Dòng \(i\) của \(AB\) = (dòng \(i\) của \(A\))\(B\); cột \(k\) của \(AB\) = \(A\)(cột \(k\) của \(B\)).
+\par\smallskip\textit{Chứng minh (i).} Phần tử \((i,l)\) của hai vế đều bằng \(\sum_j\sum_k a_{ij}b_{jk}c_{kl}\) (đổi thứ tự tổng hữu hạn).
+\end{dl}
+\begin{bay}{phép nhân ma trận}
+\(\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) nhưng nhân ngược lại bằng \(O\): không giao hoán, có ước của 0, không giản ước được; \((A+B)^2\ne A^2+2AB+B^2\) khi \(AB\ne BA\).
+\end{bay}
+\begin{dn}{2.4 Ma trận ngược}
+\(A\in Mat_K(n)\) khả nghịch nếu có \(X\): \(XA=AX=I_n\); \(X=A^{-1}\) duy nhất. \(Gl_K(n)\): tập ma trận khả nghịch cấp \(n\).
+\end{dn}
+\begin{dl}{Tính chất}
+\((A^{-1})^{-1}=A\), \((AB)^{-1}=B^{-1}A^{-1}\) vì \((AB)(B^{-1}A^{-1})=AIA^{-1}=I\).
+Cấp 2: \(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\) khi \(ad-bc\ne0\).
+\end{dl}
+\begin{dn}{2.5 Chuyển vị}
+\(\tp A=({}^ta_{ji})\), \({}^ta_{ji}=a_{ij}\): dòng thành cột. \(\tp{(A+B)}=\tp A+\tp B\), \(\tp{(\alpha A)}=\alpha\,\tp A\), \(\tp{(AC)}=\tp C\,\tp A\), \(\tp{(D^{-1})}=(\tp D)^{-1}\).
+\end{dn}
+\begin{dn}{2.6 Lũy thừa}
+\(A^0=I\), \(A^k=A\cdots A\). \(\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}^k=\begin{pmatrix}\cos k\varphi&-\sin k\varphi\\\sin k\varphi&\cos k\varphi\end{pmatrix}\), \(\diag(\lambda_i)^k=\diag(\lambda_i^k)\).
+\end{dn}
+\begin{meo}{tính \(A^n\)}
+Tính \(A^2,A^3\) \(\to\) đoán \(\to\) quy nạp \(A^{k+1}=A^kA\). Hoặc \(A=\lambda I+N\) với \(N^p=O\): dùng nhị thức Newton (được vì \(\lambda I\) giao hoán với \(N\)).
+\end{meo}
+\begin{dn}{2.7 Biến đổi sơ cấp}
+Dòng: \(D_i\leftrightarrow D_j\); \(\alpha D_i\) (\(\alpha\ne0\)); \(D_i+\alpha D_j\) (\(i\ne j\)). Tương tự trên cột (\(C\)). Ma trận sơ cấp: \(d(I)\).
+\end{dn}
+\begin{dl}{Mệnh đề 2.7}
+\(d(A)=d(I_m)\,A\) (biến đổi dòng = nhân \textbf{trái}); \(c(A)=A\,c(I_n)\) (biến đổi cột = nhân \textbf{phải}). Ma trận sơ cấp khả nghịch; ngược của \(D_i+\alpha D_j\) là \(D_i-\alpha D_j\).
+\end{dl}
+\begin{dn}{2.8 Dạng bậc thang}
+Phần tử khác 0 đầu tiên của mỗi dòng (\textbf{trụ}) nằm bên phải trụ của dòng trên; các dòng 0 ở dưới cùng; dưới mỗi trụ toàn 0.
+\end{dn}
+\begin{dl}{2.9 Mệnh đề — Thuật toán Gauss — Hạng}
+Mọi ma trận đưa được về dạng bậc thang bằng biến đổi sơ cấp trên dòng. Vòng \(k\): tìm cột trái nhất \(j(k)\) có phần tử khác 0 ở dòng \(\ge k\); đổi dòng để \(a_{kj(k)}\ne0\); \(D_i-\frac{a_{ij(k)}}{a_{kj(k)}}D_k\) (\(i>k\)); tăng \(k\).
+\(\rank A=r\): số dòng khác 0 của dạng bậc thang (không phụ thuộc cách biến đổi).
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (trang 34)}
+Ví dụ tính hạng in ma trận trung gian sai dấu: sau \(D_2-D_1,\ D_3-2D_1\), hai dòng dưới đều là \((0,-1,1,-4)\); sau \(D_3-D_2\) được \(\begin{pmatrix}1&0&2&2\\0&-1&1&-4\\0&0&0&0\end{pmatrix}\), \(\rank A=2\) (kết luận của giáo trình đúng).
+\end{bay}
+\begin{dl}{2.10 Định lý dạng chuẩn}
+\(\rank A=r\iff\) tồn tại \(P\in Gl_K(m)\), \(Q\in Gl_K(n)\): \(PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}\) (biến đổi dòng và cột).
+\end{dl}
+
+\section{Phương pháp khử Gauss}
+\begin{dn}{3.1–3.2 Hệ phương trình tuyến tính}
+\(\sum_{j}a_{ij}x_j=b_i\) (\(i=1,\dots,m\)) \(\iff Ax=b\iff x_1A_1+\cdots+x_nA_n=b\) (\(A_j\): cột \(j\)). Ma trận mở rộng \((A\mid b)\). Thuần nhất: \(b=0\), luôn có nghiệm \(0\).
+\end{dn}
+\begin{dl}{3.3 Biến đổi tương đương}
+Đổi chỗ hai phương trình, nhân một phương trình với \(\alpha\ne0\), cộng bội phương trình khác: hệ mới tương đương (mỗi phép có phép ngược cùng loại). Trên \((A\mid b)\): chỉ dùng biến đổi \textbf{dòng}.
+\end{dl}
+\begin{dn}{3.4–3.5 Hệ bậc thang và phương pháp Gauss}
+\((A\mid b)\xrightarrow{\text{Gauss}}(A'\mid b')\) bậc thang. Có dòng \((0\cdots0\mid d)\), \(d\ne0\) \(\Rightarrow\) vô nghiệm; ngược lại ẩn ứng với cột không có trụ là \textbf{ẩn tự do}, giải các ẩn chính bằng \textbf{thế ngược}.
+\end{dn}
+\begin{bay}{Lưu ý về giáo trình (trang 37–38)}
+Trong ví dụ hệ 4 phương trình, 5 ẩn: hệ số của \(x_5\) ở dòng 2 phải là \(+2\) (in \(-2\)); cột vế phải in \(13\), \(16\), \(20\) phải là \(-13\), \(-16\), \(-20\); các dòng thế ngược đúng là \(x_2=3-x_3+3x_4-2x_5\), \(x_1=3+\frac12x_2-x_4+3x_5\). Nghiệm tổng quát cuối cùng của giáo trình vẫn đúng (đã kiểm tra bằng SymPy).
+\end{bay}
+\begin{dl}{3.6 Biện luận (Kronecker–Capelli)}
+\(n\) ẩn, \(r=\rank A\): \(\rank(A\mid b)>r\) \(\Rightarrow\) vô nghiệm; \(\rank(A\mid b)=r=n\) \(\Rightarrow\) duy nhất; \(\rank(A\mid b)=r<n\) \(\Rightarrow\) vô số nghiệm, bậc tự do \(n-r\). Hệ thuần nhất có nghiệm khác 0 \(\iff r<n\).
+\end{dl}
+\begin{dl}{3.7 Gauss–Jordan — ma trận ngược}
+Mỗi vòng chia dòng trụ cho trụ rồi khử \textbf{mọi} phần tử khác trong cột trụ (\(D_i-a_{ik}D_k\)). \((A\mid I_n)\to(I_n\mid A^{-1})\); dòng 0 ở nửa trái \(\Rightarrow A\) không khả nghịch. \(A\) khả nghịch \(\iff\rank A=n\).
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (trang 38)}
+Mô tả Gauss–Jordan in \(\alpha_{ik}=a_{ik}^{-1}\); đúng phải là \(\alpha_{ik}=a_{ik}\) (trụ đã được chia thành 1).
+\end{bay}
+\begin{meo}{so hạng — đếm ẩn}
+Vô nghiệm khi hạng “tăng” lúc thêm cột \(b\); bậc tự do = số ẩn \(-\) số trụ = số cột không có trụ.
+\end{meo}
+
+% =========================================================
+\part*{Phần II. Các dạng bài tập và phương pháp giải}
+\addcontentsline{toc}{part}{Phần II. Các dạng bài tập và phương pháp giải}
+
+\begin{dang}{1}{Cộng, nhân số, đẳng thức ma trận}
+\textbf{Cách làm:} kiểm tra cùng cấp, tính từng vị trí, so sánh vị trí \(\Rightarrow\) hệ phương trình.
+\vd Tìm \(x,y,z,t\): \(2\begin{pmatrix}x&1\\0&y\end{pmatrix}-\begin{pmatrix}1&z\\t&3\end{pmatrix}=\begin{pmatrix}5&4\\-2&1\end{pmatrix}\).
+\loigiai Vế trái \(=\begin{pmatrix}2x-1&2-z\\-t&2y-3\end{pmatrix}\Rightarrow x=3,\ z=-2,\ t=2,\ y=2\).
+\end{dang}
+
+\begin{dang}{2}{Nhân ma trận}
+\textbf{Cách làm:} kiểm tra \((m\times n)(n\times p)\); \(c_{ik}\) = dòng \(i\) × cột \(k\).
+\vd \(A=\begin{pmatrix}2&3\\1&4\end{pmatrix}\), \(B=\begin{pmatrix}1&2\\1&4\end{pmatrix}\). Tính \(AB\), \(BA\).
+\loigiai \(AB=\begin{pmatrix}5&16\\5&18\end{pmatrix}\), \(BA=\begin{pmatrix}4&11\\6&19\end{pmatrix}\ne AB\).
+\end{dang}
+
+\begin{dang}{3}{Tính chất phép nhân, phản ví dụ}
+\textbf{Cách làm:} chứng minh bằng chỉ số \(\sum_j a_{ij}b_{jk}\) hoặc chọn \(x=e_j\), \(B=E_{ij}\); bác bỏ bằng ma trận \(2\times2\) nhiều số 0.
+\vd \(Ax=0\) với mọi \(x\Rightarrow A=O\)?
+\loigiai Chọn \(x=e_j\): \(Ae_j\) = cột \(j\) của \(A\) \(=0\) với mọi \(j\Rightarrow A=O\).
+\end{dang}
+
+\begin{dang}{4}{Lũy thừa ma trận}
+\textbf{Cách làm:} tính vài lũy thừa, đoán, quy nạp; hoặc \(\lambda I+N\), \(N^p=O\).
+\vd \(\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}^n\).
+\loigiai Quy nạp: \(=\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}\).
+\end{dang}
+
+\begin{dang}{5}{Ma trận ngược bằng định nghĩa, hệ thức}
+\textbf{Cách làm:} tìm \(X\) với \(AX=XA=I\); từ hệ thức \(A^2+aA+bI=O\) suy ra \(A(\dots)=I\).
+\vd \(A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}\) (Bài 17).
+\loigiai \(A^2=A+2I\Rightarrow A\cdot\frac12(A-I)=I\Rightarrow A^{-1}=\frac12(A-I)\).
+\end{dang}
+\begin{bay}{Lưu ý về giáo trình (Bài 17)}
+Đề in \(A^2=A+I\); tính trực tiếp được \(A^2=A+2I\) (phần tử chéo của \(A^2\) bằng 2). Từ đó \(A^{-1}=\frac12(A-I)\).
+\end{bay}
+
+\begin{dang}{6}{Chuyển vị, ma trận đối xứng}
+\vd Chứng minh \(A\,\tp A\) đối xứng.
+\loigiai \(\tp{(A\,\tp A)}=\tp{(\tp A)}\,\tp A=A\,\tp A\).
+\end{dang}
+
+\begin{dang}{7}{Biến đổi sơ cấp, ma trận sơ cấp}
+\textbf{Cách làm:} ma trận sơ cấp = áp dụng phép biến đổi lên \(I\); dòng \(\leftrightarrow\) nhân trái, cột \(\leftrightarrow\) nhân phải.
+\vd (Bài 20) \(\begin{pmatrix}1&b\\c&d\end{pmatrix}\), \(d-bc\ne0\): đưa về \(I\).
+\loigiai \(D_2-cD_1\), \(\frac1{d-bc}D_2\), \(D_1-bD_2\).
+\end{dang}
+
+\begin{dang}{8}{Tính hạng}
+\vd \(\rank\begin{pmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{pmatrix}\).
+\loigiai \(D_2+D_1=(0,0,2)\), \(D_3+D_1=(0,2,0)\), đổi \(D_2\leftrightarrow D_3\): 3 trụ \(\Rightarrow\rank=3\).
+\end{dang}
+
+\begin{dang}{9}{Hạng theo tham số}
+\vd \(\rank\begin{pmatrix}1&1&1&1\\1&2&3&4\\2&3&4&m\end{pmatrix}\).
+\loigiai \(D_2-D_1\), \(D_3-2D_1\), \(D_3-D_2\): dòng cuối \((0,0,0,m-5)\). \(m=5\): hạng 2; \(m\ne5\): hạng 3.
+\end{dang}
+
+\begin{dang}{10}{Giải hệ bằng khử Gauss}
+\vd (Bài 24a) \(-x_1+x_2+x_3=8\), \(x_1-x_2+x_3=4\), \(x_1+x_2-x_3=0\).
+\loigiai \(\left(\begin{array}{rrr|r}-1&1&1&8\\1&-1&1&4\\1&1&-1&0\end{array}\right)\to\left(\begin{array}{rrr|r}-1&1&1&8\\0&2&0&8\\0&0&2&12\end{array}\right)\Rightarrow(2,4,6)\).
+\end{dang}
+
+\begin{dang}{11}{Biện luận hệ theo tham số}
+\vd \(x+y-z=1\), \(2x+3y+mz=3\), \(x+my+3z=2\).
+\loigiai Sau khử: \((0,0,-(m+3)(m-2)\mid-(m-2))\). \(m\ne2,-3\): \(\left(1,\frac1{m+3},\frac1{m+3}\right)\); \(m=-3\): vô nghiệm; \(m=2\): \((5t,1-4t,t)\).
+\end{dang}
+
+\begin{dang}{12}{Ma trận ngược bằng Gauss–Jordan}
+\vd \(A=\begin{pmatrix}1&2&3\\2&5&3\\1&0&8\end{pmatrix}\).
+\loigiai \((A\mid I)\to(I\mid A^{-1})\), \(A^{-1}=\begin{pmatrix}-40&16&9\\13&-5&-3\\5&-2&-1\end{pmatrix}\).
+\end{dang}
+
+\begin{dang}{13}{Phương trình ma trận}
+\textbf{Cách làm:} \(AX=B\Rightarrow X=A^{-1}B\); \(XA=B\Rightarrow X=BA^{-1}\); \(A\) không vuông/khả nghịch: khử trên \((A\mid B)\).
+\vd \(X\begin{pmatrix}1&2\\3&5\end{pmatrix}=\begin{pmatrix}1&0\\2&1\end{pmatrix}\).
+\loigiai \(A^{-1}=\begin{pmatrix}-5&2\\3&-1\end{pmatrix}\), \(X=BA^{-1}=\begin{pmatrix}-5&2\\-7&3\end{pmatrix}\).
+\end{dang}
+
+\begin{dang}{14}{Ứng dụng: nội suy, hằng số tích phân}
+\vd (Bài 31) Đa thức bậc \(\le3\) qua \((-1,0),(1,4),(2,3),(3,16)\).
+\loigiai Hệ 4 ẩn \(a,b,c,d\) \(\Rightarrow P=2X^3-5X^2+7\).
+\end{dang}
+
+% =========================================================
+\part*{Phần III. Bảng công thức cần thuộc}
+\addcontentsline{toc}{part}{Phần III. Bảng công thức cần thuộc}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{4.6cm}p{11.9cm}@{}}\toprule
+Cộng, nhân số & \(A+B=(a_{ij}+b_{ij})\) (cùng cấp), \(\alpha A=(\alpha a_{ij})\) \\
+Nhân ma trận & \((m\times n)(n\times p)\to m\times p\), \(c_{ik}=\sum_j a_{ij}b_{jk}\) \\
+Ma trận ngược & \(AA^{-1}=A^{-1}A=I\), \((AB)^{-1}=B^{-1}A^{-1}\), \(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\) \\
+Chuyển vị & \(\tp{(AB)}=\tp B\,\tp A\), \(\tp{(A^{-1})}=(\tp A)^{-1}\), \(\tp{(\tp A)}=A\) \\
+Lũy thừa & \(\begin{pmatrix}1&a\\0&1\end{pmatrix}^n=\begin{pmatrix}1&na\\0&1\end{pmatrix}\), \(\begin{pmatrix}1&1\\1&1\end{pmatrix}^n=2^{n-1}\begin{pmatrix}1&1\\1&1\end{pmatrix}\) \\
+Biến đổi sơ cấp & \(d(A)=d(I)A\), \(c(A)=Ac(I)\); ngược: \(D_i\leftrightarrow D_j\), \(\frac1\alpha D_i\), \(D_i-\alpha D_j\) \\
+Hạng & số trụ của dạng bậc thang; \(\rank A\le\min(m,n)\); \(PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}\) \\
+Biện luận & \(\rank A<\rank(A|b)\): vô nghiệm; \(=n\): duy nhất; \(<n\): vô số, bậc tự do \(n-r\) \\
+Ma trận ngược & \((A\mid I)\to(I\mid A^{-1})\); khả nghịch \(\iff\rank A=n\) \\\bottomrule
+\end{tabular}
+\end{center}
+
+% =========================================================
+\part*{Phần IV. Đáp số nhanh 36 bài tập Chương 2}
+\addcontentsline{toc}{part}{Phần IV. Đáp số nhanh 36 bài tập Chương 2}
+\begin{multicols}{2}\small
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item \(2A-3B=\begin{pmatrix}1&0\\-1&-4\end{pmatrix}\), \(AB=\begin{pmatrix}5&16\\5&18\end{pmatrix}\), \(CD\) không xác định, \(DC=\begin{pmatrix}50&11\\16&10\\3&-2\\36&4\end{pmatrix}\), \(uv=\begin{pmatrix}2&4\\6&12\end{pmatrix}\), \(vu=(14)\), \(Bu=\tp{(7,13)}\), \(CB=\begin{pmatrix}3&8\\4&8\\7&12\\5&14\end{pmatrix}\), \((AB)u=A(Bu)=\tp{(53,59)}\), \(\tp{(A+B)}=\begin{pmatrix}3&2\\5&8\end{pmatrix}\), \(\tp CD=\begin{pmatrix}23&9&17&26\\3&12&4&11\end{pmatrix}\).
+\item a) \(\begin{pmatrix}0&1\\0&0\end{pmatrix}\); b) \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\); c) \(A=\begin{pmatrix}1&0\\0&0\end{pmatrix}\), \(B=I\), \(C=\diag(1,2)\).
+\item a) Sai; b) Đúng; c) Đúng.
+\item Sai: \(A(A-B)=O\not\Rightarrow A-B=O\) (cần \(A\) khả nghịch).
+\item \(A^4=I\), \(B^3=I\), \((AB)^{12}=\begin{pmatrix}1&12\\0&1\end{pmatrix}\) vì \(AB\ne BA\).
+\item \(A=\lambda I_n\).
+\item \(\det(A^2)=(\det A)^2\ge0>-1=\det(-I_n)\).
+\item Cột \(k\) của \(AB\) là \(A\cdot\)(cột \(k\) của \(B\)).
+\item \(c_{ik}=\sum_j a_{ij}b_{jk}=0\) khi \(i>k\).
+\item \(\diag(\lambda_1^n,\lambda_2^n)\); quay góc \(n\theta\); \(\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}\); \(2^{n-1}\begin{pmatrix}1&1\\1&1\end{pmatrix}\).
+\item \(A(\theta)A(\varphi)=A(\theta+\varphi)\), \(A(\theta)^{-1}=A(-\theta)\).
+\item \(A=I\), \(B=-I\).
+\item Ngược của ma trận sơ cấp là ma trận sơ cấp của phép ngược.
+\item \(Q^{-1}=RP\).
+\item Đổi dòng \(i,j\) của \(A\) \(\Rightarrow\) đổi cột \(i,j\) của \(A^{-1}\) (và ngược lại).
+\item \((I-A)^{-1}=I+A+\cdots+A^{k-1}\).
+\item \(A^2=A+2I\) (đề in \(A+I\)); \(A^{-1}=\frac12(A-I)\).
+\item \(A^2-(a+d)A+(ad-bc)I=O\); \(A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\).
+\item \(\pm I\) hoặc \(\begin{pmatrix}a&b\\c&-a\end{pmatrix}\), \(a^2+bc=1\).
+\item \(D_2-cD_1\), \(\frac1{d-bc}D_2\), \(D_1-bD_2\).
+\item Ví dụ \(A\to B\): \(2D_2\), \(D_2-D_1\) (\(BA^{-1}=\begin{pmatrix}1&0\\-1&2\end{pmatrix}\)); \(CA^{-1}=\begin{pmatrix}5&-2\\5&-1\end{pmatrix}\).
+\item Hạng: 3; 4; 3; \(\lambda=3\): 2, \(\lambda\ne3\): 3; ma trận cuối: 2.
+\item Khử \(x_1\); \(c_{22}=\frac{a_{11}a_{22}-a_{12}a_{21}}{a_{11}}\ne0\).
+\item a) \((2,4,6)\); b) \(\left(\frac{21-5t}8,\frac{7+t}8,\frac{11t-3}8,t\right)\); c) \((21+t-10s,\,13+t-6s,\,2+t-s,\,t,\,s)\).
+\item \(X=\begin{pmatrix}2-s&-1-t\\1+2s&-3+2t\\s&t\end{pmatrix}\).
+\item a) \(a=2\); b) \(a=0\).
+\item Tương thích \(\iff\rank A=\rank(A\mid b)\); bậc tự do \(n-\rank A\).
+\item Ít phương trình hơn ẩn: không bao giờ duy nhất; thuần nhất thì luôn có nghiệm khác 0.
+\item a) \(\left(\frac{10}7,\frac37,-\frac47\right)\); b) \(x_1=\frac{(d-b)(d-c)}{(a-b)(a-c)}\) (hoán vị vòng); c) \(x_1=\frac{d(d-b)(d-c)}{a(a-b)(a-c)}\) (hoán vị vòng).
+\item a) \(m\ne1,-2\): \(\left(-\frac{m+1}{m+2},\frac1{m+2},\frac{(m+1)^2}{m+2}\right)\); \(m=1\): vô số; \(m=-2\): vô nghiệm.
+b) \(m\ne-2,1\pm\sqrt2\): duy nhất; \(m=-2\): \((-t,t,0)\); \(m=1\pm\sqrt2\): vô nghiệm.
+c) \(m\ne0,\pm1\): \((m,1,\frac1m)\); \(m=0\): vô nghiệm; \(m=1\): \((1,t,t)\); \(m=-1\): \((-1,-t,t)\).
+\item \(P=2X^3-5X^2+7\).
+\item a) \(c_1=2,c_2=1\); b) \(c_1=3,c_2=4,c_3=1\).
+\item a) \(x^3+2x^2+3x+2\); b) \(2x^3-2x+3\).
+\item \(\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\), \(\begin{pmatrix}-\frac12&\frac12\\2&-1\end{pmatrix}\), \(\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\).
+\item Ma trận 1 \textbf{không khả nghịch} (hạng 2); \(\frac19\begin{pmatrix}-1&10&1\\1&-1&-1\\8&-26&1\end{pmatrix}\); \(\frac12\begin{pmatrix}1&0&0&-1\\1&1&0&0\\0&1&1&0\\0&0&1&1\end{pmatrix}\).
+\item Khả nghịch \(\iff x\ne1,\ x\ne-\frac12\); \(A(x)^{-1}=1\oplus\frac1{(x-1)(2x+1)}\begin{pmatrix}x&-(x+1)&x\\x&x&-(x+1)\\-(x+1)&x&x\end{pmatrix}\).
+\end{enumerate}
+\end{multicols}
+\end{document}
