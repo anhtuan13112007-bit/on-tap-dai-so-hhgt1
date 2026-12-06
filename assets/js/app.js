@@ -466,7 +466,7 @@
   }
 
   /* ---------- Mini game ---------- */
-  function gen() {
+  function gen(ch) {
     const R = D.rand, pick = D.pick;
     const fmt = (a, b) => { if (b === 0) return `${a}`; const bs = Math.abs(b) === 1 ? "" : Math.abs(b); if (a === 0) return `${b < 0 ? "-" : ""}${bs}i`; return `${a}${b < 0 ? "-" : "+"}${bs}i`; };
     const nz = () => { let x = 0; while (!x) x = R(-4, 4); return x; };
@@ -484,7 +484,23 @@
       () => { const m = R(1, 6); const v = [[1, 0], [0, 1], [-1, 0], [0, -1]][m % 4].map((x) => x * 2 ** m); const t = fmt(v[0], v[1]); const k = 2 ** m; return { q: `$(1+i)^{${2 * m}}=\\ ?$`, ans: t, opts: uniq(t, [`${k}`, `${-k}`, fmt(0, k), fmt(0, -k)]) }; },
       () => { const n = R(2, 12); return { q: `Số nghiệm phức phân biệt của $z^{${n}}=${pick(["1", "-1", "i", "2+i", "-8"])}$?`, ans: `${n}`, opts: uniq(`${n}`, [`${n - 1}`, `${2 * n}`, "1", `${n + 1}`]) }; }
     ];
-    const g = pick(G)(); const ans = g.ans; const opts = D.shuffle(g.opts.map((o) => (o.includes("$") ? o : `$${o}$`)));
+    // Chương 1: vector hình học
+    const vt = (a) => `(${a.join(",")})`;
+    const rv = () => [R(-3, 3), R(-3, 3), R(-3, 3)];
+    const crs = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const frt = (n, d) => D.Fr.of(n).div(d).tex();
+    const G1 = [
+      () => { const u = rv(), v = rv(); const t = u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; return { q: `$\\langle${vt(u)},${vt(v)}\\rangle=\\ ?$`, ans: `${t}`, opts: uniq(`${t}`, [`${-t}`, `${t + 1}`, `${t - 2}`, `${t + 3}`]) }; },
+      () => { const [a, b, c, n] = pick([[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [2, 6, 9, 11], [4, 4, 7, 9], [2, 10, 11, 15], [6, 6, 7, 11]]); const s = () => pick([1, -1]); return { q: `$\\|${vt([s() * a, s() * b, s() * c])}\\|=\\ ?$`, ans: `${n}`, opts: uniq(`${n}`, [`${a + b + c}`, `${n * n}`, `${n + 1}`, `${n - 1}`]) }; },
+      () => { const u = rv(), v = rv(); const c = crs(u, v); const t = vt(c); return { q: `$${vt(u)}\\times${vt(v)}=\\ ?$`, ans: t, opts: uniq(t, [vt(c.map((x) => -x)), vt([c[0], -c[1], c[2]]), vt([c[2], c[1], c[0]]), vt([c[0] + 1, c[1], c[2]])]) }; },
+      () => { const i = R(1, 3); let j = R(1, 3); while (j === i) j = R(1, 3); const k = 6 - i - j; const sg = (j - i + 3) % 3 === 1 ? "" : "-"; const t = `${sg}\\vec e_${k}`; return { q: `$\\vec e_${i}\\times\\vec e_${j}=\\ ?$`, ans: t, opts: uniq(t, [`${sg ? "" : "-"}\\vec e_${k}`, `\\vec e_${i}`, "\\vec O", `-\\vec e_${i}`]) }; },
+      () => { const u = rv(), v = rv(), w = rv(); const t = crs(u, v).reduce((s, x, k) => s + x * w[k], 0); return { q: `$\\left(${vt(u)},${vt(v)},${vt(w)}\\right)=\\ ?$`, ans: `${t}`, opts: uniq(`${t}`, [`${-t}`, `${t + 2}`, `${t - 1}`, `${Math.abs(t) + 5}`]) }; },
+      () => { const n = pick([[1, 2, 2], [2, 1, 2], [2, -1, 2], [1, -2, 2], [2, 2, -1]]), d = R(-6, 6), p = rv(); const val = Math.abs(n[0] * p[0] + n[1] * p[1] + n[2] * p[2] + d); const t = frt(val, 3); return { q: `Khoảng cách từ $${vt(p)}$ đến $${n[0]}x${n[1] < 0 ? "-" : "+"}${Math.abs(n[1])}y${n[2] < 0 ? "-" : "+"}${Math.abs(n[2])}z${d < 0 ? "-" : "+"}${Math.abs(d)}=0$?`, ans: t, opts: uniq(t, [`${val}`, frt(val + 1, 3), frt(val, 9), frt(val + 3, 3)]) }; },
+      () => { const a = R(-3, 3), b = pick([-3, -2, -1, 1, 2, 3]), c = R(-3, 3); const t = frt(-(a + 2 * c), b); return { q: `$(1,m,2)\\perp(${a},${b},${c})$ khi $m=\\ ?$`, ans: t, opts: uniq(t, [frt(a + 2 * c, b), frt(-(a + c), b), frt(-(2 * a + c), b), frt(-(a + 2 * c) + 1, b)]) }; },
+      () => { const n = rv(); if (!n[0] && !n[1] && !n[2]) n[0] = 1; const d = R(-5, 5); const sg = (x, v) => (x === 0 ? "" : `${x < 0 ? "-" : "+"}${Math.abs(x) === 1 ? "" : Math.abs(x)}${v}`); let eq = sg(n[0], "x") + sg(n[1], "y") + sg(n[2], "z") + (d ? (d < 0 ? "-" : "+") + Math.abs(d) : ""); eq = eq.replace(/^\+/, ""); const t = vt(n); return { q: `Vector pháp của $${eq}=0$?`, ans: t, opts: uniq(t, [vt([n[0], n[1], d]), vt([n[1], n[2], d]), vt([n[0], -n[1], n[2]]), vt([d, n[1], n[2]])]) }; },
+      () => { const n = [R(1, 3), R(-3, 3), R(-3, 3)], d1 = R(-4, 4), k = pick([1, 2, -1, 3]), kind = R(0, 2); let n2 = n.map((x) => k * x), d2 = kind === 0 ? k * d1 : k * d1 + pick([1, 2, -3]); if (kind === 2) n2 = [n2[0], n2[1] + 1, n2[2]]; const LB = ["trùng nhau $(P_1\\equiv P_2)$", "song song $(P_1\\parallel P_2)$", "cắt nhau $(P_1\\cap P_2=\\Delta)$", "chéo nhau $(P_1,P_2)$"]; const t = LB[kind]; const f = (m, d) => `${m[0]}x${m[1] < 0 ? "" : "+"}${m[1]}y${m[2] < 0 ? "" : "+"}${m[2]}z${d < 0 ? "" : "+"}${d}=0`; return { q: `Vị trí của $${f(n, d1)}$ và $${f(n2, d2)}$?`, ans: t, opts: LB }; }
+    ];
+    const g = pick(ch === 1 ? G1 : G)(); const ans = g.ans; const opts = D.shuffle(g.opts.map((o) => (o.includes("$") ? o : `$${o}$`)));
     return { q: g.q, opts, a: opts.indexOf(ans.includes("$") ? ans : `$${ans}$`) };
   }
 
@@ -501,12 +517,12 @@
       host.querySelector("button").onclick = start;
     }
     function rush() {
-      intro("⚡ Thử thách 60 giây", "Câu hỏi tính nhanh được sinh ngẫu nhiên vô hạn (số phức, căn của đơn vị, Horner, $\\mathbb Z_p$…). Đúng liên tiếp để nhân combo!", (S.best.rush || 0) + " câu", () => {
+      intro("⚡ Thử thách 60 giây", "Câu hỏi tính nhanh được sinh ngẫu nhiên vô hạn (" + (ch === 1 ? "tích vô hướng, tích hữu hướng, tích hỗn hợp, độ dài, khoảng cách, vị trí hai mặt phẳng" : "số phức, căn của đơn vị, Horner, $\\mathbb Z_p$") + "…). Đúng liên tiếp để nhân combo!", (S.best.rush || 0) + " câu", () => {
         let score = 0, combo = 0, t = 60, cur;
         host.innerHTML = `<div class="card game-stage"><div class="mono"><span id="g-t">60</span>s · Điểm <b id="g-s">0</b> · Combo <b id="g-c">×1</b></div><div class="timerbar"><i style="width:100%"></i></div><div class="game-q"></div><div class="game-opts"></div></div>`;
         const next = () => {
           const gq = host.querySelector(".game-q"); if (!gq || t <= 0) return; // đã rời game hoặc hết giờ
-          cur = gen(); gq.innerHTML = cur.q;
+          cur = gen(ch); gq.innerHTML = cur.q;
           const o = host.querySelector(".game-opts"); o.innerHTML = cur.opts.map((x, i) => `<button data-i="${i}">${x}</button>`).join("");
           D.math(host.querySelector(".game-stage"));
           $$("button", o).forEach((b) => (b.onclick = () => {

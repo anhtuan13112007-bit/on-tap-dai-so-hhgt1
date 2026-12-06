@@ -18,7 +18,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | Chương | Nội dung | Trạng thái | Video | Lý thuyết | Dạng bài | TN | Đ/S | TLN | Tự luận |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Kiến thức chuẩn bị (Nhóm – Vành – Trường, Số phức, Đa thức) | ✅ Hoàn thành | 3 bài giảng (≈ 34 + 41 + 52 phút) + 5 ôn nhanh | 10 | 14 | 32 | 12 | 22 | 30 |
-| 1 | Không gian vector hình học | ⏳ Chưa làm | | | | | | | |
+| 1 | Không gian vector hình học | ✅ Hoàn thành | 4 bài giảng (≈ 22 + 23 + 30 + 31 phút) + 5 ôn nhanh | 10 | 14 | 40 | 15 | 24 | 30 |
 | 2 | Ma trận – Phương pháp khử Gauss | ⏳ Chưa làm | | | | | | | |
 | 3 | Không gian vector | ⏳ Chưa làm | | | | | | | |
 | 4 | Ánh xạ tuyến tính | ⏳ Chưa làm | | | | | | | |
@@ -32,7 +32,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 🎬 Video bài giảng | **Mỗi mục lớn của chương một video dài 20–60 phút.** Với từng mục nhỏ (1.1, 1.2, …): ví dụ quen thuộc ở THPT → khái niệm mới (nhắc lại kiến thức cũ) → chứng minh dễ hiểu (chỉ khi giáo trình có chứng minh) → tóm tắt → bài luyện tập theo đúng dạng bài, giải chậm từng bước; cuối video tổng ôn. Có mục lục bấm nhảy tới từng mục, thanh tiến độ, nhớ vị trí đang xem, giọng đọc tiếng Việt, phụ đề, chỉnh tốc độ, toàn màn hình. Kèm 5 video ôn nhanh 5–7 phút |
 | 📘 Lý thuyết tóm tắt | Định nghĩa, định lý, công thức, **mẹo nhớ**, **bẫy hay gặp**; nút “Đã nắm vững” |
 | 🧭 Dạng bài | Mỗi dạng gồm: nhận diện → các bước giải → ví dụ mẫu → luyện đúng dạng đó |
-| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano) |
+| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung) |
 | 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
 | 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước |
 | 📖 Lời giải chi tiết | **Mọi câu** đều có: 🧠 hướng suy nghĩ → lời giải đánh số từng bước kèm *vì sao* → đáp số; khung **“Kiến thức sử dụng”** ghi rõ mục giáo trình (bấm để mở lý thuyết hoặc nhảy tới đúng đoạn video); khung **“Kiến thức ngoài giáo trình”** giải thích kỹ phần dùng từ THPT (hằng đẳng thức, nhị thức Newton, cấp số nhân, đạo hàm, Viète…) |
@@ -98,6 +98,15 @@ Khi CLI hỏi *“In which directory is your code located?”*, giữ `./`. Khi 
 - Đẳng thức Bézout (mục 3.4): in $V\cdot P_2$, đúng là $V\cdot P_1$.
 - Phương pháp Ferrari (trang 11): in $-q$, đúng là $-q^2$.
 - Bài 16c không có nghiệm hữu tỉ (đề giữ nguyên).
+
+**Chương 1**
+
+- Trang 19, công thức 3.4: thiếu dấu ngoặc ở số hạng cuối, đúng là $(b_3-a_3)^2$.
+- Trang 24, Bài toán 4: $t$ thiếu dấu trừ, đúng là $t=-\frac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}$.
+- Trang 25, Bài toán 7: điều kiện vuông góc in $\perp\Delta_1$ hai lần, lần thứ hai phải là $\perp\Delta_2$; phần Nhận xét thiếu bình phương ở $\|v_1\times v_2\|^2$.
+- Bài 6: đề ghi “định điều kiện cho $a$” nhưng $D'$ còn chứa $b$; đáp số $4a-4b+1=0$.
+- Bài 12d: ba điểm luôn đồng phẳng; có lẽ đề muốn bốn điểm (đã nêu cả hai).
+- Bài 14c: “$zy$” được hiểu là $z$ (mặt $2x-y+z=1$).
 
 ## 🤖 Làm tiếp các chương bằng Claude Code
 

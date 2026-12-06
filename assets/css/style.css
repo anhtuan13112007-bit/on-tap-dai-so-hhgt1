@@ -247,6 +247,7 @@ table.horner td.hl { background: rgba(52, 211, 153, .2); color: #34d399; font-we
 .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .lab-card h3 { display: flex; gap: 8px; align-items: center; }
 .lab-card svg { width: 100%; height: auto; display: block; background: var(--bg2); border-radius: 12px; border: 1px solid var(--line); touch-action: none; }
+.lab-card .katex svg { width: 100%; height: inherit; background: none; border: 0; border-radius: 0; touch-action: auto; }
 .field { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 .field label { font-size: 13px; color: var(--muted); }
 input[type="text"], input[type="number"], textarea, select.inp {

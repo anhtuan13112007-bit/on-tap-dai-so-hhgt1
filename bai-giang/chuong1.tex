@@ -1,0 +1,319 @@
+% =========================================================
+%  BÀI GIẢNG TÓM TẮT — CHƯƠNG 1: KHÔNG GIAN VECTOR HÌNH HỌC
+%  Môn: Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Theo giáo trình của Tạ Lê Lợi. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\renewcommand{\contentsname}{Mục lục}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Đại số và Hình học giải tích 1}\rhead{\small Chương 1. Không gian vector hình học}\cfoot{\thepage}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nrm}[1]{\|#1\|}
+\newcommand{\ov}[1]{\overrightarrow{#1}}
+
+\begin{document}
+\begin{center}
+{\small TRƯỜNG ĐẠI HỌC ĐÀ LẠT — KHOA TOÁN – TIN HỌC}\\[4pt]
+{\LARGE\bfseries\color{c1} BÀI GIẢNG TÓM TẮT — CHƯƠNG 1}\\[2pt]
+{\Large\bfseries KHÔNG GIAN VECTOR HÌNH HỌC}\\[4pt]
+{\small Vector \(\cdot\) Cơ sở Descartes \(\cdot\) Tích vô hướng, hữu hướng, hỗn hợp \(\cdot\) Đường thẳng và mặt phẳng}\\[2pt]
+{\small\itshape Tóm tắt theo giáo trình “Đại số và Hình học giải tích 1” — Tạ Lê Lợi (ĐH Đà Lạt, 2008)}
+\end{center}
+\tableofcontents
+\vspace{4pt}
+\begin{tcolorbox}[colback=c1!4,colframe=c1!60,title=Cách dùng tài liệu]
+Mỗi mục gồm: \textbf{định nghĩa / định lý} (khung xanh, tím), \textbf{mẹo nhớ} (khung cam), \textbf{bẫy hay gặp} (khung đỏ). Phần II tổng hợp \textbf{14 dạng bài} kèm phương pháp và ví dụ giải mẫu. Học xong hãy làm bài tập trên web \textbf{AT ĐSTT} (trắc nghiệm, đúng/sai, trả lời ngắn, tự luận) và dùng \textbf{Phòng thí nghiệm} để tự kiểm tra đáp số.
+\end{tcolorbox}
+
+% =========================================================
+\part*{Phần I. Tóm tắt lý thuyết}
+\addcontentsline{toc}{part}{Phần I. Tóm tắt lý thuyết}
+
+\section{Vector hình học}
+\begin{dn}{Vector (1.1)}
+Trong không gian Euclid \(E_3\), một \textbf{vector} là một đoạn thẳng định hướng \(\ov{AB}\): \(A\) là \textbf{gốc}, \(B\) là \textbf{ngọn}; đường thẳng \(AB\) cho \textbf{phương}, chiều từ \(A\) đến \(B\) cho \textbf{hướng}; \(\nrm{\ov{AB}}\) là \textbf{độ dài}.
+Hai vector \textbf{bằng nhau} khi cùng độ dài và cùng hướng (tức \(\ov{AB}=\ov{CD}\iff ABDC\) là hình bình hành). Vector không \(\vec O\): gốc trùng ngọn.
+\end{dn}
+
+\begin{dl}{Phép cộng và nhân với số (1.2, 1.3)}
+\begin{itemize}
+\item \textbf{Cộng} (quy tắc hình bình hành / Chasles): \(\ov{AB}+\ov{BC}=\ov{AC}\). Tổng quát: \(\ov{A_0A_1}+\cdots+\ov{A_{n-1}A_n}=\ov{A_0A_n}\).
+\item Tính chất: giao hoán, kết hợp, có \(\vec O\), có vector đối \(-\ov{AB}=\ov{BA}\) \(\Rightarrow\) nhóm Abel.
+\item \textbf{Nhân với số} \(\alpha\vec v\): cùng phương với \(\vec v\), độ dài \(|\alpha|\nrm{\vec v}\), cùng hướng nếu \(\alpha>0\), ngược hướng nếu \(\alpha<0\).
+\item \((\alpha+\beta)\vec v=\alpha\vec v+\beta\vec v\), \(\alpha(\vec u+\vec v)=\alpha\vec u+\alpha\vec v\), \((\alpha\beta)\vec v=\alpha(\beta\vec v)\), \(1\vec v=\vec v\).
+\item \(\vec u\parallel\vec v\ (\vec v\ne\vec O)\iff\vec u=t\vec v\).
+\end{itemize}
+\end{dl}
+
+\begin{meo}{Chasles}
+“Nối đuôi”: ngọn vector trước là gốc vector sau thì các điểm giữa bị xóa. Muốn chèn điểm: \(\ov{AB}=\ov{AM}+\ov{MB}\); muốn trừ: \(\ov{AB}=\ov{OB}-\ov{OA}\) (ngọn trừ gốc).
+\end{meo}
+
+\begin{bay}{Thứ tự đỉnh}
+\(\ov{AB}=\ov{CD}\) thì tứ giác hình bình hành là \(ABDC\), \textbf{không phải} \(ABCD\). Với \(ABCD\) là hình bình hành: \(\ov{AB}=\ov{DC}\).
+\end{bay}
+
+\section{Cơ sở Descartes – Tọa độ}
+\begin{dn}{Hệ cơ sở Descartes (2.1, 2.2)}
+Hệ cơ sở \((O;\vec e_1,\vec e_2,\vec e_3)\): \(\vec e_i\) đôi một vuông góc, độ dài 1, \((\vec e_1,\vec e_2,\vec e_3)\) là tam diện \textbf{thuận} (quy tắc bàn tay phải).
+Mỗi vector viết duy nhất \(\vec v=v_1\vec e_1+v_2\vec e_2+v_3\vec e_3\); ta ghi \(\vec v=(v_1,v_2,v_3)\). Điểm \(M\) có tọa độ của \(\ov{OM}\).
+\(\Rightarrow\) đồng nhất \(E_3\) với \(\R^3\).
+\end{dn}
+
+\begin{dl}{Phương trình và tham số (2.3)}
+Một tập \(X\subset E_3\) mô tả bằng: \textbf{phương trình} \(\{(x,y,z): F(x,y,z)=0\}\) hoặc \textbf{tham số} \(t\mapsto(x(t),y(t),z(t))\).
+Thông thường: \textbf{một phương trình} hay \textbf{hai tham số} \(\to\) một \textbf{mặt}; \textbf{hai phương trình} hay \textbf{một tham số} \(\to\) một \textbf{đường}.
+\end{dl}
+
+\begin{meo}{Số chiều}
+Số tham số = số chiều; số phương trình = \(3-\) số chiều.
+\end{meo}
+
+\section{Công thức đại số của các phép toán trên vector}
+Cho \(\vec u=(u_1,u_2,u_3)\), \(\vec v=(v_1,v_2,v_3)\), \(\vec w=(w_1,w_2,w_3)\).
+\begin{ct}{Công thức 3.1 – 3.4}
+\(\vec u+\vec v=(u_1+v_1,u_2+v_2,u_3+v_3)\), \quad \(\alpha\vec v=(\alpha v_1,\alpha v_2,\alpha v_3)\),\\
+\(\nrm{\vec v}=\sqrt{v_1^2+v_2^2+v_3^2}\), \quad \(d(A,B)=\nrm{\ov{AB}}=\sqrt{(b_1-a_1)^2+(b_2-a_2)^2+(b_3-a_3)^2}\).
+\end{ct}
+
+\begin{bay}{Giáo trình trang 19}
+Công thức 3.4 in thiếu dấu ngoặc ở số hạng cuối (“\(b_3-a_3)^2\)”); đúng là \((b_3-a_3)^2\).
+\end{bay}
+
+\begin{dl}{Tích vô hướng (3.5)}
+\(\ip{\vec u}{\vec v}=\nrm{\vec u}\nrm{\vec v}\cos(\widehat{\vec u,\vec v})=u_1v_1+u_2v_2+u_3v_3\).\\
+\textit{Chứng minh:} tính \(\nrm{\ov{AB}}^2\) bằng tọa độ và bằng định lý cosin cho tam giác \(OAB\), rồi so sánh.\\
+Tính chất: đối xứng, tuyến tính, \(\ip{\vec v}{\vec v}=\nrm{\vec v}^2\ge0\) (bằng 0 \(\iff\vec v=\vec O\)).\\
+Hình chiếu vuông góc của \(\vec u\) lên phương \(\vec v\): \(\dfrac{\ip{\vec u}{\vec v}}{\nrm{\vec v}^2}\vec v\).
+\end{dl}
+
+\begin{dl}{Tích hữu hướng (3.6)}
+\(\vec u\times\vec v\) là vector: vuông góc với \(\vec u,\vec v\); \((\vec u,\vec v,\vec u\times\vec v)\) thuận; \(\nrm{\vec u\times\vec v}=\nrm{\vec u}\nrm{\vec v}|\sin(\widehat{\vec u,\vec v})|\) = diện tích hình bình hành. Quy ước \(\vec u\times\vec v=\vec O\) nếu \(\vec u\parallel\vec v\).
+\[
+\vec u\times\vec v=\begin{vmatrix}\vec e_1&\vec e_2&\vec e_3\\u_1&u_2&u_3\\v_1&v_2&v_3\end{vmatrix}
+=\left(\begin{vmatrix}u_2&u_3\\v_2&v_3\end{vmatrix},\ -\begin{vmatrix}u_1&u_3\\v_1&v_3\end{vmatrix},\ \begin{vmatrix}u_1&u_2\\v_1&v_2\end{vmatrix}\right).
+\]
+Ví dụ: \(\vec e_1\times\vec e_2=\vec e_3\), \(\vec e_1\times\vec e_3=-\vec e_2\). Tính chất: \(\vec v\times\vec u=-\vec u\times\vec v\); tuyến tính theo từng biến.\\
+\textit{Chứng minh tọa độ:} \((x,y,z)=\vec u\times\vec v\) thỏa \(\ip{(x,y,z)}{\vec u}=\ip{(x,y,z)}{\vec v}=0\) và \(x^2+y^2+z^2=\nrm{\vec u}^2\nrm{\vec v}^2-\ip{\vec u}{\vec v}^2\) (đẳng thức Lagrange); hai phương trình đầu cho tỉ lệ, phương trình cuối cho hệ số \(\pm1\), tam diện thuận chọn \(+\).
+\end{dl}
+
+\begin{meo}{Che cột – đổi dấu giữa}
+Viết hai hàng \(u_1\ u_2\ u_3\) / \(v_1\ v_2\ v_3\); thành phần thứ \(k\) là định thức cấp 2 khi che cột \(k\), \textbf{đổi dấu thành phần giữa}. Luôn thử lại: kết quả vuông góc với cả \(\vec u\) và \(\vec v\).
+\end{meo}
+
+\begin{dl}{Tích hỗn hợp (3.7)}
+\((\vec u,\vec v,\vec w)=\ip{\vec u\times\vec v}{\vec w}=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}\).
+\(|(\vec u,\vec v,\vec w)|\) = thể tích hình hộp; dấu \(>0\): thuận, \(<0\): nghịch.\\
+\textbf{Ba tiêu chuẩn:} \(\vec u\perp\vec v\iff\ip{\vec u}{\vec v}=0\); \(\vec u\parallel\vec v\iff\vec u\times\vec v=\vec O\); \(\vec u,\vec v,\vec w\) đồng phẳng \(\iff(\vec u,\vec v,\vec w)=0\).
+\end{dl}
+
+\begin{meo}{Một câu}
+Vô hướng \(\to\) góc; hữu hướng \(\to\) diện tích; hỗn hợp \(\to\) thể tích. Tam giác \(=\frac12\nrm{\ov{AB}\times\ov{AC}}\); tứ diện \(=\frac16|(\ov{AB},\ov{AC},\ov{AD})|\).
+\end{meo}
+
+\begin{bay}{Ba phép nhân}
+Tích vô hướng là \textbf{số}; tích hữu hướng là \textbf{vector} và phản giao hoán; hình chiếu chia \(\nrm{\vec v}^{2}\); thể tích lấy trị tuyệt đối.
+\end{bay}
+
+\newpage
+\section{Đường thẳng và mặt phẳng}
+\begin{dn}{Đường thẳng (4.1)}
+Qua \(M_0(x_0,y_0,z_0)\), chỉ phương \(\vec v=(a,b,c)\ne\vec O\): \(M\in\Delta\iff\ov{M_0M}=t\vec v\).
+\[\begin{cases}x=x_0+ta\\y=y_0+tb\\z=z_0+tc\end{cases}\qquad\text{hay (khi }a,b,c\ne0)\qquad\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}.\]
+Đường cho dạng \(x=\alpha z+\beta,\ y=\gamma z+\delta\): điểm \((\beta,\delta,0)\), chỉ phương \((\alpha,\gamma,1)\). Giao hai mặt phẳng: chỉ phương \(\vec n_1\times\vec n_2\).
+\end{dn}
+
+\begin{dn}{Mặt phẳng (4.2)}
+Qua \(M_0\), hai chỉ phương không song song \(\vec u,\vec v\): \(M\in P\iff(\ov{M_0M},\vec u,\vec v)=0\iff\ov{M_0M}=s\vec u+t\vec v\).
+Với \(\vec n=\vec u\times\vec v=(A,B,C)\): \(A(x-x_0)+B(y-y_0)+C(z-z_0)=0\iff Ax+By+Cz+D=0\).
+Qua ba điểm: \(\vec n=\ov{AB}\times\ov{AC}\). Đoạn chắn: \(\frac xa+\frac yb+\frac zc=1\).
+\end{dn}
+
+\begin{dl}{Các bài toán (4.3)}
+\textbf{1. Hai mặt phẳng:} cắt nhau \(\iff\vec n_1\times\vec n_2\ne\vec O\); song song \(\iff A_1:A_2=B_1:B_2=C_1:C_2\ne D_1:D_2\); trùng nhau khi cả bốn tỉ số bằng nhau.\\
+\textbf{2. Đường – mặt:} thay \(M_0+t\vec v\) vào \(P\): \((Aa+Bb+Cc)t+Ax_0+By_0+Cz_0+D=0\). Cắt \(\iff Aa+Bb+Cc\ne0\); song song \(\iff Aa+Bb+Cc=0\ne Ax_0+By_0+Cz_0+D\); nằm trong khi cả hai bằng 0.\\
+\textbf{3. Góc:} \(\cos(P_1,P_2)=|\cos(\vec n_1,\vec n_2)|\); \(\sin(\Delta,P)=|\cos(\vec v,\vec n)|\); \(\cos(\Delta_1,\Delta_2)=|\cos(\vec v_1,\vec v_2)|\).\\
+\textbf{4.} \(d(M_0,P)=\dfrac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}\), hình chiếu \(H=M_0-\dfrac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}\vec n\).\\
+\textbf{5.} \(d(M,\Delta)=\dfrac{\nrm{\ov{M_0M}\times\vec v}}{\nrm{\vec v}}\) (chiều cao hình bình hành).\\
+\textbf{6.} \(d(\Delta_1,\Delta_2)=\dfrac{|(\vec v_1,\vec v_2,\ov{M_1M_2})|}{\nrm{\vec v_1\times\vec v_2}}\) (chiều cao hình hộp).\\
+\textbf{7. Vuông góc chung:} \(\ov{M_1A_1}=x\vec v_1\), \(\ov{M_2A_2}=y\vec v_2\), giải
+\(\nrm{\vec v_1}^2x-\ip{\vec v_1}{\vec v_2}y=\ip{\ov{M_1M_2}}{\vec v_1}\), \(\ip{\vec v_1}{\vec v_2}x-\nrm{\vec v_2}^2y=\ip{\ov{M_1M_2}}{\vec v_2}\);
+định thức \(=-\nrm{\vec v_1\times\vec v_2}^2\ne0\) nên nghiệm duy nhất. Cách 2: giao của hai mặt \((\ov{M_iM},\vec v_i,\vec v_1\times\vec v_2)=0\).\\
+\textbf{Hai đường thẳng:} \((\vec v_1,\vec v_2,\ov{M_1M_2})\ne0\Rightarrow\) chéo nhau; \(=0\) và \(\vec v_1\times\vec v_2\ne\vec O\Rightarrow\) cắt nhau; \(\vec v_1\times\vec v_2=\vec O\Rightarrow\) song song hoặc trùng.
+\end{dl}
+
+\begin{meo}{Khoảng cách = chiều cao}
+Khoảng cách luôn là chiều cao: \(\dfrac{\text{diện tích}}{\text{đáy}}\) (điểm – đường) hoặc \(\dfrac{\text{thể tích}}{\text{diện tích đáy}}\) (đường – đường).
+\end{meo}
+
+\begin{bay}{Lỗi in trong giáo trình (trang 24, 25)}
+\begin{itemize}
+\item Bài toán 4: giáo trình in \(t=\dfrac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}\), \textbf{thiếu dấu trừ}; công thức \(H\) và khoảng cách vẫn đúng.
+\item Bài toán 7: điều kiện in “\(\ov{A_1A_2}\perp\Delta_1,\ \ov{A_1A_2}\perp\Delta_1\)”, điều kiện thứ hai phải là \(\perp\Delta_2\).
+\item Nhận xét sau Bài toán 7: vế trái phải là \(\nrm{\vec v_1\times\vec v_2}^{2}\).
+\end{itemize}
+\end{bay}
+
+\begin{bay}{Hay sai}
+Đưa phương trình mặt về dạng vế phải bằng 0 trước khi thay điểm; mẫu số bằng 0 trong phương trình chính tắc nghĩa là tọa độ đó không đổi; góc giữa đường và mặt dùng \(\sin\).
+\end{bay}
+
+% =========================================================
+\part*{Phần II. Các dạng bài tập và phương pháp giải}
+\addcontentsline{toc}{part}{Phần II. Các dạng bài tập và phương pháp giải}
+
+\begin{dang}{1}{Biến đổi vector: hình bình hành, Chasles, nhân với số}
+\textbf{Cách làm:} chèn điểm bằng Chasles, ghép các vector nối đuôi; trung điểm \(I\) của \(AB\): \(\ov{MA}+\ov{MB}=2\ov{MI}\); trọng tâm \(G\): \(\ov{GA}+\ov{GB}+\ov{GC}=\vec O\).
+\vd Rút gọn \(\ov{AB}+\ov{BC}+\ov{CD}\).
+\loigiai Các vector nối đuôi nhau nên theo Chasles bằng \(\ov{AD}\).
+\end{dang}
+
+\begin{dang}{2}{Tọa độ, độ dài, khoảng cách, thẳng hàng}
+\textbf{Cách làm:} \(\ov{AB}\) = ngọn − gốc; độ dài bằng căn tổng bình phương; thẳng hàng \(\iff\ov{AB},\ov{AC}\) tỉ lệ.
+\vd Cho \(A(1,0,2)\), \(B(3,1,0)\), \(C(0,2,1)\). Tìm \(D\) để \(ABCD\) là hình bình hành.
+\loigiai \(\ov{AB}=\ov{DC}\Rightarrow D=C-\ov{AB}=(0,2,1)-(2,1,-2)=(-2,1,3)\).
+\end{dang}
+
+\begin{dang}{3}{Tích vô hướng: góc, vuông góc, hình chiếu}
+\vd Góc giữa \(\vec u=(1,0,1)\) và \(\vec v=(0,1,1)\).
+\loigiai \(\ip{\vec u}{\vec v}=1\), \(\nrm{\vec u}=\nrm{\vec v}=\sqrt2\Rightarrow\cos\varphi=\frac12\Rightarrow\varphi=60^\circ\).
+\end{dang}
+
+\begin{dang}{4}{Tích hữu hướng: vector vuông góc hai vector, diện tích}
+\vd Diện tích tam giác \(A(1,0,0)\), \(B(0,2,0)\), \(C(0,0,2)\).
+\loigiai \(\ov{AB}=(-1,2,0)\), \(\ov{AC}=(-1,0,2)\), \(\ov{AB}\times\ov{AC}=(4,2,2)\), \(S=\frac12\sqrt{24}=\sqrt6\).
+\end{dang}
+
+\begin{dang}{5}{Tích hỗn hợp: đồng phẳng, thể tích, hướng}
+\vd Tìm \(m\) để \((1,1,m)\), \((0,1,1)\), \((1,0,2)\) đồng phẳng.
+\loigiai \(\begin{vmatrix}1&1&m\\0&1&1\\1&0&2\end{vmatrix}=3-m=0\Rightarrow m=3\).
+\end{dang}
+
+\begin{dang}{6}{Lập phương trình mặt phẳng}
+\textbf{Cách làm:} tìm một điểm và \(\vec n\) (= tích hữu hướng hai chỉ phương), viết \(A(x-x_0)+B(y-y_0)+C(z-z_0)=0\), thử lại các điểm.
+\vd Qua \(A(4,-1,3)\), \(B(3,2,1)\), \(C(-1,3,2)\). \hfill(Bài 1b)
+\loigiai \(\ov{AB}=(-1,3,-2)\), \(\ov{AC}=(-5,4,-1)\), \(\vec n=(5,9,11)\Rightarrow5x+9y+11z-44=0\).
+\end{dang}
+
+\begin{dang}{7}{Lập phương trình đường thẳng; đổi giữa các dạng}
+\vd Tìm điểm và chỉ phương của \(D:\ 2x-y+3z-1=0,\ x+y-4z-6=0\). \hfill(Bài 3)
+\loigiai \(\vec v=(2,-1,3)\times(1,1,-4)=(1,11,3)\); cho \(z=-1\): \(2x-y=4,\ x+y=2\Rightarrow M_0(2,0,-1)\).
+\end{dang}
+
+\begin{dang}{8}{Vị trí tương đối; điều kiện tham số}
+\textbf{Cách làm:} đưa về điểm + chỉ phương; dùng Bài toán 1, 2 và tiêu chuẩn tích hỗn hợp cho hai đường.
+\vd Tìm \(a\) để \(D: x=2z-3,\ y=az+1\) song song với \(P: x+2y-4z+5=0\). \hfill(Bài 5)
+\loigiai \(\vec v=(2,a,1)\), \(\vec n=(1,2,-4)\): \(2+2a-4=0\Rightarrow a=1\); \(M_0(-3,1,0)\notin P\) vì \(-3+2+5=4\ne0\).
+\end{dang}
+
+\begin{dang}{9}{Giao các mặt phẳng; cặp mặt song song chứa hai đường}
+\vd Giao của \(x-2y+z+3=0\), \(2x+y-z-2=0\), \(4x-3y+z+4=0\). \hfill(Bài 7)
+\loigiai \(P_1+P_2\) và \(P_3-P_1\) đều cho \(3x-y+1=0\): ba mặt cùng chứa đường \(x=t,\ y=1+3t,\ z=-1+5t\).
+\end{dang}
+
+\begin{dang}{10}{Góc giữa đường và mặt}
+\vd Góc giữa \(x+y+z=3\) và \(2x+y-z=4\). \hfill(Bài 14a)
+\loigiai \(\cos=\dfrac{|2+1-1|}{\sqrt3\sqrt6}=\dfrac{\sqrt2}3\Rightarrow\approx61{,}87^\circ\).
+\end{dang}
+
+\begin{dang}{11}{Khoảng cách điểm – mặt; mặt phân giác}
+\vd Mặt phân giác của \(7x-4y+4z-8=0\) và \(4x+8y+z-11=0\). \hfill(Bài 15)
+\loigiai Hai pháp tuyến cùng độ dài 9 nên \(|7x-4y+4z-8|=|4x+8y+z-11|\): \(x-4y+z+1=0\) và \(11x+4y+5z-19=0\).
+\end{dang}
+
+\begin{dang}{12}{Khoảng cách điểm – đường, đường – đường}
+\vd \(A(4,-3,2)\) đến \(D\) qua \((1,0,-1)\), \(\vec v=(2,-1,3)\). \hfill(Bài 16)
+\loigiai \(\ov{M_0A}\times\vec v=(3,-3,3)\times(2,-1,3)=(-6,-3,3)\), \(d=\dfrac{3\sqrt6}{\sqrt{14}}=\dfrac{3\sqrt{21}}7\).
+\end{dang}
+
+\begin{dang}{13}{Đường vuông góc chung}
+\vd \(D\) qua \(A(2,3,-1)\), \(\vec u=(-1,6,2)\); \(D'\) qua \(A'(1,1,-2)\), \(\vec v=(2,1,-4)\). \hfill(Bài 18)
+\loigiai Hệ Bài toán 7 cho chân \(A_1\left(\frac{151}{65},\frac{69}{65},-\frac{107}{65}\right)\in D\), \(A_2\left(\frac{73}{65},\frac{69}{65},-\frac{146}{65}\right)\in D'\); chỉ phương \(\vec u\times\vec v\parallel(2,0,1)\);
+đường vuông góc chung là giao của \(6x+5y-12z-39=0\) và \(x-10y-2z+5=0\); khoảng cách \(\frac{3\sqrt5}{5}\).
+\end{dang}
+
+\begin{dang}{14}{Đường thẳng cắt các đường cho trước}
+\vd Đường song song \(xOy\), cắt \(D: y=x+2,z=x\), \(D': y=2x+1,z=2x-1\) và \(Oz\). \hfill(Bài 10)
+\loigiai Trong mặt \(z=h\): giao điểm \((h,h+2,h)\), \(\left(\frac{h+1}2,h+2,h\right)\), \((0,0,h)\) thẳng hàng \(\iff(h+2)(h-1)=0\).
+Đáp số: \(\{y=3x,\ z=1\}\) và \(\{y=0,\ z=-2\}\).
+\end{dang}
+
+% =========================================================
+\part*{Phần III. Bảng công thức cần thuộc}
+\addcontentsline{toc}{part}{Phần III. Bảng công thức cần thuộc}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{5.2cm}p{11.3cm}@{}}\toprule
+Cộng, nhân số & \(\vec u+\vec v=(u_i+v_i)\), \(\alpha\vec v=(\alpha v_i)\); \(\ov{AB}=\) ngọn \(-\) gốc \\
+Độ dài, khoảng cách & \(\nrm{\vec v}=\sqrt{v_1^2+v_2^2+v_3^2}\), \(AB=\nrm{\ov{AB}}\) \\
+Tích vô hướng & \(\ip{\vec u}{\vec v}=u_1v_1+u_2v_2+u_3v_3=\nrm{\vec u}\nrm{\vec v}\cos\varphi\) \\
+Hình chiếu & \(\dfrac{\ip{\vec u}{\vec v}}{\nrm{\vec v}^2}\vec v\) \\
+Tích hữu hướng & \((u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)\) \\
+Lagrange & \(\nrm{\vec u\times\vec v}^2=\nrm{\vec u}^2\nrm{\vec v}^2-\ip{\vec u}{\vec v}^2\) \\
+Tích hỗn hợp & \((\vec u,\vec v,\vec w)=\det(\vec u;\vec v;\vec w)\); \(V_{\text{hộp}}=|\cdot|\), \(V_{\text{tứ diện}}=\frac16|\cdot|\) \\
+Diện tích tam giác & \(\frac12\nrm{\ov{AB}\times\ov{AC}}\) \\
+Đường thẳng & \(M_0+t\vec v\); \(\frac{x-x_0}a=\frac{y-y_0}b=\frac{z-z_0}c\) \\
+Mặt phẳng & \(A(x-x_0)+B(y-y_0)+C(z-z_0)=0\), \(\vec n=\vec u\times\vec v\) \\
+Góc & \(\cos(P,P')=|\cos(\vec n,\vec n')|\), \(\sin(\Delta,P)=|\cos(\vec v,\vec n)|\) \\
+Điểm – mặt & \(\dfrac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}\) \\
+Điểm – đường & \(\dfrac{\nrm{\ov{M_0M}\times\vec v}}{\nrm{\vec v}}\) \\
+Đường – đường & \(\dfrac{|(\vec v_1,\vec v_2,\ov{M_1M_2})|}{\nrm{\vec v_1\times\vec v_2}}\) \\\bottomrule
+\end{tabular}
+\end{center}
+
+\part*{Phần IV. Đáp số nhanh 19 bài tập Chương 1}
+\addcontentsline{toc}{part}{Phần IV. Đáp số nhanh 19 bài tập Chương 1}
+\begin{multicols}{2}\small
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item a) \(8x-y+5z-45=0\); b) \(5x+9y+11z-44=0\); c) \(bcx+cay+abz=abc\) (tức \(\frac xa+\frac yb+\frac zc=1\) khi \(abc\ne0\)).
+\item \(\frac{x-2}1=\frac{y+1}3=\frac{z-3}{-2}\).
+\item \(M_0(2,0,-1)\), \(\vec v=(1,11,3)\).
+\item \(a=4\), \(b=2\).
+\item \(a=1\).
+\item \(4a-4b+1=0\) (đề chỉ nêu \(a\) nhưng \(D'\) còn chứa \(b\)).
+\item Ba mặt cùng chứa đường \(x=t,\ y=1+3t,\ z=-1+5t\).
+\item \(P: 5x-3y+7z-8=0\), \(P': 5x-y-2z-1=0\); \(D\) qua \(\left(-\frac12,-\frac72,0\right)\), chỉ phương \((13,45,10)\).
+\item \(3x-y-z+4=0\) và \(3x-y-z+1=0\).
+\item \(\{y=3x,\ z=1\}\) và \(\{y=0,\ z=-2\}\).
+\item Một đường: qua \(\left(\frac13,\frac53,-1\right)\), chỉ phương \((7,11,18)\).
+\item Các điều kiện định thức (xem web). Câu d: ba điểm luôn đồng phẳng; điều kiện cho bốn điểm là định thức cấp 3 của \(\ov{M_1M_i}\) bằng 0.
+\item a) \(\frac9{\sqrt{41}}\); b) \(\frac4{\sqrt{330}}\).
+\item a) \(\arccos\frac{\sqrt2}3\approx61{,}87^\circ\); b) \(\arccos\frac{10}{\sqrt{910}}\approx70{,}64^\circ\); c) \(\arcsin\frac{\sqrt7}5\approx31{,}95^\circ\) (hiểu “\(zy\)” là \(z\)).
+\item \(x-4y+z+1=0\) và \(11x+4y+5z-19=0\).
+\item \(\frac{3\sqrt{21}}7\).
+\item \(\frac{22}{\sqrt{42}}=\frac{11\sqrt{42}}{21}\).
+\item Giao của \(6x+5y-12z-39=0\) và \(x-10y-2z+5=0\); \(d=\frac{3\sqrt5}5\).
+\item Hai họ (\(s\in\R\)): \(\{x=s,\ ay-msz=0\}\) và \(\{y=ms,\ ax-sz=0\}\).
+\end{enumerate}
+\end{multicols}
+\end{document}
