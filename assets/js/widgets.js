@@ -1072,4 +1072,243 @@
     }
     wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; mode.onchange = run; D.math(wrap); run(); host.appendChild(wrap);
   };
+
+  /* =========================================================
+     CHƯƠNG 4 — ÁNH XẠ TUYẾN TÍNH (phép biến đổi hình học, xác định từ cơ sở, Ker–Im, ma trận biểu diễn, đổi cơ sở, cơ sở đối ngẫu)
+     ========================================================= */
+  const nt = (x) => D.niceTex(Math.abs(x) < 1e-12 ? 0 : x);
+  const m2tex = (M) => `\\begin{pmatrix}${nt(M[0][0])}&${nt(M[0][1])}\\\\${nt(M[1][0])}&${nt(M[1][1])}\\end{pmatrix}`;
+  /* ma trận chuẩn của các phép biến đổi hình học trong R² (giáo trình 1.2c, Bài 1, 9) */
+  function geoMat(a, p = {}) {
+    const r = (d) => (d * Math.PI) / 180, phi = r(+p.phi || 0), th = r(+p.th || 0);
+    switch (a) {
+      case "refx": return { M: [[1, 0], [0, -1]], t: "Đối xứng qua trục $Ox$", line: 0 };
+      case "refy": return { M: [[-1, 0], [0, 1]], t: "Đối xứng qua trục $Oy$", line: Math.PI / 2 };
+      case "refyx": return { M: [[0, 1], [1, 0]], t: "Đối xứng qua phân giác $y=x$", line: Math.PI / 4 };
+      case "refl60": return { M: [[-0.5, Math.sqrt(3) / 2], [Math.sqrt(3) / 2, 0.5]], t: "Đối xứng qua $y=\\sqrt3x$", line: Math.PI / 3 };
+      case "refl": return { M: [[Math.cos(2 * th), Math.sin(2 * th)], [Math.sin(2 * th), -Math.cos(2 * th)]], t: `Đối xứng qua đường thẳng góc $${Math.round(+p.th || 0)}^\\circ$ với $Ox$`, line: th };
+      case "center": return { M: [[-1, 0], [0, -1]], t: "Đối xứng qua tâm $O$" };
+      case "rot": return { M: [[Math.cos(phi), -Math.sin(phi)], [Math.sin(phi), Math.cos(phi)]], t: `Quay góc $${Math.round(+p.phi || 0)}^\\circ$` };
+      case "scale": return { M: [[+p.l1 || 2, 0], [0, +p.l2 || 0.5]], t: "Co dãn các trục" };
+      case "homo": return { M: [[+p.k || 2, 0], [0, +p.k || 2]], t: `Vị tự tỉ số $${nt(+p.k || 2)}$` };
+      case "proj": return { M: [[1, 0], [0, 0]], t: "Chiếu lên trục $Ox$", line: 0 };
+      case "shear": return { M: [[1, +p.k || 1], [0, 1]], t: "Phép trượt" };
+      default: return { M: [[+p.a, +p.b], [+p.c, +p.d]], t: "Ma trận tự nhập" };
+    }
+  }
+  W.geomap = function (host, opt = {}) {
+    const dark = !!opt.dark, mini = !!opt.mini, S = 38, R = 3.6;
+    const col = dark ? { g: "#1b2541", ax: "#5b6b92", o: "#6b7aa0", u: "#22d3ee", v: "#f472b6", f: "#34d399", l: "#fbbf24", fill: "rgba(52,211,153,.18)" }
+      : { g: "var(--line)", ax: "var(--muted)", o: "var(--muted)", u: "var(--cyan)", v: "var(--pink)", f: "var(--green)", l: "var(--amber)", fill: "rgba(52,211,153,.18)" };
+    const wrap = h(`<div></div>`);
+    const svg = svgEl("svg", { viewBox: `${-R * S} ${-R * S} ${2 * R * S} ${2 * R * S}`, width: "100%", style: `max-width:${mini ? 220 : 380}px;display:block;margin:0 auto` });
+    wrap.appendChild(svg);
+    const cap = h(`<div style="text-align:center;font-size:${mini ? 13 : 14}px${dark ? ";color:#e6edff" : ""}"></div>`); wrap.appendChild(cap);
+    let ctrl = null, out = null;
+    if (!mini) {
+      ctrl = h(`<div><div class="field"><label>Phép biến đổi:</label><select class="inp gsel">
+        <option value="refx">Đối xứng qua Ox</option><option value="refy">Đối xứng qua Oy</option><option value="refyx">Đối xứng qua y = x</option><option value="refl60">Đối xứng qua y = √3x (Bài 9d)</option><option value="refl">Đối xứng qua đường thẳng góc θ</option>
+        <option value="center">Đối xứng qua tâm O</option><option value="rot" selected>Quay góc φ</option><option value="homo">Vị tự tỉ số k</option><option value="scale">Co dãn các trục</option><option value="proj">Chiếu lên Ox</option><option value="shear">Phép trượt</option><option value="custom">Ma trận tự nhập</option></select></div>
+        <div class="field"><label>φ / θ (độ):</label><input type="range" class="ang" min="-180" max="180" value="60" style="width:160px"><span class="angv">60°</span>
+        <label>k, λ₁, λ₂:</label><input type="text" class="w60 k1" value="2"><input type="text" class="w60 k2" value="0.5"></div>
+        <div class="field"><label>Ma trận tự nhập a b; c d:</label><input type="text" class="w100 cm" value="1 2; 0 1"></div></div>`);
+      out = h(`<div class="readout"></div>`);
+      wrap.appendChild(ctrl); wrap.appendChild(out);
+    }
+    const P = (x, y) => [x * S, -y * S];
+    const line = (x1, y1, x2, y2, st) => { const [a, b] = P(x1, y1), [c, d] = P(x2, y2); svg.appendChild(svgEl("line", { x1: a, y1: b, x2: c, y2: d, style: st })); };
+    const arrow = (x, y, c, lab) => {
+      const [a, b] = P(x, y), L = Math.hypot(a, b); line(0, 0, x, y, `stroke:${c};stroke-width:2.6`);
+      if (L > 6) { const ux = a / L, uy = b / L, hx = a - ux * 9, hy = b - uy * 9; svg.appendChild(svgEl("polygon", { points: `${a},${b} ${hx - uy * 5},${hy + ux * 5} ${hx + uy * 5},${hy - ux * 5}`, style: `fill:${c}` })); }
+      const t = svgEl("text", { x: a + 5, y: b - 5, style: `fill:${c};font-size:13px;font-family:serif;font-style:italic` }); t.textContent = lab; svg.appendChild(t);
+    };
+    const poly = (pts, st) => svg.appendChild(svgEl("polyline", { points: pts.map(([x, y]) => P(x, y).join(",")).join(" "), style: st }));
+    const F = [[0.4, 0.3], [0.4, 2.1], [1.4, 2.1], [0.4, 2.1], [0.4, 1.2], [1.1, 1.2]], SQ = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]];
+    function draw(G) {
+      svg.innerHTML = "";
+      for (let i = -3; i <= 3; i++) { line(i, -R, i, R, `stroke:${col.g};stroke-width:1`); line(-R, i, R, i, `stroke:${col.g};stroke-width:1`); }
+      line(-R, 0, R, 0, `stroke:${col.ax};stroke-width:1.4`); line(0, -R, 0, R, `stroke:${col.ax};stroke-width:1.4`);
+      if (G.line !== undefined) { const c = Math.cos(G.line) * 5, s = Math.sin(G.line) * 5; line(-c, -s, c, s, `stroke:${col.l};stroke-width:2;stroke-dasharray:7 5`); }
+      const M = G.M, T = ([x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+      poly(SQ, `fill:none;stroke:${col.o};stroke-width:1.4;stroke-dasharray:4 4`); poly(F, `fill:none;stroke:${col.o};stroke-width:2;stroke-dasharray:4 4`);
+      svg.appendChild(svgEl("polygon", { points: SQ.map(T).map(([x, y]) => P(x, y).join(",")).join(" "), style: `fill:${col.fill};stroke:${col.f};stroke-width:1.6` }));
+      poly(F.map(T), `fill:none;stroke:${col.f};stroke-width:3;stroke-linecap:round;stroke-linejoin:round`);
+      arrow(M[0][0], M[1][0], col.u, "f(e₁)"); arrow(M[0][1], M[1][1], col.v, "f(e₂)");
+      const det = M[0][0] * M[1][1] - M[0][1] * M[1][0];
+      cap.innerHTML = mini ? `${G.t}: $${m2tex(M)}$` : `${G.t}`;
+      if (out) out.innerHTML = `Ma trận chuẩn (mục 2.2, ví dụ c): cột 1 là $f(e_1)$, cột 2 là $f(e_2)$:<div class="big" style="font-size:17px">$$A=${m2tex(M)},\\qquad f\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}${nt(M[0][0])}x${M[0][1] < 0 ? "" : "+"}${nt(M[0][1])}y\\\\${nt(M[1][0])}x${M[1][1] < 0 ? "" : "+"}${nt(M[1][1])}y\\end{pmatrix}$$</div>Hình vuông đơn vị (nét đứt) biến thành hình bình hành tô xanh, diện tích nhân với $|\\det A|=${nt(Math.abs(det))}$. ${Math.abs(det) < 1e-9 ? "$\\det A=0$ ⇒ $f$ <b>không</b> song ánh (ép phẳng thành đường thẳng): $\\operatorname{rank}f=" + (M.flat().every((x) => Math.abs(x) < 1e-12) ? 0 : 1) + "$." : det < 0 ? "$\\det A<0$ ⇒ chữ F bị <b>lật</b> (đổi hướng) — đặc trưng của phép đối xứng." : "$\\det A>0$ ⇒ giữ hướng (chữ F không bị lật)."}`;
+      D.math(cap); if (out) D.math(out);
+    }
+    if (mini) { draw(geoMat(opt.a || "rot", opt)); host.appendChild(wrap); return; }
+    const sel = ctrl.querySelector(".gsel"), ang = ctrl.querySelector(".ang"), angv = ctrl.querySelector(".angv"), k1 = ctrl.querySelector(".k1"), k2 = ctrl.querySelector(".k2"), cm = ctrl.querySelector(".cm");
+    function run() {
+      try {
+        angv.textContent = ang.value + "°";
+        const a = sel.value, num = (s) => { const v = Fr.parse(String(s)).num(); return v; };
+        let G;
+        if (a === "custom") { const A = MX.parse(cm.value); if (A.length !== 2 || A[0].length !== 2) throw new Error("Cần ma trận 2×2"); G = geoMat("custom", { a: A[0][0].num(), b: A[0][1].num(), c: A[1][0].num(), d: A[1][1].num() }); }
+        else G = geoMat(a, { phi: ang.value, th: ang.value, k: num(k1.value), l1: num(k1.value), l2: num(k2.value) });
+        draw(G);
+      } catch (e) { err(out, e, "nhập số hoặc phân số dạng 1/2"); }
+    }
+    [sel, ang, k1, k2, cm].forEach((el) => { el.oninput = run; el.onchange = run; });
+    run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C4.2 Xác định ánh xạ tuyến tính từ giá trị trên một cơ sở (mục 2.1, Bài 7, 12) ---------- */
+  W.fromBasis = function (host) {
+    mxCss();
+    const EX = [["Ví dụ 2.1: f(e₁)=(2,4), f(e₂)=(3,−2)", "1 0\n0 1", "2 4\n3 -2"], ["Bài 7a: R³ → R", "1 0 1\n0 1 -2\n-1 -1 0", "1\n-1\n3"], ["Bài 7b: T(1,1), T(2,3)", "1 1\n2 3", "-1 1\n1 2"], ["Bài 12: f(e₁), f(e₂), f(e₃)", "1 0 0\n0 1 0\n0 0 1", "1 2\n-1 1\n2 3"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"><div><label class="muted">Các vector cơ sở $v_1,\\dots,v_n$ (mỗi dòng một vector)</label>${mxArea(EX[0][1], 3)}</div><div><label class="muted">Ảnh $f(v_1),\\dots,f(v_n)$ (cùng thứ tự)</label>${mxArea(EX[0][2], 3)}</div></div>${mxHint}
+      <button class="btn primary sm">Xác định f</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), [t1, t2] = wrap.querySelectorAll("textarea"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { t1.value = e[1]; t2.value = e[2]; run(); } };
+    function run() {
+      try {
+        const V = MX.parse(t1.value), Wm = MX.parse(t2.value), n = V[0].length, m = Wm[0].length;
+        if (V.length !== n) throw new Error(`Một cơ sở của K^${n} phải có đúng ${n} vector`);
+        if (Wm.length !== n) throw new Error("Số ảnh phải bằng số vector cơ sở");
+        if (MX.rank(V) < n) throw new Error("Các vector v_i phụ thuộc tuyến tính nên không phải cơ sở (mục 2.1 cần một cơ sở)");
+        const Aug = V.map((r, i) => r.concat(Wm[i])), G = MX.gauss(Aug, { cols: n, jordan: true }), At = G.R.map((r) => r.slice(n)), A = MX.T(At);
+        const vars = n <= 4 ? ["x", "y", "z", "t"].slice(0, n) : Array.from({ length: n }, (_, i) => `x_{${i + 1}}`);
+        let s = `<p>Theo mục 2.1, $f$ tồn tại duy nhất. Từ $A\\,v_i=f(v_i)$ suy ra ${"$"}{}^tv_i\\,{}^tA={}^tf(v_i)$: xếp <b>mỗi dòng</b> $(v_i\\mid f(v_i))$ rồi Gauss–Jordan đến $(I_${n}\\mid{}^tA)$ — dòng thứ $j$ bên phải chính là $f(e_j)$:</p>` + gaussHtml(Aug, G, { sep: [n] });
+        s += `<div class="readout">${At.map((r, j) => `$f(e_${j + 1})=${vecTex(r)}$`).join(", ")}. Ma trận chuẩn ${mxBox("A=" + MX.tex(A), false)}`;
+        s += `$f(${vars.join(",")})=\\left(${A.map((r) => linTex(r, vars)).join(",\\ ")}\\right)$.</div>`;
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "mỗi dòng một vector"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; D.math(wrap); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C4.3 Ker – Im – hạng, kiểm tra định lý số chiều (mục 1.3; mini trong video: data-m) ---------- */
+  function kerIm(A) {
+    const G = MX.gauss(A), K = kernel(A), piv = G.pivots.map((p) => p[1]);
+    const im = piv.map((j) => A.map((r) => r[j]));
+    return { G, ker: K.basis.map((v) => intVec(v, false)), im, rank: G.rank, n: A[0].length, m: A.length };
+  }
+  W.kerim = function (host, opt = {}) {
+    mxCss();
+    if (opt.mini) {
+      const A = MX.parse(String(opt.m || "1 -2;-3 6").replace(/_/g, " ")), R0 = kerIm(A);
+      const wrap = h(`<div style="text-align:center;color:#e6edff;font-size:13.5px"></div>`);
+      wrap.innerHTML = mxBox(`A=${MX.tex(A)}`, true) + mxBox(`\\xrightarrow{\\text{Gauss}}${MX.tex(R0.G.R, { hl: R0.G.pivots })}`, true) + `<div>$\\operatorname{rank}f=${R0.rank}$, $\\dim\\operatorname{Ker}f=${R0.ker.length}$<br>$${R0.rank}+${R0.ker.length}=${R0.n}=\\dim V$ ✔</div>`;
+      D.math(wrap); host.appendChild(wrap); return;
+    }
+    const EX = [["Ví dụ tr. 55: R⁴ → R³", "1 -1 1 1\n1 0 2 -1\n1 1 3 -3"], ["Bài 11 (1)", "1 -2\n-3 6"], ["Bài 11 (2)", "2 1 2\n2 2 1\n2 3 0"], ["Bài 11 (3)", "1 2 3 -1\n3 5 8 -2\n1 1 2 0"], ["Bài 12: R³ → R²", "1 -1 2\n2 1 3"], ["Bài 15: (X+2)P(X)", "2 0 0 0\n1 2 0 0\n0 1 2 0\n0 0 1 2\n0 0 0 1"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}</div><label class="muted">Ma trận $A$ của $f:K^n\\to K^m$ trong cơ sở chính tắc ($m$ dòng, $n$ cột)</label>${mxArea(EX[0][1], 4)}${mxHint}
+      <button class="btn primary sm">Tìm Ker, Im</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), ta = wrap.querySelector("textarea"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { ta.value = e[1]; run(); } };
+    function run() {
+      try {
+        const A = MX.parse(ta.value), Q = kerIm(A), { n, m, rank: r } = Q;
+        let s = `<p>$f:K^{${n}}\\to K^{${m}}$, $f(x)=Ax$. Khử Gauss trên dòng của $A$ (giải $Ax=0$ và tìm cột trụ):</p>` + gaussHtml(A, Q.G);
+        s += `<div class="readout"><b>Im f</b> $=L(\\text{các cột của }A)$ (Nhận xét mục 1.3). Các cột ở vị trí có trụ (${Q.G.pivots.map((p) => p[1] + 1).join(", ") || "—"}) là một cơ sở: $${Q.im.length ? Q.im.map(vecTex).join(",\\ ") : "\\varnothing"}$ ⇒ $\\operatorname{rank}f=\\dim\\operatorname{Im}f=${r}$.<br>`;
+        s += `<b>Ker f</b> = nghiệm của $Ax=0$: có $${n}-${r}=${n - r}$ ẩn tự do ⇒ ${Q.ker.length ? `cơ sở $${Q.ker.map(vecTex).join(",\\ ")}$` : "$\\operatorname{Ker}f=\\{0\\}$"}, $\\dim\\operatorname{Ker}f=${Q.ker.length}$.<br>`;
+        s += `Định lý số chiều: $\\dim\\operatorname{Im}f+\\dim\\operatorname{Ker}f=${r}+${Q.ker.length}=${n}=\\dim K^{${n}}$ ✔<br>`;
+        s += `${Q.ker.length ? "❌ không đơn ánh (Ker ≠ 0)" : "✅ đơn ánh (Ker = 0)"} · ${r === m ? "✅ toàn ánh (Im = K^" + m + ")" : "❌ không toàn ánh (rank < " + m + ")"}${!Q.ker.length && r === m ? " ⇒ <b>đẳng cấu</b>" : ""}.</div>`;
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "kiểm tra lại cách nhập ma trận"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; D.math(wrap); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C4.4 Ma trận biểu diễn trong cặp cơ sở (mục 2.2, sơ đồ Gauss–Jordan) ---------- */
+  W.linmap = function (host) {
+    mxCss();
+    const EX = [["Ví dụ 2.2d (tr. 59)", "vec", "2 -1 2\n3 -1 -1", "1 0 0\n1 1 1\n1 -1 1", "1 1\n1 2"], ["Bài 8a", "vec", "1 0 0\n0 1 1", "0 1 1\n1 0 1\n1 1 0", "1 1\n1 -1"], ["Bài 8b", "vec", "1 1 1\n1 2 3", "0 1 1\n1 0 1\n1 1 0", "1 1\n1 -1"], ["Bài 10: từ C sang B", "vec", "1 1 0\n1 1 1\n0 0 1", "1 1 0\n0 1 1\n1 0 1", ""], ["Bài 10: từ C sang C", "vec", "1 1 0\n1 1 1\n0 0 1", "1 1 0\n0 1 1\n1 0 1", "1 1 0\n0 1 1\n1 0 1"],
+      ["Ví dụ 2.2f: T(f)=X²f''−2f'+Xf", "poly", "X\nX^2-2\nX^3+2X^2-4X", "", ""], ["Bài 15: (X+2)P", "poly", "X+2\nX^2+2X\nX^3+2X^2\nX^4+2X^3", "", ""], ["Bài 16: X²P''−2P+XP", "poly", "X-2\nX^2-2X\nX^3", "", ""]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}<label>Loại:</label><select class="inp mode"><option value="vec">f: Kⁿ → Kᵐ (cho ma trận chuẩn)</option><option value="poly">Đa thức (cho ảnh của 1, X, X², …)</option></select></div>
+      <div class="vecin"><label class="muted">Ma trận chuẩn $A$ của $f$ (tức $f(x)=Ax$)</label>${mxArea(EX[0][2], 2)}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"><div><label class="muted">Cơ sở nguồn $\\mathcal B$ (mỗi dòng một vector; để trống = chính tắc)</label>${mxArea(EX[0][3], 3)}</div><div><label class="muted">Cơ sở đích $\\mathcal B'$ (để trống = chính tắc)</label>${mxArea(EX[0][4], 2)}</div></div></div>
+      <div class="polin" style="display:none"><label class="muted">Ảnh $f(1), f(X), f(X^2),\\dots$ — mỗi dòng một đa thức</label>${mxArea("", 4)}</div>
+      ${vecHint}<button class="btn primary sm">Tìm ma trận biểu diễn</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), mode = wrap.querySelector(".mode"), [tA, tB, tB2, tP] = wrap.querySelectorAll("textarea"), out = wrap.querySelector(".out");
+    const sync = () => { wrap.querySelector(".vecin").style.display = mode.value === "vec" ? "" : "none"; wrap.querySelector(".polin").style.display = mode.value === "poly" ? "" : "none"; };
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { mode.value = e[1]; if (e[1] === "vec") { tA.value = e[2]; tB.value = e[3]; tB2.value = e[4]; } else tP.value = e[2]; sync(); run(); } };
+    mode.onchange = () => { sync(); run(); };
+    const eye = (n) => MX.eye(n);
+    function run() {
+      try {
+        let s = "";
+        if (mode.value === "poly") {
+          const lines = String(tP.value).split(/\n|;/).map((x) => x.trim()).filter(Boolean), n = lines.length;
+          if (!n) throw new Error("Nhập ảnh của 1, X, X², …");
+          let P = lines.map(polyParse); const N = Math.max(...P.map((p) => p.length)); P = P.map((p) => p.concat(Array.from({ length: N - p.length }, () => new Fr(0n))));
+          const A = MX.T(P), Q = kerIm(A), bas = pvars(n).map((v) => v || "1");
+          s += `<p>$f:\\mathbb R_{${n - 1}}[X]\\to\\mathbb R_{${N - 1}}[X]$. Ảnh các vector cơ sở $\\mathcal B=(${bas.join(",")})$ và tọa độ của chúng trong $\\mathcal B'=(1,X,\\dots,X^{${N - 1}})$ — mỗi tọa độ là <b>một cột</b> (mục 2.2):</p>`;
+          s += `<div class="readout">${P.map((p, j) => `$f(${bas[j]})=${polyTex(p)}\\ \\to\\ ${vecTex(p)}$`).join("<br>")}</div>` + mxBox(`M_{\\mathcal B}^{\\mathcal B'}(f)=${MX.tex(A)}`, false);
+          s += `<div class="readout">$\\operatorname{rank}f=${Q.rank}$, $\\dim\\operatorname{Ker}f=${Q.ker.length}$${Q.ker.length ? `, $\\operatorname{Ker}f=L(${Q.ker.map(polyTex).join(",\\ ")})$` : " ⇒ $\\operatorname{Ker}f=\\{0\\}$, $f$ đơn ánh"}; ${Q.rank === N ? "$f$ toàn ánh" : `$f$ không toàn ánh ($${Q.rank}\\lt ${N}$)`}.</div>`;
+        } else {
+          const A = MX.parse(tA.value), m = A.length, n = A[0].length;
+          const B = String(tB.value).trim() ? MX.parse(tB.value) : eye(n), B2 = String(tB2.value).trim() ? MX.parse(tB2.value) : eye(m);
+          if (B.length !== n || B[0].length !== n || MX.rank(B) < n) throw new Error(`Cơ sở nguồn phải gồm ${n} vector ĐLTT của K^${n}`);
+          if (B2.length !== m || B2[0].length !== m || MX.rank(B2) < m) throw new Error(`Cơ sở đích phải gồm ${m} vector ĐLTT của K^${m}`);
+          const FE = B.map((e) => MX.mul(A, e.map((x) => [x])).map((r) => r[0]));
+          s += `<p><b>B1.</b> Tính ảnh các vector cơ sở nguồn: ${FE.map((v, j) => `$f(e_${j + 1})=${vecTex(v)}$`).join(", ")}.</p>`;
+          s += `<p><b>B2.</b> Sơ đồ giáo trình (mục 2.2): $(f_1\\cdots f_${m}\\mid f(e_1)\\cdots f(e_${n}))\\xrightarrow{\\text{Gauss–Jordan}}(I_${m}\\mid M_{\\mathcal B}^{\\mathcal B'})$ — các vector viết theo <b>cột</b>:</p>`;
+          const Aug = MX.T(B2).map((r, i) => r.concat(FE.map((v) => v[i]))), G = MX.gauss(Aug, { cols: m, jordan: true }), M = G.R.map((r) => r.slice(m));
+          s += gaussHtml(Aug, G, { sep: [m] }) + `<div class="readout">${mxBox(`M_{\\mathcal B}^{\\mathcal B'}(f)=${MX.tex(M)}`, false)}Cột $j$ = tọa độ của $f(e_j)$ trong $\\mathcal B'$; với mọi $x$: $f(x)_{\\mathcal B'}=M_{\\mathcal B}^{\\mathcal B'}(f)\\,x_{\\mathcal B}$.</div>`;
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "mỗi dòng một vector / một đa thức"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; D.math(wrap); sync(); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C4.5 Đổi cơ sở cho tự đồng cấu: M_C^C = P⁻¹AP (mở rộng của mục 2.3) ---------- */
+  W.chbase = function (host) {
+    mxCss();
+    const EX = [["Bài 10: C = ((1,1,0),(0,1,1),(1,0,1))", "1 1 0\n1 1 1\n0 0 1", "1 1 0\n0 1 1\n1 0 1"], ["f(x,y)=(x+y, −2x+4y), C=((1,1),(1,2))", "1 1\n-2 4", "1 1\n1 2"], ["Đối xứng qua y = 2x, C=((1,2),(−2,1))", "-3/5 4/5\n4/5 3/5", "1 2\n-2 1"], ["Chiếu lên y = x, C=((1,1),(1,−1))", "1/2 1/2\n1/2 1/2", "1 1\n1 -1"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"><div><label class="muted">$A=M_{\\mathcal E}^{\\mathcal E}(f)$ (cơ sở chính tắc)</label>${mxArea(EX[0][1], 3)}</div><div><label class="muted">Cơ sở mới $\\mathcal C$ (mỗi dòng một vector)</label>${mxArea(EX[0][2], 3)}</div></div>${mxHint}
+      <button class="btn primary sm">Đổi cơ sở</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), [t1, t2] = wrap.querySelectorAll("textarea"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { t1.value = e[1]; t2.value = e[2]; run(); } };
+    function run() {
+      try {
+        const A = MX.parse(t1.value), C = MX.parse(t2.value), n = A.length;
+        if (A[0].length !== n) throw new Error("Tự đồng cấu: A phải vuông");
+        if (C.length !== n || C[0].length !== n) throw new Error(`Cần ${n} vector, mỗi vector ${n} tọa độ`);
+        const P = MX.T(C), Pi = MX.inv(P); if (!Pi) throw new Error("Các vector của C phụ thuộc tuyến tính — không phải cơ sở");
+        const AP = MX.mul(A, P), M = MX.mul(Pi, AP);
+        let s = `<p>$P=M_{\\mathcal C}^{\\mathcal E}(\\mathrm{id})$ có <b>các cột là các vector của $\\mathcal C$</b>. Theo công thức hợp (mục 2.3): $f=\\mathrm{id}\\circ f\\circ\\mathrm{id}$ ⇒</p>`;
+        s += mxBox(`M_{\\mathcal C}^{\\mathcal C}(f)=M_{\\mathcal E}^{\\mathcal C}(\\mathrm{id})\\,M_{\\mathcal E}^{\\mathcal E}(f)\\,M_{\\mathcal C}^{\\mathcal E}(\\mathrm{id})=P^{-1}AP`, false);
+        s += mxBox(`P=${MX.tex(P)}`, false) + mxBox(`P^{-1}=${MX.tex(Pi)}`, false) + `<p>Cột $j$ của $AP$ là $f(c_j)$ (tọa độ chính tắc) — đó là $M_{\\mathcal C}^{\\mathcal E}(f)$:</p>` + mxBox(`AP=${MX.tex(AP)}`, false) + mxBox(`P^{-1}AP=${MX.tex(M)}`, false);
+        const diag = M.every((r, i) => r.every((x, j) => i === j || x.isZero()));
+        s += `<div class="readout">$M_{\\mathcal C}^{\\mathcal C}(f)=${MX.tex(M)}$. Kiểm tra: $\\operatorname{rank}$ không đổi $(${MX.rank(A)}=${MX.rank(M)})$ ✔ (Mệnh đề mục 2.4). ${diag ? "Ma trận mới là <b>ma trận chéo</b>: trong cơ sở $\\mathcal C$, $f$ chỉ co dãn theo từng trục — đó là ý tưởng “chéo hóa” học ở Đại số 2." : ""}</div>`;
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "kiểm tra lại ma trận"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; D.math(wrap); run(); host.appendChild(wrap);
+  };
+
+  /* ---------- C4.6 Cơ sở đối ngẫu (mục 3.2) ---------- */
+  W.dualbasis = function (host) {
+    mxCss();
+    const EX = [["R²: (1,1), (1,2)", "1 1\n1 2", "3 5"], ["R³: (1,0,1), (0,1,1), (1,1,0)", "1 0 1\n0 1 1\n1 1 0", "1 2 3"], ["R³: (1,1,1), (1,1,0), (1,0,0)", "1 1 1\n1 1 0\n1 0 0", "1 -1 2"]];
+    const wrap = h(`<div><div class="field">${exSelect(EX)}</div><label class="muted">Cơ sở $\\mathcal B=(e_1,\\dots,e_n)$ của $K^n$ (mỗi dòng một vector)</label>${mxArea(EX[0][1], 3)}
+      <div class="field"><label>Phiếm hàm $\\varphi(x)=a_1x_1+\\cdots+a_nx_n$, nhập $(a_1,\\dots,a_n)$:</label><input type="text" class="w100 phi" value="${EX[0][2]}"></div>
+      <button class="btn primary sm">Tìm cơ sở đối ngẫu</button><div class="out"></div></div>`);
+    const ex = wrap.querySelector(".ex"), ta = wrap.querySelector("textarea"), phi = wrap.querySelector(".phi"), out = wrap.querySelector(".out");
+    ex.onchange = () => { const e = EX[ex.value]; if (e) { ta.value = e[1]; phi.value = e[2]; run(); } };
+    function run() {
+      try {
+        const B = MX.parse(ta.value), n = B.length; if (B[0].length !== n) throw new Error(`Cần ${n} vector có ${n} tọa độ`);
+        const P = MX.T(B), Pi = MX.inv(P); if (!Pi) throw new Error("Hệ không độc lập tuyến tính — không phải cơ sở");
+        const vars = n <= 4 ? ["x", "y", "z", "t"].slice(0, n) : Array.from({ length: n }, (_, i) => `x_{${i + 1}}`);
+        let s = `<p>Mỗi phiếm hàm trên $K^${n}$ có dạng $\\varphi(x)=a\\cdot x$ (một <b>dòng</b> $a$). Điều kiện $e_i^*(e_j)=\\delta_{ij}$ (mục 3.2) nghĩa là: (dòng $i$ của $Q$)·(cột $j$ của $P$) $=\\delta_{ij}$, tức $QP=I$ với $P$ có các cột $e_j$ ⇒ $Q=P^{-1}$:</p>`;
+        s += mxBox(`P=${MX.tex(P)},\\qquad P^{-1}=${MX.tex(Pi)}`, false);
+        s += `<div class="readout">${Pi.map((r, i) => `$e_${i + 1}^*(${vars.join(",")})=${linTex(r, vars)}$`).join("<br>")}<br>Kiểm tra: $P^{-1}P=I$ ✔ nên $e_i^*(e_j)=\\delta_{ij}$.</div>`;
+        if (String(phi.value).trim()) {
+          const a = MX.parse(phi.value)[0]; if (a.length !== n) throw new Error(`φ cần ${n} hệ số`);
+          const vals = B.map((e) => e.reduce((acc, x, k) => acc.add(x.mul(a[k])), new Fr(0n)));
+          s += `<div class="readout">$\\varphi(${vars.join(",")})=${linTex(a, vars)}$. Theo chứng minh 3.2: $\\varphi=\\varphi(e_1)e_1^*+\\cdots+\\varphi(e_${n})e_${n}^*$, với ${vals.map((v, i) => `$\\varphi(e_${i + 1})=${v.tex()}$`).join(", ")}:<div class="big" style="font-size:17px">$\\varphi=${linTex(vals, vals.map((_, i) => `e_${i + 1}^*`))}$</div>Tọa độ của $\\varphi$ trong $\\mathcal B^*$ là $${vecTex(vals)}$.</div>`;
+        }
+        out.innerHTML = s; D.math(out);
+      } catch (e) { err(out, e, "mỗi dòng một vector"); }
+    }
+    wrap.querySelector("button").onclick = () => { ex.value = "-1"; run(); }; D.math(wrap); run(); host.appendChild(wrap);
+  };
 })();

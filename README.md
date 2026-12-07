@@ -21,7 +21,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 1 | Không gian vector hình học | ✅ Hoàn thành | 4 bài giảng (≈ 22 + 23 + 30 + 31 phút) + 5 ôn nhanh | 10 | 14 | 40 | 15 | 24 | 30 |
 | 2 | Ma trận – Phương pháp khử Gauss | ✅ Hoàn thành | 3 bài giảng (≈ 20 + 39 + 31 phút) + 5 ôn nhanh | 10 | 14 | 41 | 15 | 28 | 46 |
 | 3 | Không gian vector | ✅ Hoàn thành | 3 bài giảng (≈ 23 + 33 + 23 phút) + 5 ôn nhanh | 9 | 14 | 42 | 15 | 25 | 36 |
-| 4 | Ánh xạ tuyến tính | ⏳ Chưa làm | | | | | | | |
+| 4 | Ánh xạ tuyến tính | ✅ Hoàn thành | 3 bài giảng (≈ 30 + 26 + 22 phút) + 5 ôn nhanh | 10 | 14 | 42 | 14 | 25 | 30 |
 | 5 | Định thức | ⏳ Chưa làm | | | | | | | |
 <!-- /PROGRESS-TABLE -->
 
@@ -32,7 +32,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 🎬 Video bài giảng | **Mỗi mục lớn của chương một video dài 20–60 phút.** Với từng mục nhỏ (1.1, 1.2, …): ví dụ quen thuộc ở THPT → khái niệm mới (nhắc lại kiến thức cũ) → chứng minh dễ hiểu (chỉ khi giáo trình có chứng minh) → tóm tắt → bài luyện tập theo đúng dạng bài, giải chậm từng bước; cuối video tổng ôn. Có mục lục bấm nhảy tới từng mục, thanh tiến độ, nhớ vị trí đang xem, giọng đọc tiếng Việt, phụ đề, chỉnh tốc độ, toàn màn hình. Kèm 5 video ôn nhanh 5–7 phút |
 | 📘 Lý thuyết tóm tắt | Định nghĩa, định lý, công thức, **mẹo nhớ**, **bẫy hay gặp**; nút “Đã nắm vững” |
 | 🧭 Dạng bài | Mỗi dạng gồm: nhận diện → các bước giải → ví dụ mẫu → luyện đúng dạng đó |
-| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp; Chương 3: độc lập tuyến tính và hệ thức liên hệ (cả vector lẫn đa thức), cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con) |
+| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp; Chương 3: độc lập tuyến tính và hệ thức liên hệ (cả vector lẫn đa thức), cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con; Chương 4: phép biến đổi hình học trong mặt phẳng, xác định ánh xạ từ giá trị trên cơ sở, Ker – Im – hạng và định lý số chiều, ma trận biểu diễn trong cặp cơ sở (cả đa thức), đổi cơ sở $P^{-1}AP$, cơ sở đối ngẫu) |
 | 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
 | 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước |
 | 📖 Lời giải chi tiết | **Mọi câu** đều có: 🧠 hướng suy nghĩ → lời giải đánh số từng bước kèm *vì sao* → đáp số; khung **“Kiến thức sử dụng”** ghi rõ mục giáo trình (bấm để mở lý thuyết hoặc nhảy tới đúng đoạn video); khung **“Kiến thức ngoài giáo trình”** giải thích kỹ phần dùng từ THPT (hằng đẳng thức, nhị thức Newton, cấp số nhân, đạo hàm, Viète…) |
@@ -126,6 +126,16 @@ Khi CLI hỏi *“In which directory is your code located?”*, giữ `./`. Khi 
 - Trang 50: in $(V_1\times V_{s-1})\times V_s$, đúng là $(V_1\times\cdots\times V_{s-1})\times V_s$.
 - Trang 51, chứng minh $\dim V/W$: in $x_1[e_1]+\cdots+x_n[e_n]$, đúng là $\cdots+x_m[e_m]$.
 - Bài 20: hệ $\{X+4,X^2-1,X^3-X\}$ chỉ có 3 vector trong $\mathbb R_3[X]$ (4 chiều) nên không là cơ sở (đề giữ nguyên).
+
+**Chương 4**
+
+- Trang 55, ví dụ tìm Im, Ker: dòng 4 của ${}^tA$ in $(1,-1,3)$, đúng là $(1,-1,-3)$; khi tìm Ker, ma trận sau bước 1 in phần tử cuối dòng 1 là $-1$, đúng là $1$ (kết quả cuối vẫn đúng).
+- Trang 58: tổng in $\sum_{i=1}^n\big(\sum_{j=1}^m\cdots\big)$, đúng là $\sum_{i=1}^m\big(\sum_{j=1}^n\cdots\big)$.
+- Trang 59, ví dụ 2.2d: cột thứ ba in $(3,2)$, đúng là $(7,-2)$ vì $f(1,-1,1)=(5,3)=7(1,1)-2(1,2)$; bước Gauss giữa in $2$, đúng là $-2$.
+- Trang 60, ví dụ 2.2f: $T(1)_{\mathcal B'}$ in $(0,1,0,1)$, đúng là $(0,1,0,0)$.
+- Trang 60, chứng minh 2.3: thiếu số hạng, đúng là $(f+g)(e_j)_{\mathcal B'}=f(e_j)_{\mathcal B'}+g(e_j)_{\mathcal B'}$.
+- Trang 63, tính chất 3.3(i): in ${}^t(f+g)={}^tf+6\,{}^tg$, đúng là ${}^tf+{}^tg$.
+- Bài 5: đề ghi $a_1,\dots,a_n$ nhưng công thức dùng $a_0$; Bài 17 không có ý f) (đề giữ nguyên).
 
 ## 🤖 Làm tiếp các chương bằng Claude Code
 

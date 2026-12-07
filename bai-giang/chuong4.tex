@@ -1,0 +1,698 @@
+% =========================================================
+%  BÀI GIẢNG TÓM TẮT — CHƯƠNG 4: ÁNH XẠ TUYẾN TÍNH
+%  Môn: Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Theo giáo trình của Tạ Lê Lợi. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\renewcommand{\contentsname}{Mục lục}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Đại số và Hình học giải tích 1}\rhead{\small Chương 4. Ánh xạ tuyến tính}\cfoot{\thepage}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+
+
+\begin{document}
+\begin{center}
+{\small TRƯỜNG ĐẠI HỌC ĐÀ LẠT — KHOA TOÁN – TIN HỌC}\\[4pt]
+{\LARGE\bfseries\color{c1} BÀI GIẢNG TÓM TẮT — CHƯƠNG 4}\\[2pt]
+{\Large\bfseries ÁNH XẠ TUYẾN TÍNH}\\[4pt]
+{\small Ánh xạ tuyến tính \(\cdot\) Ker – Im – Định lý số chiều \(\cdot\) Ma trận biểu diễn \(\cdot\) Hạng \(\cdot\) Không gian đối ngẫu}\\[2pt]
+{\small\itshape Tóm tắt theo giáo trình “Đại số và Hình học giải tích 1” — Tạ Lê Lợi (ĐH Đà Lạt, 2008)}
+\end{center}
+\tableofcontents
+\vspace{4pt}
+\begin{tcolorbox}[colback=c1!4,colframe=c1!60,title=Cách dùng tài liệu]
+Mỗi mục gồm: \textbf{định nghĩa / định lý} (khung xanh, tím), \textbf{mẹo nhớ} (khung cam), \textbf{bẫy hay gặp} (khung đỏ). Phần II tổng hợp \textbf{14 dạng bài} kèm phương pháp và ví dụ giải mẫu. Học xong hãy làm bài tập trên web \textbf{AT ĐSTT} (trắc nghiệm, đúng/sai, trả lời ngắn, tự luận) và dùng \textbf{Phòng thí nghiệm} (phép biến đổi hình học, xác định ánh xạ từ giá trị trên cơ sở, Ker – Im – hạng, ma trận biểu diễn trong cặp cơ sở, đổi cơ sở \(P^{-1}AP\), cơ sở đối ngẫu) để tự kiểm tra đáp số.
+\end{tcolorbox}
+
+% =========================================================
+\clearpage
+\part*{Phần I. Tóm tắt lý thuyết}
+\addcontentsline{toc}{part}{Phần I. Tóm tắt lý thuyết}
+
+\section{\texorpdfstring{Ánh xạ tuyến tính — định nghĩa và tính chất}{Ánh xạ tuyến tính — định nghĩa và tính chất}}
+\begin{dn}{1.1}
+Cho \(V,V'\) là các không gian vector trên cùng trường \(K\). Ánh xạ \(f:V\to V'\) gọi là \textbf{\(K\)-tuyến tính} nếu với mọi \(x,y\in V\), \(\alpha\in K\): \[\text{(L1)}\ \ f(x+y)=f(x)+f(y),\qquad \text{(L2)}\ \ f(\alpha x)=\alpha f(x).\] \textbf{Nhận xét:} (L1)(L2) tương đương với (L): \(f(\alpha x+\beta y)=\alpha f(x)+\beta f(y)\) với mọi \(x,y\in V\), \(\alpha,\beta\in K\).
+\end{dn}
+\begin{ct}{Thuật ngữ}
+Ánh xạ tuyến tính còn gọi là \textbf{đồng cấu tuyến tính} hay \textbf{toán tử tuyến tính}. Nếu \(V=V'\): \textbf{tự đồng cấu}. Nếu \(V'=K\): \textbf{phiếm hàm tuyến tính} (dạng tuyến tính). Ký hiệu \(L_K(V,V')\) là tập mọi ánh xạ tuyến tính \(V\to V'\), \(L_K(V)=L_K(V,V)\).
+\end{ct}
+\begin{dl}{Tính chất}
+Với \(f\in L_K(V,V')\): \[f(O)=O,\qquad f\Big(\sum_{i=1}^n\alpha_iv_i\Big)=\sum_{i=1}^n\alpha_if(v_i)\quad(v_i\in V,\ \alpha_i\in K).\] \textit{Vì sao \(f(O)=O\):} \(f(O)=f(0\cdot O)\overset{(L2)}=0\cdot f(O)=O\).
+\end{dl}
+\begin{meo}{“tuyến tính = giữ nguyên tổ hợp tuyến tính”}
+Ánh xạ tuyến tính là ánh xạ \textbf{đi xuyên qua} mọi tổ hợp tuyến tính: “ảnh của tổ hợp = tổ hợp của các ảnh”. Ở \(K^n\to K^m\), ánh xạ tuyến tính là ánh xạ mà mỗi tọa độ của ảnh là một \textbf{biểu thức bậc nhất, không có hằng số tự do} theo \(x_1,\dots,x_n\), ví dụ \((x-y+2z,\ 3x+z)\).
+\end{meo}
+\begin{bay}{hay gặp}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item Kiểm tra nhanh \(f(O)=O\) trước: phép \textbf{tịnh tiến} \(f(x)=x+a\) (\(a\neq O\)) có \(f(O)=a\neq O\) \(\Rightarrow\) \textbf{không} tuyến tính, dù ở lớp 11 nó là “phép dời hình”.
+\item \(f(O)=O\) \textbf{chưa đủ}: \(f(x,y)=xy\), \(g(x,y)=\sin x\) đều có \(f(0,0)=0\) nhưng không tuyến tính (\(f(2(1,1))=4\neq2f(1,1)=2\)).
+\item Hàm số bậc nhất \(y=ax+b\) ở THPT chỉ tuyến tính (theo nghĩa đại số) khi \(b=0\).
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Các ví dụ quan trọng: \(L_A\), phép biến đổi hình học, đạo hàm}{Các ví dụ quan trọng: LA, phép biến đổi hình học, đạo hàm}}
+\begin{ct}{1.2 Ví dụ (giáo trình)}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item a) Ánh xạ không \(O_V\), ánh xạ đồng nhất \(\mathrm{id}_V\).
+\item b) \textbf{Ánh xạ sinh bởi ma trận} \(A\in Mat_K(m,n)\): \(L_A:K^n\to K^m\), \(L_A(x)=Ax\) (tuyến tính do tính chất phân phối của phép nhân ma trận). Mục 2.2 chứng minh \textbf{mọi} ánh xạ tuyến tính \(K^n\to K^m\) đều có dạng này.
+\item d) Đạo hàm, tích phân là các ánh xạ tuyến tính.
+\item e) Ánh xạ không tuyến tính gọi là \textbf{phi tuyến}: đa thức bậc \(\ge2\), \(\sin\), \(\cos\), \(\exp\), \(\log\)…
+
+\end{itemize}
+
+\end{ct}
+\begin{ct}{c) Phép biến đổi hình học trong \(mathbb R^2\) (ma trận chuẩn)}
+\[\underbrace{\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}}_{\text{co dãn trục}}\quad\underbrace{\begin{pmatrix}1&0\\0&-1\end{pmatrix}}_{\text{đối xứng qua }Ox_1}\quad\underbrace{\begin{pmatrix}-1&0\\0&1\end{pmatrix}}_{\text{đối xứng qua }Ox_2}\quad\underbrace{\begin{pmatrix}-1&0\\0&-1\end{pmatrix}}_{\text{đối xứng tâm }O}\] \[\underbrace{\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}}_{\text{quay góc }\varphi}\qquad\underbrace{\begin{pmatrix}1&0\\0&0\end{pmatrix}}_{\text{chiếu lên }Ox_1}\]
+\end{ct}
+\begin{ct}{Đối xứng qua đường thẳng (bài tập tr. 54, Bài 9)}
+Đối xứng qua đường thẳng \(ax_1+bx_2=0\) (pháp tuyến \(n=(a,b)\)): \(f(x)=x-2\dfrac{n\cdot x}{n\cdot n}\,n\), ma trận \[\frac1{a^2+b^2}\begin{pmatrix}b^2-a^2&-2ab\\-2ab&a^2-b^2\end{pmatrix}=\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}\] với \(\theta\) là góc của đường thẳng với \(Ox\). Ví dụ \(y=\sqrt3x\) (\(\theta=60^\circ\)): \(\begin{pmatrix}-\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&\frac12\end{pmatrix}\).
+\end{ct}
+\begin{ct}{Đạo hàm và tích phân (Bài 4, 5)}
+\(D:C^1[a,b]\to C[a,b]\), \(D(f)=f'\); \(D:K_n[X]\to K_{n-1}[X]\); \(I:C[a,b]\to\mathbb R\), \(I(f)=\int_a^bf(x)\,dx\); \(J:C[a,b]\to C^1[a,b]\), \(J(f)(x)=\int_a^xf(t)\,dt\). Toán tử vi phân \(L(f)=a_0f+a_1f'+\cdots+a_nf^{(n)}\) cũng tuyến tính.
+\end{ct}
+\begin{meo}{“cột = ảnh của vector đơn vị”}
+Muốn viết ma trận của một phép biến đổi hình học, \textbf{không cần nhớ công thức}: chỉ cần hỏi “\(e_1=(1,0)\) đi đâu? \(e_2=(0,1)\) đi đâu?” rồi xếp hai ảnh đó làm \textbf{hai cột}. Ví dụ quay \(90^\circ\): \(e_1\mapsto(0,1)\), \(e_2\mapsto(-1,0)\) \(\Rightarrow\) \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\).
+\end{meo}
+\begin{bay}{cần nhớ}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item Phép vị tự \textbf{tâm khác gốc}, phép quay \textbf{tâm khác gốc} không tuyến tính (gốc không đứng yên). Giáo trình chỉ xét phép biến đổi giữ gốc \(O\).
+\item Đối xứng qua \(y=x\) là \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) (đổi chỗ \(x,y\)), đừng nhầm với quay \(90^\circ\).
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Ảnh, nhân, hạng — Định lý số chiều}{Ảnh, nhân, hạng — Định lý số chiều}}
+\begin{dn}{1.3}
+Cho \(f\in L_K(V,V')\). \[\operatorname{Im}f=f(V)=\{f(x):x\in V\}\ (\text{ảnh}),\qquad \operatorname{Ker}f=f^{-1}(O)=\{x\in V:f(x)=O\}\ (\text{nhân}).\] \(\operatorname{rank}f=\dim\operatorname{Im}f\) gọi là \textbf{hạng} của \(f\); \(\dim\operatorname{Ker}f\) gọi là \textbf{số khuyết} của \(f\).
+\end{dn}
+\begin{dl}{Mệnh đề}
+(1) Nếu \(W\subset V\) là không gian con thì \(f(W)\) là không gian con; nếu \(W'\subset V'\) là không gian con thì \(f^{-1}(W')\) là không gian con. Do đó \(\operatorname{Im}f\subset V'\), \(\operatorname{Ker}f\subset V\) là các không gian con.\par\smallskip\noindent (2) \(\operatorname{Ker}f=\{O\}\iff f\) \textbf{đơn ánh}; \(\operatorname{Im}f=V'\iff f\) \textbf{toàn ánh}.
+\end{dl}
+\begin{ct}{Với \(f=L_A\), \(A=(a_1cdots a_n)\) (các cột)}
+\[L_A(x)=Ax=x_1a_1+\cdots+x_na_n,\qquad \operatorname{Im}L_A=L(a_1,\dots,a_n),\qquad \operatorname{Ker}L_A=\{x:Ax=0\}.\]
+\end{ct}
+\begin{ct}{Ví dụ (giáo trình, tr. 55)}
+\(f:\mathbb R^4\to\mathbb R^3\), \(f(x,y,z,t)=(x-y+z+t,\ x+2z-t,\ x+y+3z-3t)\), \(A=\begin{pmatrix}1&-1&1&1\\1&0&2&-1\\1&1&3&-3\end{pmatrix}\).\par\smallskip\noindent \textbf{Im f:} khử Gauss các dòng của \(\,{}^tA\) \(\Rightarrow\) cơ sở \((1,1,1)\), \((0,1,2)\), \(\operatorname{rank}f=2\).\par\smallskip\noindent \textbf{Ker f:} khử Gauss \(A\) \(\Rightarrow\) \(y=-z+2t\), \(x=-2z+t\) \(\Rightarrow\) cơ sở \((-2,-1,1,0)\), \((1,2,0,1)\), \(\dim\operatorname{Ker}f=2\). Kiểm tra: \(2+2=4=\dim\mathbb R^4\) \(\checkmark\).
+\end{ct}
+\begin{dl}{Định lý (số chiều)}
+Nếu \(V\) hữu hạn chiều thì \[\dim\operatorname{Im}f+\dim\operatorname{Ker}f=\dim V.\] \textit{Ý chứng minh:} lấy cơ sở \(e_1,\dots,e_p\) của \(\operatorname{Ker}f\), bổ sung thành cơ sở \(e_1,\dots,e_n\) của \(V\); khi đó \(f(e_{p+1}),\dots,f(e_n)\) là cơ sở của \(\operatorname{Im}f\) (sinh: \(f(x)=\sum_{i>p}x_if(e_i)\) vì \(f(e_i)=O\) với \(i\le p\); ĐLTT: \(\sum_{i>p}x_if(e_i)=O\Rightarrow\sum_{i>p}x_ie_i\in\operatorname{Ker}f=L(e_1,\dots,e_p)\Rightarrow x_i=0\)).
+\end{dl}
+\begin{dl}{Hệ quả}
+\textbf{Hệ quả 1.} Nếu \(\dim V=\dim V'\) (hữu hạn) thì: \(f\) đơn ánh \(\iff f\) toàn ánh \(\iff f\) song ánh \(\iff\operatorname{Ker}f=\{O\}\).\par\smallskip\noindent \textbf{Hệ quả 2 (định lý về đồng cấu).} \(\bar f:V/\operatorname{Ker}f\to\operatorname{Im}f\), \(\bar f([x])=f(x)\) là song ánh tuyến tính.
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (tr. 55)}
+Trong ví dụ trên, ma trận \(\,{}^tA\) in dòng thứ tư là \((1,-1,3)\); đúng là \((1,-1,-3)\) (cột thứ tư của \(A\)) — bước sau in \((0,-2,-4)\) khớp với \(-3\). Ở phần tìm Ker, ma trận sau bước một in phần tử cuối dòng một là \(-1\); đúng là \(1\) (dòng một không đổi). Kết quả cuối của giáo trình đúng (đã kiểm tra bằng SymPy).
+\end{bay}
+\begin{meo}{“bảo toàn số chiều”}
+\(\dim V\) chiều đi vào thì: một phần bị “bóp” về \(O\) (Ker), phần còn lại “sống sót” thành ảnh (Im) — \textbf{không chiều nào mất đi}. Với ma trận \(A\) cỡ \(m\times n\): \(\operatorname{rank}A\) + (số ẩn tự do của \(Ax=0\)) \(=n\) = \textbf{số cột}.
+\end{meo}
+\begin{bay}{hay gặp}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item \(\operatorname{Im}L_A\) sinh bởi \textbf{các cột} của \(A\), còn \(\operatorname{Ker}L_A\) là nghiệm của \(Ax=0\) — đừng lẫn. Cơ sở của Im: lấy \textbf{các cột của \(A\) ban đầu} ứng với cột có trụ (hoặc các dòng khác 0 sau khi khử Gauss \(\,{}^tA\)), không lấy cột của ma trận bậc thang.
+\item Định lý số chiều dùng \(\dim V\) (không gian \textbf{nguồn}), không phải \(\dim V'\).
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Áp dụng vào hệ phương trình tuyến tính}{Áp dụng vào hệ phương trình tuyến tính}}
+\begin{dl}{1.4 Định lý Kronecker–Capelli}
+Hệ \(Ax=b\) (\(A\in Mat_K(m,n)\)) \textbf{tương thích} (có nghiệm) khi và chỉ khi \[\operatorname{rank}A=\operatorname{rank}(A\ b).\] \textit{Vì sao:} \(Ax=x_1a_1+\cdots+x_na_n=b\) có nghiệm \(\iff b\in L(a_1,\dots,a_n)\iff L(a_1,\dots,a_n)=L(a_1,\dots,a_n,b)\iff\) hai hạng bằng nhau.
+\end{dl}
+\begin{ct}{Biện luận}
+\[\begin{array}{lcl}\operatorname{rank}A<\operatorname{rank}(A\ b)&\iff&\text{vô nghiệm}\\ \operatorname{rank}A=\operatorname{rank}(A\ b)=n&\iff&\text{nghiệm duy nhất}\\ \operatorname{rank}A=\operatorname{rank}(A\ b)< n&\iff&\text{vô số nghiệm, bậc tự do }n-\operatorname{rank}A\end{array}\]
+\end{ct}
+\begin{dl}{Cấu trúc tập nghiệm}
+(i) \(S_0=\{x:Ax=0\}=\operatorname{Ker}L_A\) là không gian vector \((n-\operatorname{rank}A)\) chiều.\par\smallskip\noindent (ii) Nếu \(x_0\) là một \textbf{nghiệm riêng} (\(Ax_0=b\)) thì \[S_b=x_0+S_0=\{x_0+x':\ Ax'=0\}\] là một \textbf{phẳng} \((n-\operatorname{rank}A)\) chiều, song song với \(S_0\). (Vì \(Ax=b\iff A(x-x_0)=0\).)
+\end{dl}
+\begin{dn}{Biểu diễn hình học}
+Tập nghiệm của một phương trình \(a_1x_1+\cdots+a_nx_n=b\) (các \(a_j\) không đồng thời bằng 0) là một \textbf{siêu phẳng} của \(K^n\), song song với không gian con \((n-1)\) chiều \(a_1x_1+\cdots+a_nx_n=0\). Tập nghiệm của hệ \(m\) phương trình là \textbf{giao của \(m\) siêu phẳng}. 1-phẳng là đường thẳng, 2-phẳng là mặt phẳng.
+\end{dn}
+\begin{ct}{Ví dụ}
+\(\begin{cases}x_1+x_2+x_3=3\\x_1-x_2+3x_3=1\end{cases}\): \(\operatorname{rank}A=\operatorname{rank}(A\ b)=2<3\). Nghiệm riêng \(x_0=(2,1,0)\); \(S_0=L\big((-2,1,1)\big)\) \(\Rightarrow\) \(S_b=\{(2,1,0)+t(-2,1,1)\}\) — một \textbf{đường thẳng} trong \(\mathbb R^3\) (giao của hai mặt phẳng).
+\end{ct}
+\begin{meo}{“nghiệm tổng quát = nghiệm riêng + nghiệm thuần nhất”}
+Giống phương trình vi phân tuyến tính ở Giải tích: \textbf{một} nghiệm riêng cộng với \textbf{mọi} nghiệm của hệ thuần nhất. Trong \(\mathbb R^3\) (Chương I): giao hai mặt phẳng cắt nhau là đường thẳng \(M_0+t\vec u\) — \(M_0\) là nghiệm riêng, \(t\vec u\) là \(S_0\).
+\end{meo}
+\begin{bay}{cần nhớ}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item \(S_b\) với \(b\neq0\) \textbf{không} là không gian con (không chứa \(O\)) — nó là một phẳng, “tịnh tiến” của \(S_0\).
+\item Số chiều của tập nghiệm là \(n-\operatorname{rank}A\) (\(n\) = \textbf{số ẩn}), không phải \(m-\operatorname{rank}A\).
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Đẳng cấu tuyến tính}{Đẳng cấu tuyến tính}}
+\begin{dn}{1.5}
+\(f:V\to V'\) là \textbf{đẳng cấu tuyến tính} nếu \(f\) song ánh và \(f\), \(f^{-1}\) tuyến tính. \(V\), \(V'\) \textbf{đẳng cấu} (\(V\cong V'\)) nếu có một đẳng cấu giữa chúng. Đẳng cấu \(V\to V\) gọi là \textbf{tự đẳng cấu} (biến đổi tuyến tính); tập các tự đẳng cấu \(Gl_K(V)\) là \textbf{nhóm tuyến tính}.\par\smallskip\noindent \textbf{Nhận xét:} nếu \(f\) song ánh và tuyến tính thì \(f^{-1}\) tự động tuyến tính.
+\end{dn}
+\begin{dl}{Định lý (đẳng cấu)}
+Hai không gian vector hữu hạn chiều trên cùng trường \(K\) đẳng cấu \(\iff\) chúng có \textbf{cùng số chiều}. Đặc biệt mọi không gian \(n\) chiều đều đẳng cấu với \(K^n\) qua \(x\mapsto x_{\mathcal B}\) (tọa độ theo một cơ sở \(\mathcal B\)).
+\end{dl}
+\begin{ct}{Ví dụ}
+\(K_n[X]\ni a_0+a_1X+\cdots+a_nX^n\longleftrightarrow(a_0,a_1,\dots,a_n)\in K^{n+1}\): nhờ đẳng cấu này ta xét tính chất tuyến tính của đa thức qua \textbf{vector hệ số} (như đã làm ở Chương III). Tương tự \(Mat_K(m,n)\cong K^{mn}\), \(\mathbb C\cong\mathbb R^2\) (trên \(\mathbb R\)).
+\end{ct}
+\begin{meo}{ghi nhớ}
+“Đẳng cấu = đổi tên phần tử mà không đổi phép toán”. Với \(\dim V=\dim V'=n\), để chứng minh \(f\) đẳng cấu chỉ cần \textbf{một} điều: \(\operatorname{Ker}f=\{O\}\) (Hệ quả 1), hoặc ma trận biểu diễn khả nghịch (\(\det\neq0\)).
+\end{meo}
+\begin{bay}{cần nhớ}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item \(\dim V\ne\dim V'\) \(\Rightarrow\) \textbf{không thể} đẳng cấu: \(\dim V>\dim V'\) \(\Rightarrow\) không đơn ánh; \(\dim V<\dim V'\) \(\Rightarrow\) không toàn ánh (Bài 17d, e).
+\item Với đẳng cấu \(f\): \(\operatorname{Ker}f^{-1}=\{O\}\) nên \(\dim\operatorname{Ker}f^{-1}=0\neq n=\dim\operatorname{Im}f\) (Bài 14c sai).
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Ánh xạ tuyến tính được xác định bởi giá trị trên cơ sở}{Ánh xạ tuyến tính được xác định bởi giá trị trên cơ sở}}
+\begin{dl}{2.1 Mệnh đề}
+Cho \(\{e_1,\dots,e_n\}\) là cơ sở của \(V\) và \(f_1,\dots,f_n\in V'\) \textbf{tùy ý}. Tồn tại \textbf{duy nhất} ánh xạ tuyến tính \(f:V\to V'\) với \(f(e_i)=f_i\), đó là \[f\Big(\sum_{i=1}^nx_ie_i\Big)=\sum_{i=1}^nx_if_i.\]
+\end{dl}
+\begin{ct}{Ví dụ (giáo trình, tr. 58)}
+\(f:\mathbb R^2\to\mathbb R^2\), \(f(e_1)=(2,4)\), \(f(e_2)=(3,-2)\): \(f(x)=x_1f(e_1)+x_2f(e_2)=(2x_1+3x_2,\ 4x_1-2x_2)\).
+\end{ct}
+\begin{ct}{Khi cơ sở không phải chính tắc (Bài 7)}
+Biết \(f(v_i)=w_i\) với \(v_1,\dots,v_n\) là cơ sở của \(K^n\). Hai cách: 
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Cách 1:} viết \(x=\sum c_iv_i\) (giải hệ tìm \(c_i\) theo \(x\)), rồi \(f(x)=\sum c_iw_i\).
+\item \textbf{Cách 2 (ma trận):} \(A(v_1\cdots v_n)=(w_1\cdots w_n)\) \(\Rightarrow\) \(A=W V^{-1}\); hay Gauss–Jordan trên dòng: \((v_i\mid w_i)\to(I\mid f(e_j))\).
+
+\end{itemize}
+ Bài 7a: \(f(a,b,c)=4a-7b-3c\). Bài 7b: \(T(x,y)=(-4x+3y,\ x)\).
+\end{ct}
+\begin{meo}{ghi nhớ}
+“Biết ảnh của \textbf{một cơ sở} là biết \textbf{tất cả}” — giống như biết hai điểm thì xác định đường thẳng. Vì vậy ánh xạ tuyến tính giữa không gian hữu hạn chiều chỉ cần \textbf{hữu hạn} số liệu: \(n\) vector ảnh.
+\end{meo}
+\begin{bay}{cần nhớ}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item Các \(v_i\) phải là \textbf{cơ sở}: nếu chúng phụ thuộc tuyến tính thì các giá trị cho trước có thể mâu thuẫn (không tồn tại \(f\)) hoặc không đủ (không duy nhất).
+\item Trong Cách 2, nếu xếp \(v_i\) thành \textbf{dòng} thì kết quả bên phải là các \textbf{dòng} \(f(e_j)\), tức \(\,{}^tA\); phải chuyển vị để có \(A\).
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Ma trận biểu diễn ánh xạ tuyến tính}{Ma trận biểu diễn ánh xạ tuyến tính}}
+\begin{dn}{2.2}
+Cho \(\mathcal B=(e_1,\dots,e_n)\) cơ sở của \(V\), \(\mathcal B'=(f_1,\dots,f_m)\) cơ sở của \(V'\), \(f(e_j)=\sum_{i=1}^ma_{ij}f_i\). \textbf{Ma trận biểu diễn} của \(f\) trong cặp cơ sở \(\mathcal B,\mathcal B'\): \[M_{\mathcal B}^{\mathcal B'}(f)=\big(f(e_1)_{\mathcal B'}\ \cdots\ f(e_n)_{\mathcal B'}\big)=(a_{ij})\in Mat_K(m,n).\] \textbf{Cột thứ \(j\) là tọa độ của \(f(e_j)\) trong \(\mathcal B'\).} Chỉ số dưới = cơ sở \textbf{nguồn}, chỉ số trên = cơ sở \textbf{đích}.
+\end{dn}
+\begin{dl}{Công thức tọa độ}
+\[y=f(x)\iff y_{\mathcal B'}=M_{\mathcal B}^{\mathcal B'}(f)\,x_{\mathcal B}\qquad\Big(y_i=\sum_{j=1}^na_{ij}x_j\Big).\]
+\end{dl}
+\begin{ct}{Sơ đồ tính (giáo trình)}
+Với \(f:K^n\to K^m\): viết tọa độ các vector theo \textbf{cột} rồi Gauss–Jordan \[(f_1\cdots f_m\mid f(e_1)\cdots f(e_n))\longrightarrow(I_m\mid M_{\mathcal B}^{\mathcal B'}).\]
+\end{ct}
+\begin{ct}{Ví dụ (giáo trình)}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item a) Ánh xạ không \(\leftrightarrow\) ma trận \(O\); b) \(\mathrm{id}_V\) trong \textbf{cùng} một cơ sở \(\leftrightarrow\) \(I\).
+\item c) \(f:K^n\to K^m\) trong cơ sở chính tắc: \(f(x)=Ax\) với \(A\) là ma trận biểu diễn. Phép nhúng \(i(x)=(x,0)\): \(\begin{pmatrix}I_n\\O\end{pmatrix}\); phép chiếu \(p(x,y)=x\): \((I_{n_1}\ O)\).
+\item d) \(f(x_1,x_2,x_3)=(2x_1-x_2+2x_3,\ 3x_1-x_2-x_3)\), \(\mathcal B=((1,0,0),(1,1,1),(1,-1,1))\), \(\mathcal B'=((1,1),(1,2))\): \[\left(\begin{array}{cc|ccc}1&1&2&3&5\\1&2&3&1&3\end{array}\right)\to\left(\begin{array}{cc|ccc}1&0&1&5&7\\0&1&1&-2&-2\end{array}\right)\Rightarrow M_{\mathcal B}^{\mathcal B'}(f)=\begin{pmatrix}1&5&7\\1&-2&-2\end{pmatrix}.\]
+\item e) \(w(z)=(a+ib)z\) trên \(\mathbb C=\mathbb R^2\), cơ sở \(\{1,i\}\): \(\begin{pmatrix}a&-b\\b&a\end{pmatrix}=r\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\) — co dãn tỉ số \(r\) và quay góc \(\varphi\).
+\item f) \(T(f)=X^2f''-2f'+Xf\), \(K_2[X]\to K_3[X]\): \(T(1)=X\), \(T(X)=X^2-2\), \(T(X^2)=X^3+2X^2-4X\) \(\Rightarrow\) \(A=\begin{pmatrix}0&-2&0\\1&0&-4\\0&1&2\\0&0&1\end{pmatrix}\).
+
+\end{itemize}
+
+\end{ct}
+\begin{bay}{Lưu ý về giáo trình (tr. 58–60)}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item Tr. 58: tổng in \(\sum_{i=1}^n\big(\sum_{j=1}^ma_{ij}x_j\big)f_i\), đúng là \(\sum_{i=1}^m\big(\sum_{j=1}^na_{ij}x_j\big)f_i\) (vì \(i\le m\), \(j\le n\)).
+\item Tr. 59, ví dụ d: cột thứ ba in \((3,2)\); đúng là \((7,-2)\) vì \(f(e_3)=f(1,-1,1)=(5,3)=7f_1-2f_2\). Bước Gauss giữa in phần tử \(2\) ở dòng hai, đúng là \(3-5=-2\). Đã kiểm tra bằng SymPy.
+\item Tr. 60, ví dụ f: tọa độ \(T(1)_{\mathcal B'}\) in \((0,1,0,1)\); đúng là \((0,1,0,0)\) vì \(T(1)=X\) (ma trận \(A\) in đúng).
+
+\end{itemize}
+
+\end{bay}
+\begin{meo}{“ảnh của cơ sở cũ, tọa độ theo cơ sở mới, xếp thành cột”}
+Ba bước: (1) tính \(f(e_1),\dots,f(e_n)\); (2) tìm tọa độ của chúng trong \(\mathcal B'\); (3) xếp làm \textbf{cột}. Cỡ ma trận = \((\dim V')\times(\dim V)\) = (số chiều đích) × (số chiều nguồn).
+\end{meo}
+\begin{bay}{hay gặp}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item Xếp tọa độ thành \textbf{dòng} là sai — ra ma trận chuyển vị.
+\item Quên đổi sang tọa độ trong \(\mathcal B'\): cột phải là \(f(e_j)_{\mathcal B'}\), không phải \(f(e_j)\) (trừ khi \(\mathcal B'\) chính tắc).
+\item \(M_{\mathcal C}^{\mathcal B}\) (nguồn \(\mathcal C\), đích \(\mathcal B\)) khác \(M_{\mathcal B}^{\mathcal C}\) (Bài 10).
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Quan hệ giữa ánh xạ tuyến tính và ma trận — hợp, đổi cơ sở}{Quan hệ giữa ánh xạ tuyến tính và ma trận — hợp, đổi cơ sở}}
+\begin{dl}{2.3 Mệnh đề}
+Với \(f,g:V\to V'\), \(h:V'\to V''\) tuyến tính, \(\alpha\in K\) và các cơ sở \(\mathcal B,\mathcal B',\mathcal B''\): \[M_{\mathcal B}^{\mathcal B'}(f+g)=M_{\mathcal B}^{\mathcal B'}(f)+M_{\mathcal B}^{\mathcal B'}(g),\qquad M_{\mathcal B}^{\mathcal B'}(\alpha f)=\alpha M_{\mathcal B}^{\mathcal B'}(f),\] \[M_{\mathcal B}^{\mathcal B''}(h\circ f)=M_{\mathcal B'}^{\mathcal B''}(h)\,M_{\mathcal B}^{\mathcal B'}(f).\] \textit{Ý chứng minh (hợp):} \(f(e_j)=\sum_kb_{kj}e'_k\), \(h(e'_k)=\sum_ia_{ik}e''_i\) \(\Rightarrow\) \(h\circ f(e_j)=\sum_i\big(\sum_ka_{ik}b_{kj}\big)e''_i\) — đúng công thức nhân ma trận.
+\end{dl}
+\begin{dl}{Định lý}
+\(M:L_K(V,V')\to Mat_K(m,n)\), \(f\mapsto M_{\mathcal B}^{\mathcal B'}(f)\) là một \textbf{đẳng cấu tuyến tính}. Suy ra \[\dim L_K(V,V')=\dim Mat_K(m,n)=mn.\]
+\end{dl}
+\begin{ct}{Hệ quả (mở rộng): ánh xạ ngược và đổi cơ sở}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item \(f\) đẳng cấu \(\iff M_{\mathcal B}^{\mathcal B'}(f)\) khả nghịch, và \(M_{\mathcal B'}^{\mathcal B}(f^{-1})=\big(M_{\mathcal B}^{\mathcal B'}(f)\big)^{-1}\) (vì \(f^{-1}\circ f=\mathrm{id}\)).
+\item \textbf{Đổi cơ sở} cho tự đồng cấu: với \(P=M_{\mathcal C}^{\mathcal B}(\mathrm{id})\) (cột là tọa độ các vector của \(\mathcal C\) trong \(\mathcal B\)): \[M_{\mathcal C}^{\mathcal C}(f)=P^{-1}\,M_{\mathcal B}^{\mathcal B}(f)\,P,\qquad M_{\mathcal C}^{\mathcal B}(f)=M_{\mathcal B}^{\mathcal B}(f)\,P.\]
+
+\end{itemize}
+
+\end{ct}
+\begin{ct}{Ví dụ (Bài 10)}
+\(f(x,y,z)=(x+y,\ x+y+z,\ z)\), \(\mathcal C=((1,1,0),(0,1,1),(1,0,1))\): \(A=M_{\mathcal B}^{\mathcal B}(f)=\begin{pmatrix}1&1&0\\1&1&1\\0&0&1\end{pmatrix}\), \(M_{\mathcal C}^{\mathcal B}(f)=AP=\begin{pmatrix}2&1&1\\2&2&2\\0&1&1\end{pmatrix}\), \(M_{\mathcal C}^{\mathcal C}(f)=P^{-1}AP=\begin{pmatrix}2&1&1\\0&1&1\\0&0&0\end{pmatrix}\).
+\end{ct}
+\begin{bay}{Lưu ý về giáo trình (tr. 60)}
+Trong chứng minh, dòng “\((f+g)(e_j)_{\mathcal B'}=f(e_j)_{\mathcal B'}\)” in thiếu số hạng; đúng là \((f+g)(e_j)_{\mathcal B'}=f(e_j)_{\mathcal B'}+g(e_j)_{\mathcal B'}\).
+\end{bay}
+\begin{meo}{“đọc từ phải sang trái, chỉ số khít nhau”}
+\(M_{\mathcal B'}^{\mathcal B''}(h)\,M_{\mathcal B}^{\mathcal B'}(f)\): chỉ số trên của ma trận bên phải (\(\mathcal B'\)) \textbf{khớp} chỉ số dưới của ma trận bên trái — như “domino”. Hợp \(h\circ f\) làm \(f\) trước nên ma trận của \(f\) đứng \textbf{bên phải}.
+\end{meo}
+\begin{bay}{cần nhớ}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item \(M(h\circ f)=M(h)M(f)\), \textbf{không phải} \(M(f)M(h)\) — phép nhân ma trận không giao hoán.
+\item Trong \(P^{-1}AP\), \(P\) có \textbf{cột} là các vector cơ sở mới; viết nhầm thành \(PAP^{-1}\) là ra ma trận của \(f\) trong một cơ sở khác.
+
+\end{itemize}
+
+\end{bay}
+
+\section{\texorpdfstring{Hạng của ma trận, hệ vector, ánh xạ tuyến tính}{Hạng của ma trận, hệ vector, ánh xạ tuyến tính}}
+\begin{dn}{2.4}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item \(\operatorname{rank}A\) = số \textbf{cột} độc lập tuyến tính (tối đại) của \(A\).
+\item \(\operatorname{rank}(a_1,\dots,a_n)=\dim L(a_1,\dots,a_n)\).
+\item \(\operatorname{rank}f=\dim\operatorname{Im}f\).
+
+\end{itemize}
+Ba khái niệm khớp nhau: \(\operatorname{rank}f\) = hạng ma trận biểu diễn \(f\) trong \textbf{cơ sở bất kỳ}; hạng một hệ vector = hạng ma trận có các cột là tọa độ các vector trong một cơ sở bất kỳ.
+\end{dn}
+\begin{dl}{Tính hạng bằng biến đổi sơ cấp}
+Hạng không đổi qua biến đổi sơ cấp trên dòng hay cột, nhờ \textbf{Mệnh đề:} với \(A\in Mat_K(m,n)\), \(B\in Mat_K(n,p)\): \[B\text{ khả nghịch}\Rightarrow\operatorname{rank}(AB)=\operatorname{rank}A,\qquad A\text{ khả nghịch}\Rightarrow\operatorname{rank}(AB)=\operatorname{rank}B.\] \textit{Chứng minh:} \(\operatorname{rank}AB=\dim\operatorname{Im}(L_A\circ L_B)=\dim L_A(\operatorname{Im}L_B)\). \(B\) khả nghịch \(\Rightarrow\) \(\operatorname{Im}L_B=K^n\) \(\Rightarrow\) bằng \(\dim\operatorname{Im}L_A\). \(A\) khả nghịch \(\Rightarrow\) \(L_A\) song ánh giữ nguyên số chiều \(\Rightarrow\) bằng \(\dim\operatorname{Im}L_B\).
+\end{dl}
+\begin{dl}{Hệ quả}
+\(\operatorname{rank}A=r\iff\) bằng biến đổi sơ cấp đưa được \(A\) về dạng \(\begin{pmatrix}I_r&*\\O&O\end{pmatrix}\). Nếu \(A\) có dạng bậc thang thì \(\operatorname{rank}A\) = số dòng khác 0. Chương sau: \(\operatorname{rank}A\) = số dòng độc lập tuyến tính.
+\end{dl}
+\begin{meo}{ghi nhớ}
+Nhân với ma trận \textbf{khả nghịch} (bên nào cũng được) = đổi cơ sở / biến đổi sơ cấp \(\Rightarrow\) \textbf{hạng không đổi}. Vì thế \(\operatorname{rank}(P^{-1}AP)=\operatorname{rank}A\). Tổng quát: \(\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\).
+\end{meo}
+\begin{bay}{cần nhớ}
+Nhân với ma trận \textbf{không} khả nghịch có thể làm giảm hạng: \(A=\begin{pmatrix}1&0\\0&1\end{pmatrix}\), \(B=\begin{pmatrix}1&0\\0&0\end{pmatrix}\) \(\Rightarrow\) \(\operatorname{rank}AB=1<2\).
+\end{bay}
+
+\section{\texorpdfstring{Không gian đối ngẫu — cơ sở đối ngẫu — ánh xạ liên hợp}{Không gian đối ngẫu — cơ sở đối ngẫu — ánh xạ liên hợp}}
+\begin{dn}{3.1}
+\(V^*=L_K(V,K)\) gọi là \textbf{không gian đối ngẫu} của \(V\); mỗi \(\varphi\in V^*\) là một \textbf{phiếm hàm tuyến tính} (dạng tuyến tính).\par\smallskip\noindent Ví dụ: a) phép chiếu \(pr_i=e_i^*:K^n\to K\), \(pr_i(x_1,\dots,x_n)=x_i\); b) hàm Dirac \(\delta:F(\mathbb R)\to\mathbb R\), \(\delta(f)=f(0)\).
+\end{dn}
+\begin{dl}{3.2 Cơ sở đối ngẫu}
+Cho \(\mathcal B=(e_1,\dots,e_n)\) cơ sở của \(V\). Định nghĩa \(e_i^*\in V^*\) bởi \(e_i^*(e_j)=\delta_{ij}\) (\(=1\) nếu \(i=j\), \(=0\) nếu \(i\ne j\)). Khi đó \(\mathcal B^*=(e_1^*,\dots,e_n^*)\) là một cơ sở của \(V^*\) — \textbf{cơ sở đối ngẫu} của \(\mathcal B\), và \[\varphi=\varphi(e_1)e_1^*+\cdots+\varphi(e_n)e_n^*\quad\forall\varphi\in V^*,\qquad e_i^*(x)=x_i\ (\text{tọa độ thứ }i\text{ của }x).\] \textbf{Nhận xét:} \(\dim V^*=\dim V\) (khi \(V\) hữu hạn chiều).
+\end{dl}
+\begin{ct}{Tính cơ sở đối ngẫu trong \(K^n\)}
+Gọi \(P\) là ma trận có \textbf{cột} là \(e_1,\dots,e_n\). Phiếm hàm \(e_i^*\) ứng với \textbf{dòng thứ \(i\) của \(P^{-1}\)} (vì \(P^{-1}P=I\) nghĩa là dòng \(i\) của \(P^{-1}\) nhân cột \(j\) của \(P\) bằng \(\delta_{ij}\)).\par\smallskip\noindent Ví dụ \(e_1=(1,1)\), \(e_2=(1,2)\): \(P^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}\) \(\Rightarrow\) \(e_1^*(x,y)=2x-y\), \(e_2^*(x,y)=-x+y\).
+\end{ct}
+\begin{dn}{3.3 Ánh xạ liên hợp}
+Với \(f\in L_K(V,V')\), \textbf{ánh xạ liên hợp} \(\,{}^tf:V'^*\to V^*\), \(\,{}^tf(u)=u\circ f\). Tính chất: (i) \(\,{}^t(f+g)={}^tf+{}^tg\); (ii) \(\,{}^t(\alpha f)=\alpha\,{}^tf\); (iii) \(\,{}^t(h\circ f)={}^tf\circ{}^th\); (iv) \(\,{}^t(f^{-1})=({}^tf)^{-1}\).
+\end{dn}
+\begin{dl}{3.4 Ma trận của ánh xạ liên hợp}
+\[M_{\mathcal B'^*}^{\mathcal B^*}({}^tf)={}^t\Big(M_{\mathcal B}^{\mathcal B'}(f)\Big).\] \textit{Chứng minh:} nếu \(f(e_j)=\sum_ia_{ij}f_i\) thì \(\,{}^tf(f_k^*)(e_j)=f_k^*(f(e_j))=a_{kj}\), nên \(\,{}^tf(f_k^*)=\sum_ja_{kj}e_j^*\): cột thứ \(k\) của ma trận \(\,{}^tf\) là \textbf{dòng} thứ \(k\) của \(A\).
+\end{dl}
+\begin{bay}{Lưu ý về giáo trình (tr. 63)}
+Tính chất (i) in “\(\,{}^t(f+g)={}^tf+6\,{}^tg\)”; hệ số 6 là lỗi in, đúng là \(\,{}^t(f+g)={}^tf+{}^tg\) (vì \(u\circ(f+g)=u\circ f+u\circ g\) do \(u\) tuyến tính).
+\end{bay}
+\begin{meo}{“đối ngẫu = đọc tọa độ”, “liên hợp = chuyển vị”}
+\(e_i^*\) là cái máy \textbf{đọc tọa độ thứ \(i\)} trong cơ sở \(\mathcal B\). Ánh xạ liên hợp “đi ngược chiều” (\(V'^*\to V^*\)) và ma trận của nó là \textbf{chuyển vị} — nên \(\,{}^t(h\circ f)={}^tf\circ{}^th\) giống \(\,{}^t(AB)={}^tB\,{}^tA\).
+\end{meo}
+\begin{bay}{cần nhớ}
+
+\begin{itemize}[nosep,leftmargin=*]
+\item \(e_i^*\) phụ thuộc \textbf{cả cơ sở}, không chỉ vector \(e_i\): đổi \(e_2\) có thể làm thay đổi \(e_1^*\).
+\item \(\,{}^tf\) đi từ \(V'^*\) về \(V^*\) (ngược chiều \(f\)); ma trận cỡ \(n\times m\).
+
+\end{itemize}
+
+\end{bay}
+
+% =========================================================
+\part*{Phần II. Các dạng bài tập và phương pháp giải}
+\addcontentsline{toc}{part}{Phần II. Các dạng bài tập và phương pháp giải}
+
+\begin{dang}{1}{Kiểm tra một ánh xạ có tuyến tính không (hoặc đưa phản ví dụ)}
+\textbf{Nhận biết:} Cho công thức \(f(x)\) trên \(K^n\), trên không gian đa thức, hàm số…; hỏi \(f\) có tuyến tính.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Thử nhanh \(f(O)=O\): nếu sai \(\Rightarrow\) \textbf{không} tuyến tính (tính chất mục 1.1).
+\item Chứng minh (L): \(f(\alpha x+\beta y)=\alpha f(x)+\beta f(y)\) với \(x,y,\alpha,\beta\) \textbf{tùy ý}; ở \(K^n\): mỗi tọa độ là biểu thức bậc nhất thuần nhất \(\Rightarrow\) tuyến tính (ví dụ 1.2b).
+\item Nếu nghi ngờ: tìm phản ví dụ \textbf{cụ thể} cho (L1) hoặc (L2) (thường lấy \(\alpha=2\) hoặc \(\alpha=-1\)).
+\end{enumerate}
+\vd Ánh xạ nào tuyến tính: \(f(x)=x+a\) (\(a\neq0\)) trên \(\mathbb R^n\); \(g(x,y)=xy\) trên \(\mathbb R^2\); \(h(x_1,x_2)=(x_2,x_1)\)? (Bài 1)
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \textbf{Tịnh tiến \(f(x)=x+a\), \(a\neq O\):} thay \(x=O\): \(f(O)=a\neq O\). Theo tính chất mục 1.1, mọi ánh xạ tuyến tính có \(f(O)=O\) \textit{(vì \(f(O)=f(0\cdot O)=0\cdot f(O)=O\))} \(\Rightarrow\) \(f\) \textbf{không} tuyến tính.
+\item \textbf{\(g(x,y)=xy\):} \(g(0,0)=0\) nên phép thử nhanh không loại được. Thử (L2) với \(\alpha=2\), \((x,y)=(1,1)\): \(g(2,2)=4\) còn \(2g(1,1)=2\) \(\Rightarrow\) \(4\neq2\) \(\Rightarrow\) \textbf{không} tuyến tính \textit{(một phản ví dụ cụ thể là đủ)}.
+\item \textbf{\(h(x_1,x_2)=(x_2,x_1)\):} với \(x=(x_1,x_2)\), \(y=(y_1,y_2)\), \(\alpha,\beta\) tùy ý: \(h(\alpha x+\beta y)=h(\alpha x_1+\beta y_1,\ \alpha x_2+\beta y_2)=(\alpha x_2+\beta y_2,\ \alpha x_1+\beta y_1)=\alpha(x_2,x_1)+\beta(y_2,y_1)=\alpha h(x)+\beta h(y)\) \(\Rightarrow\) thỏa (L) (Nhận xét mục 1.1).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~Chỉ \(h\) là tuyến tính.\par 
+\end{dang}
+
+\begin{dang}{2}{Viết ánh xạ tuyến tính \(K^n\to K^m\) dưới dạng nhân ma trận}
+\textbf{Nhận biết:} Cho \(f\) bằng công thức tọa độ; yêu cầu tìm \(A\) với \(f(x)=Ax\) (ma trận trong cơ sở chính tắc).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Tính \(f(e_1),\dots,f(e_n)\) với \(e_j\) là vector đơn vị (cơ sở chính tắc).
+\item Xếp chúng làm \textbf{các cột} của \(A\) (mục 2.2, ví dụ c); hoặc: dòng \(i\) của \(A\) = các hệ số của \(x_1,\dots,x_n\) trong tọa độ thứ \(i\) của \(f(x)\).
+\item Kiểm tra lại bằng một vector cụ thể: \(A x\) phải bằng \(f(x)\).
+\end{enumerate}
+\vd Viết phép quay góc \(\varphi\): \(f(x,y)=(x\cos\varphi-y\sin\varphi,\ x\sin\varphi+y\cos\varphi)\) dạng ma trận (Bài 2).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Theo ví dụ c mục 2.2: ma trận chuẩn \(A\) có \textbf{cột thứ \(j\) là \(f(e_j)\)}, với \(e_1=(1,0)\), \(e_2=(0,1)\).
+\item \(f(e_1)=f(1,0)=(1\cdot\cos\varphi-0,\ 1\cdot\sin\varphi+0)=(\cos\varphi,\sin\varphi)\).
+\item \(f(e_2)=f(0,1)=(0-\sin\varphi,\ 0+\cos\varphi)=(-\sin\varphi,\cos\varphi)\).
+\item Kiểm tra: \(A\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x\cos\varphi-y\sin\varphi\\x\sin\varphi+y\cos\varphi\end{pmatrix}=f(x,y)\) \(\checkmark\) \textit{(nhân ma trận: dòng nhân cột)}.
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(f(x)=Ax\), \(A=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\) — đúng ma trận phép quay ở ví dụ 1.2c.\par 
+\end{dang}
+
+\begin{dang}{3}{Ma trận của phép biến đổi hình học (đối xứng, quay, chiếu, vị tự)}
+\textbf{Nhận biết:} Phép đối xứng qua đường thẳng, quay, chiếu, co dãn, vị tự trong \(\mathbb R^2\) (tâm / đường thẳng đi qua gốc).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Xác định ảnh của \(e_1=(1,0)\) và \(e_2=(0,1)\) bằng hình vẽ hoặc công thức \(f(x)=x-2\frac{n\cdot x}{n\cdot n}n\) (đối xứng qua đường có pháp tuyến \(n\)).
+\item Xếp \(f(e_1)\), \(f(e_2)\) làm hai cột (mục 2.2).
+\item Kiểm tra: đối xứng có \(A^2=I\), \(\det A=-1\); quay có \(\det A=1\); chiếu có \(A^2=A\).
+\end{enumerate}
+\vd Ma trận phép đối xứng qua đường thẳng \(y=\sqrt3x\) (Bài 9d).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Đường thẳng \(y=\sqrt3x\) đi qua gốc, có hệ số góc \(\tan\theta=\sqrt3\) \(\Rightarrow\) tạo góc \(\theta=60^\circ\) với \(Ox\).
+\item Đối xứng qua đường thẳng góc \(\theta\) biến vector có góc cực \(\alpha\) thành vector có góc \(2\theta-\alpha\) \textit{(lấy đối xứng góc qua \(\theta\))}. Với \(e_1\) (\(\alpha=0\)): ảnh có góc \(2\theta=120^\circ\) \(\Rightarrow\) \(f(e_1)=(\cos120^\circ,\sin120^\circ)=\big(-\frac12,\frac{\sqrt3}2\big)\).
+\item Với \(e_2\) (\(\alpha=90^\circ\)): ảnh có góc \(2\theta-90^\circ=30^\circ\) \(\Rightarrow\) \(f(e_2)=\big(\frac{\sqrt3}2,\frac12\big)\).
+\item Xếp hai ảnh làm hai cột (mục 2.2). Kiểm tra: \(A^2=I\) (đối xứng hai lần về chỗ cũ) và \(\det A=-\frac14-\frac34=-1\) \(\checkmark\).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(A=\begin{pmatrix}-\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&\frac12\end{pmatrix}\).\par 
+\end{dang}
+
+\begin{dang}{4}{Xác định ánh xạ tuyến tính khi biết giá trị trên một cơ sở}
+\textbf{Nhận biết:} Cho \(f(v_1),\dots,f(v_n)\) với \(v_1,\dots,v_n\) là một cơ sở; tìm \(f(x)\) tổng quát hoặc \(f\) tại một vector cụ thể.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Kiểm \(v_1,\dots,v_n\) là cơ sở (mục 2.1 cần điều này).
+\item Biểu diễn \(x=c_1v_1+\cdots+c_nv_n\) (giải hệ với vế phải là \(x\)), rồi \(f(x)=\sum c_if(v_i)\) (mục 2.1).
+\item Hoặc dùng ma trận: Gauss–Jordan trên các dòng \((v_i\mid f(v_i))\to(I\mid f(e_j))\), rồi \(A\) có cột \(f(e_j)\).
+\end{enumerate}
+\vd \(f:\mathbb R^3\to\mathbb R\) tuyến tính, \(f(1,0,1)=1\), \(f(0,1,-2)=-1\), \(f(-1,-1,0)=3\). Tính \(f(a,b,c)\) (Bài 7a).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Ba vector \((1,0,1)\), \((0,1,-2)\), \((-1,-1,0)\) là cơ sở của \(\mathbb R^3\) vì định thức \(\begin{vmatrix}1&0&1\\0&1&-2\\-1&-1&0\end{vmatrix}=1\cdot(0-2)-0+1\cdot(0+1)=-1\neq0\) \(\Rightarrow\) theo mục 2.1, \(f\) tồn tại duy nhất.
+\item Mọi phiếm hàm tuyến tính trên \(\mathbb R^3\) có dạng \(f(a,b,c)=af(e_1)+bf(e_2)+cf(e_3)=pa+qb+rc\) \textit{(mục 2.1 với cơ sở chính tắc)}.
+\item Thay ba điều kiện: \(p+r=1\); \(q-2r=-1\); \(-p-q=3\).
+\item Từ (1): \(p=1-r\); từ (2): \(q=2r-1\); thay vào (3): \(-(1-r)-(2r-1)=3\iff -r=3\iff r=-3\) \(\Rightarrow\) \(p=4\), \(q=-7\).
+\item Thử lại: \(f(0,1,-2)=-7+6=-1\) \(\checkmark\), \(f(-1,-1,0)=-4+7=3\) \(\checkmark\).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(f(a,b,c)=4a-7b-3c\).\par 
+\end{dang}
+
+\begin{dang}{5}{Tìm Ker f, Im f, hạng của f (cơ sở và số chiều)}
+\textbf{Nhận biết:} Cho \(f\) bằng công thức hoặc ma trận \(A\); yêu cầu cơ sở, số chiều của \(\operatorname{Ker}f\), \(\operatorname{Im}f\), \(\operatorname{rank}f\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Lập ma trận chuẩn \(A\) (dạng 2).
+\item \textbf{Ker:} giải \(Ax=0\) bằng Gauss; nghiệm tổng quát theo ẩn tự do \(\Rightarrow\) cơ sở (mục 1.3).
+\item \textbf{Im:} \(=L(\text{cột của }A)\); lấy các cột của \(A\) ứng với cột có trụ (hoặc khử Gauss \(\,{}^tA\), lấy các dòng khác 0). Kiểm tra \(\dim\operatorname{Im}+\dim\operatorname{Ker}=n\).
+\end{enumerate}
+\vd \(f:\mathbb R^3\to\mathbb R^3\) có \(A=\begin{pmatrix}2&1&2\\2&2&1\\2&3&0\end{pmatrix}\). Tìm Ker, Im, rank (Bài 11).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \(\operatorname{Ker}f\) = nghiệm của \(Ax=0\). Khử Gauss: \(D_2-D_1\), \(D_3-D_1\): \(\begin{pmatrix}2&1&2\\0&1&-1\\0&2&-2\end{pmatrix}\); \(D_3-2D_2\): \(\begin{pmatrix}2&1&2\\0&1&-1\\0&0&0\end{pmatrix}\) \(\Rightarrow\) hạng 2.
+\item Ẩn tự do \(x_3=t\): \(x_2=x_3=t\); \(2x_1=-x_2-2x_3=-3t\) \(\Rightarrow\) \(x_1=-\frac32t\). Chọn \(t=2\): \(\operatorname{Ker}f=L\big((-3,2,2)\big)\), \(\dim=1\).
+\item \(\operatorname{Im}f=L(\text{cột của }A)\) (Nhận xét mục 1.3). Trụ ở cột 1 và 2 \(\Rightarrow\) cột 1 \((2,2,2)\) và cột 2 \((1,2,3)\) là cơ sở \textit{(biến đổi dòng giữ nguyên quan hệ tuyến tính giữa các cột)}.
+\item Kiểm tra định lý số chiều: \(\dim\operatorname{Im}+\dim\operatorname{Ker}=2+1=3=\dim\mathbb R^3\) \(\checkmark\).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(\operatorname{rank}f=2\); \(\operatorname{Ker}f=L((-3,2,2))\); \(\operatorname{Im}f=L((2,2,2),(1,2,3))\).\par 
+\end{dang}
+
+\begin{dang}{6}{Đơn ánh, toàn ánh, đẳng cấu — dùng định lý số chiều; mệnh đề đúng/sai}
+\textbf{Nhận biết:} Hỏi \(f\) có đơn/toàn/song ánh; các phát biểu tổng quát về ảnh của hệ ĐLTT, so sánh số chiều.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Đơn ánh \(\iff\operatorname{Ker}f=\{O\}\); toàn ánh \(\iff\operatorname{rank}f=\dim V'\) (mục 1.3).
+\item Dùng \(\dim\operatorname{Im}f+\dim\operatorname{Ker}f=\dim V\): biết một đại lượng suy ra cái kia; \(\dim V=\dim V'\) thì đơn ánh \(\iff\) toàn ánh (Hệ quả 1).
+\item Phát biểu sai: đưa phản ví dụ nhỏ (ánh xạ không, phép chiếu).
+\end{enumerate}
+\vd \(f:\mathbb R_3[X]\to\mathbb R_2[X]\), \(f(P)=P(X+h)-P(X+k)\), \(h\neq k\). Chứng minh \(f\) toàn ánh và tìm Ker (Bài 13).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \textbf{Ker:} \(P\in\operatorname{Ker}f\iff P(X+h)=P(X+k)\). Đặt \(d=h-k\neq0\), thay \(X\) bởi \(X-k\): \(P(X+d)=P(X)\) với mọi \(X\).
+\item Khi đó \(Q(X)=P(X)-P(0)\) có nghiệm \(0,d,2d,3d,\dots\) (vô số nghiệm vì \(P(nd)=P(0)\)) \(\Rightarrow\) \(Q=0\) \textit{(đa thức khác 0 chỉ có hữu hạn nghiệm)} \(\Rightarrow\) \(P\) là hằng. Ngược lại hằng số thuộc Ker. Vậy \(\operatorname{Ker}f=\{c:c\in\mathbb R\}\), \(\dim=1\).
+\item \textbf{Định lý số chiều} (mục 1.3): \(\dim\operatorname{Im}f=\dim\mathbb R_3[X]-\dim\operatorname{Ker}f=4-1=3\).
+\item \(\operatorname{Im}f\) là không gian con 3 chiều của \(\mathbb R_2[X]\) (cũng 3 chiều) \(\Rightarrow\) \(\operatorname{Im}f=\mathbb R_2[X]\) \textit{(Mệnh đề 2.4(v) Chương III: không gian con cùng số chiều thì bằng)} \(\Rightarrow\) toàn ánh.
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(f\) toàn ánh; \(\operatorname{Ker}f=\mathbb R\) (các đa thức hằng).\par 
+\end{dang}
+
+\begin{dang}{7}{Ma trận biểu diễn trong cặp cơ sở bất kỳ (sơ đồ Gauss–Jordan)}
+\textbf{Nhận biết:} Cho \(f:K^n\to K^m\) và các cơ sở \(\mathcal B\), \(\mathcal B'\) không chính tắc; tìm \(M_{\mathcal B}^{\mathcal B'}(f)\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Tính \(f(e_1),\dots,f(e_n)\) với \(e_j\in\mathcal B\).
+\item Lập \((f_1\cdots f_m\mid f(e_1)\cdots f(e_n))\) (cột), Gauss–Jordan về \((I_m\mid M)\) (sơ đồ mục 2.2).
+\item Kiểm tra một cột: \(\sum_ia_{ij}f_i=f(e_j)\).
+\end{enumerate}
+\vd \(f(x,y,z)=(x,y+z)\), \(\mathcal B=((0,1,1),(1,0,1),(1,1,0))\), \(\mathcal B'=((1,1),(1,-1))\). Tìm \(M_{\mathcal B}^{\mathcal B'}(f)\) (Bài 8a).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Tính ảnh các vector của \(\mathcal B\): \(f(0,1,1)=(0,1+1)=(0,2)\); \(f(1,0,1)=(1,0+1)=(1,1)\); \(f(1,1,0)=(1,1+0)=(1,1)\).
+\item Viết \((u,v)=a(1,1)+b(1,-1)\): \(a+b=u\), \(a-b=v\) \(\Rightarrow\) \(a=\frac{u+v}2\), \(b=\frac{u-v}2\).
+\item \((0,2)\): \(a=1\), \(b=-1\); \((1,1)\): \(a=1\), \(b=0\).
+\item Xếp tọa độ thành \textbf{cột} (định nghĩa mục 2.2).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(M_{\mathcal B}^{\mathcal B'}(f)=\begin{pmatrix}1&1&1\\-1&0&0\end{pmatrix}\).\par 
+\end{dang}
+
+\begin{dang}{8}{Ma trận của ánh xạ trên không gian đa thức / không gian hàm}
+\textbf{Nhận biết:} \(f\) cho bởi đạo hàm, nhân với đa thức, thế \(X+h\)…; cơ sở \(1,X,X^2,\dots\) hoặc \(e^x,e^{2x},\dots\)
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Chứng minh tuyến tính (dạng 1) nhờ tính tuyến tính của đạo hàm / phép nhân.
+\item Tính ảnh \textbf{từng vector cơ sở}: \(f(1),f(X),f(X^2),\dots\) và viết theo cơ sở đích; xếp tọa độ thành cột (mục 2.2, ví dụ f).
+\item Ker, Im, khả nghịch: đọc từ ma trận (hạng, \(\det\)), hoặc lập luận bậc đa thức.
+\end{enumerate}
+\vd \(f(P)=(X+2)P(X)\), \(\mathbb R_3[X]\to\mathbb R_4[X]\). Ma trận trong cơ sở chính tắc và Ker (Bài 15).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Tuyến tính: \((X+2)(\alpha P+\beta Q)=\alpha(X+2)P+\beta(X+2)Q\) (phân phối) — thỏa (L).
+\item Ảnh các vector cơ sở: \(f(1)=2+X\), \(f(X)=2X+X^2\), \(f(X^2)=2X^2+X^3\), \(f(X^3)=2X^3+X^4\).
+\item Tọa độ theo \((1,X,X^2,X^3,X^4)\) làm cột: \((2,1,0,0,0)\), \((0,2,1,0,0)\), \((0,0,2,1,0)\), \((0,0,0,2,1)\).
+\item Ker: \((X+2)P=0\Rightarrow P=0\) \textit{(tích hai đa thức khác 0 là khác 0)}; khớp với hạng của ma trận là 4 = số cột.
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(A=\begin{pmatrix}2&0&0&0\\1&2&0&0\\0&1&2&0\\0&0&1&2\\0&0&0&1\end{pmatrix}\), \(\operatorname{Ker}f=\{0\}\).\par 
+\end{dang}
+
+\begin{dang}{9}{Hợp ánh xạ, ánh xạ ngược \(\leftrightarrow\) tích ma trận, ma trận nghịch đảo}
+\textbf{Nhận biết:} Tính ma trận của \(h\circ f\), \(f+g\), \(\alpha f\), \(f^{-1}\); chứng minh khả nghịch và tìm \(f^{-1}\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Lấy ma trận biểu diễn của từng ánh xạ trong các cơ sở \textbf{khớp nhau}.
+\item \(M(h\circ f)=M(h)M(f)\), \(M(f+g)=M(f)+M(g)\) (mục 2.3).
+\item \(f\) khả nghịch \(\iff M(f)\) khả nghịch; \(M(f^{-1})=M(f)^{-1}\) (tính bằng Gauss–Jordan, Chương II).
+\end{enumerate}
+\vd \(V=L(e^x,e^{2x},e^{3x})\), \(D(f)=f'\). Chứng minh \(D\) khả nghịch, tính \(D^{-1}(e^{2x})\) (Bài 6).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \(e^x,e^{2x},e^{3x}\) ĐLTT (Chương III, Bài 13a) và sinh ra \(V\) \(\Rightarrow\) là cơ sở \(\mathcal B\) của \(V\).
+\item \(D(e^{kx})=ke^{kx}\in V\) \(\Rightarrow\) \(D:V\to V\) tuyến tính (đạo hàm tuyến tính) với ma trận \(M_{\mathcal B}^{\mathcal B}(D)=\operatorname{diag}(1,2,3)\) (cột \(k\) = tọa độ của \(ke^{kx}\)).
+\item \(\det=6\neq0\) \(\Rightarrow\) ma trận khả nghịch \(\Rightarrow\) \(D\) là đẳng cấu và \(M(D^{-1})=M(D)^{-1}=\operatorname{diag}(1,\frac12,\frac13)\) (mục 2.3).
+\item Đọc cột 2: \(D^{-1}(e^{2x})=\frac12e^{2x}\). Thử: \(\big(\frac12e^{2x}\big)'=e^{2x}\) \(\checkmark\).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(D\) khả nghịch; \(D^{-1}(e^{2x})=\frac12e^{2x}\).\par 
+\end{dang}
+
+\begin{dang}{10}{Đổi cơ sở cho tự đồng cấu: \(M_{\mathcal C}^{\mathcal C}(f)=P^{-1}AP\)}
+\textbf{Nhận biết:} Biết \(A=M_{\mathcal B}^{\mathcal B}(f)\) (thường \(\mathcal B\) chính tắc) và cơ sở mới \(\mathcal C\); tìm \(M_{\mathcal C}^{\mathcal C}(f)\), \(M_{\mathcal C}^{\mathcal B}(f)\), \(M_{\mathcal B}^{\mathcal C}(f)\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Lập \(P\) có \textbf{cột} là các vector của \(\mathcal C\) (tọa độ trong \(\mathcal B\)).
+\item Theo công thức hợp (mục 2.3): \(M_{\mathcal C}^{\mathcal B}(f)=AP\), \(M_{\mathcal B}^{\mathcal C}(f)=P^{-1}A\), \(M_{\mathcal C}^{\mathcal C}(f)=P^{-1}AP\).
+\item Có thể làm trực tiếp bằng sơ đồ mục 2.2: \((c_1\,c_2\,c_3\mid f(c_1)\,f(c_2)\,f(c_3))\to(I\mid M_{\mathcal C}^{\mathcal C})\).
+\end{enumerate}
+\vd \(f(x,y)=(x+y,\ -2x+4y)\), \(\mathcal C=((1,1),(1,2))\). Tìm \(M_{\mathcal C}^{\mathcal C}(f)\).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Theo định nghĩa mục 2.2, cột \(j\) của \(M_{\mathcal C}^{\mathcal C}(f)\) là tọa độ của \(f(c_j)\) trong \(\mathcal C\).
+\item \(f(1,1)=(1+1,\ -2+4)=(2,2)=2\,c_1+0\,c_2\).
+\item \(f(1,2)=(1+2,\ -2+8)=(3,6)=0\,c_1+3\,c_2\).
+\item Kiểm tra bằng công thức: \(P=\begin{pmatrix}1&1\\1&2\end{pmatrix}\), \(P^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}\), \(AP=\begin{pmatrix}2&3\\2&6\end{pmatrix}\), \(P^{-1}AP=\begin{pmatrix}4-2&6-6\\-2+2&-3+6\end{pmatrix}=\begin{pmatrix}2&0\\0&3\end{pmatrix}\) \(\checkmark\).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(M_{\mathcal C}^{\mathcal C}(f)=\begin{pmatrix}2&0\\0&3\end{pmatrix}\).\par 
+\end{dang}
+
+\begin{dang}{11}{Hệ phương trình: Kronecker–Capelli, cấu trúc nghiệm \(x_0+S_0\)}
+\textbf{Nhận biết:} Xét hệ \(Ax=b\) có nghiệm không, số chiều tập nghiệm, viết nghiệm dạng “nghiệm riêng + không gian nghiệm thuần nhất”.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Khử Gauss \((A\mid b)\), so sánh \(\operatorname{rank}A\) và \(\operatorname{rank}(A\ b)\) (mục 1.4).
+\item Nếu tương thích: tìm một nghiệm riêng \(x_0\) (cho ẩn tự do bằng 0).
+\item Tìm cơ sở \(S_0\) của \(Ax=0\) (\(n-\operatorname{rank}A\) vector) \(\Rightarrow\) \(S_b=x_0+S_0\), một \((n-\operatorname{rank}A)\)-phẳng.
+\end{enumerate}
+\vd Mô tả tập nghiệm \(x_1+x_2+x_3=3\), \(x_1-x_2+3x_3=1\).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Ma trận mở rộng \(\left(\begin{array}{rrr|r}1&1&1&3\\1&-1&3&1\end{array}\right)\xrightarrow{D_2-D_1}\left(\begin{array}{rrr|r}1&1&1&3\\0&-2&2&-2\end{array}\right)\): \(\operatorname{rank}A=\operatorname{rank}(A\ b)=2\) \(\Rightarrow\) tương thích (Kronecker–Capelli).
+\item Nghiệm riêng: cho \(x_3=0\): \(-2x_2=-2\Rightarrow x_2=1\), \(x_1=3-1=2\) \(\Rightarrow\) \(x_0=(2,1,0)\).
+\item \(S_0\): \(x_1+x_2+x_3=0\), \(-2x_2+2x_3=0\) \(\Rightarrow\) \(x_2=x_3=t\), \(x_1=-2t\) \(\Rightarrow\) \(S_0=L((-2,1,1))\), \(\dim S_0=3-2=1\).
+\item Cấu trúc tập nghiệm (mục 1.4): \(S_b=x_0+S_0\) — một 1-phẳng tức một đường thẳng.
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(S_b=\{(2-2t,\ 1+t,\ t):t\in\mathbb R\}\).\par 
+\end{dang}
+
+\begin{dang}{12}{Đẳng cấu, số chiều của \(L_K(V,V')\), nhận dạng không gian đẳng cấu}
+\textbf{Nhận biết:} Hỏi hai không gian có đẳng cấu; \(\dim L_K(V,V')\), \(\dim V^*\); chứng minh một ánh xạ là đẳng cấu.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Đẳng cấu \(\iff\) cùng số chiều (Định lý 1.5).
+\item \(\dim L_K(V,V')=\dim V\cdot\dim V'\) (Định lý 2.3); \(\dim V^*=\dim V\).
+\item Chứng minh \(f\) đẳng cấu: cùng số chiều + \(\operatorname{Ker}f=\{O\}\), hoặc ma trận biểu diễn khả nghịch.
+\end{enumerate}
+\vd \(\mathbb R_3[X]\) và \(Mat_{\mathbb R}(2,2)\) có đẳng cấu không? \(\dim L(\mathbb R^3,\mathbb R^2)=?\)
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \(\dim\mathbb R_3[X]=4\) (cơ sở \(1,X,X^2,X^3\)); \(\dim Mat_{\mathbb R}(2,2)=4\) (cơ sở \(E_{11},E_{12},E_{21},E_{22}\)).
+\item Định lý đẳng cấu (mục 1.5): cùng số chiều \(\Rightarrow\) đẳng cấu. Đẳng cấu cụ thể: gửi cơ sở này sang cơ sở kia (mục 2.1), tức \(a_0+a_1X+a_2X^2+a_3X^3\mapsto\begin{pmatrix}a_0&a_1\\a_2&a_3\end{pmatrix}\).
+\item \(L(\mathbb R^3,\mathbb R^2)\cong Mat(2,3)\) (Định lý mục 2.3) \(\Rightarrow\) \(\dim=2\cdot3=6\).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~Đẳng cấu; \(\dim L(\mathbb R^3,\mathbb R^2)=6\).\par 
+\end{dang}
+
+\begin{dang}{13}{Hạng của tích ma trận, hạng qua biến đổi sơ cấp}
+\textbf{Nhận biết:} So sánh \(\operatorname{rank}(AB)\) với \(\operatorname{rank}A\), \(\operatorname{rank}B\); hạng của \(P^{-1}AP\); giải thích vì sao biến đổi sơ cấp giữ hạng.
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Viết \(\operatorname{rank}AB=\dim L_A(\operatorname{Im}L_B)\) (mục 2.4).
+\item Ma trận khả nghịch \(\leftrightarrow\) song ánh \(\Rightarrow\) giữ nguyên số chiều \(\Rightarrow\) hạng không đổi.
+\item Tổng quát: \(\operatorname{rank}AB\le\min(\operatorname{rank}A,\operatorname{rank}B)\) vì \(\operatorname{Im}(L_AL_B)\subset\operatorname{Im}L_A\) và \(\dim L_A(W)\le\dim W\).
+\end{enumerate}
+\vd \(A\) cỡ \(3\times3\) có hạng 2, \(P\) khả nghịch. Tính \(\operatorname{rank}(P^{-1}AP)\).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Theo Mệnh đề mục 2.4: nếu \(B\) khả nghịch thì \(\operatorname{rank}(AB)=\operatorname{rank}A\).
+\item Áp dụng với \(B=P\): \(\operatorname{rank}(AP)=\operatorname{rank}A=2\).
+\item Áp dụng chiều còn lại với ma trận khả nghịch \(P^{-1}\) bên trái: \(\operatorname{rank}(P^{-1}(AP))=\operatorname{rank}(AP)=2\).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(\operatorname{rank}(P^{-1}AP)=2\).\par 
+\end{dang}
+
+\begin{dang}{14}{Cơ sở đối ngẫu, ánh xạ liên hợp và ma trận chuyển vị}
+\textbf{Nhận biết:} Cho cơ sở \(\mathcal B\) của \(K^n\): tìm \(e_i^*\); viết một phiếm hàm theo \(\mathcal B^*\); tính \(\,{}^tf(u)\) và ma trận của \(\,{}^tf\).
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item \(e_i^*\) = dòng \(i\) của \(P^{-1}\), \(P\) có cột là \(e_j\) (từ \(e_i^*(e_j)=\delta_{ij}\), mục 3.2).
+\item \(\varphi=\sum_i\varphi(e_i)e_i^*\) (chứng minh 3.2).
+\item \(\,{}^tf(u)=u\circ f\); ma trận của \(\,{}^tf\) trong các cơ sở đối ngẫu là \(\,{}^tA\) (mục 3.4).
+\end{enumerate}
+\vd Tìm cơ sở đối ngẫu của \(e_1=(1,1)\), \(e_2=(1,2)\) trong \(\mathbb R^2\).
+\loigiai 
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*.]
+\item Đặt \(e_1^*(x,y)=px+qy\) (mọi phiếm hàm trên \(\mathbb R^2\) có dạng này). Điều kiện \(e_1^*(e_1)=1\), \(e_1^*(e_2)=0\): \(p+q=1\), \(p+2q=0\) \(\Rightarrow\) \(q=-1\), \(p=2\).
+\item Tương tự \(e_2^*(x,y)=rx+sy\): \(r+s=0\), \(r+2s=1\) \(\Rightarrow\) \(s=1\), \(r=-1\).
+\item Nhận xét: các hệ số \((2,-1)\), \((-1,1)\) chính là các dòng của \(P^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}\), \(P=\begin{pmatrix}1&1\\1&2\end{pmatrix}\) (cột là \(e_1,e_2\)).
+
+\end{enumerate}
+\par\smallskip\noindent\textbf{\color{c5}Kết quả.}~\(e_1^*(x,y)=2x-y\), \(e_2^*(x,y)=-x+y\).\par 
+\end{dang}
+
+% =========================================================
+\part*{Phần III. Bảng công thức cần thuộc}
+\addcontentsline{toc}{part}{Phần III. Bảng công thức cần thuộc}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{4.6cm}p{11.9cm}@{}}\toprule
+Ánh xạ tuyến tính & \(f(\alpha x+\beta y)=\alpha f(x)+\beta f(y)\); hệ quả \(f(O)=O\), \(f\big(\sum\alpha_iv_i\big)=\sum\alpha_if(v_i)\) \\
+Ma trận chuẩn & \(f:K^n\to K^m\) tuyến tính \(\iff f(x)=Ax\), \(A=(f(e_1)\ \cdots\ f(e_n))\) (cột \(j\) là \(f(e_j)\)) \\
+Im, Ker, hạng & \(\operatorname{Im}L_A=L(\text{các cột của }A)\); \(\operatorname{Ker}L_A=\{x:Ax=0\}\); \(\operatorname{rank}f=\dim\operatorname{Im}f\) \\
+Định lý số chiều & \(\dim\operatorname{Im}f+\dim\operatorname{Ker}f=\dim V\) (\(V\) là không gian \textbf{nguồn}) \\
+Đơn ánh, toàn ánh & \(\operatorname{Ker}f=\{O\}\iff\) đơn ánh; \(\operatorname{Im}f=V'\iff\) toàn ánh; \(\dim V=\dim V'\): đơn ánh \(\iff\) toàn ánh \(\iff\) song ánh \\
+Kronecker–Capelli & \(Ax=b\) có nghiệm \(\iff\operatorname{rank}A=\operatorname{rank}(A\ b)\); \(S_b=x_0+S_0\), \(\dim S_0=n-\operatorname{rank}A\) \\
+Đẳng cấu & \(V\cong V'\iff\dim V=\dim V'\); \(V\cong K^n\) qua \(x\mapsto x_{\mathcal B}\) \\
+Xác định bởi cơ sở & \(f(e_i)=f_i\) tùy ý \(\Rightarrow\) tồn tại duy nhất \(f\), \(f\big(\sum x_ie_i\big)=\sum x_if_i\) \\
+Ma trận biểu diễn & cột \(j\) của \(M_{\mathcal B}^{\mathcal B'}(f)\) là \(f(e_j)_{\mathcal B'}\); \(y_{\mathcal B'}=M_{\mathcal B}^{\mathcal B'}(f)\,x_{\mathcal B}\); sơ đồ \((f_1\cdots f_m\mid f(e_1)\cdots f(e_n))\xrightarrow{\text{Gauss–Jordan}}(I_m\mid M_{\mathcal B}^{\mathcal B'})\) \\
+Tổng, tích, hợp & \(M(f+g)=M(f)+M(g)\); \(M(\lambda f)=\lambda M(f)\); \(M(h\circ f)=M(h)\,M(f)\); \(f\) đẳng cấu \(\iff M(f)\) khả nghịch, \(M(f^{-1})=M(f)^{-1}\) \\
+Đổi cơ sở & \(f\) tự đồng cấu, \(A\) ma trận chuẩn, \(P\) có cột là các vector của cơ sở mới \(\mathcal C\): \(M_{\mathcal C}^{\mathcal C}(f)=P^{-1}AP\) \\
+Hạng & \(\operatorname{rank}A=\) hạng hệ cột \(=\) hạng hệ dòng \(=\operatorname{rank}L_A\); \(\operatorname{rank}\,{}^tA=\operatorname{rank}A\); \(\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\) \\
+Không gian đối ngẫu & \(V^*=L_K(V,K)\), \(\dim V^*=\dim V\); cơ sở đối ngẫu \(e_i^*(e_j)=\delta_{ij}\); \(\varphi=\sum\varphi(e_i)\,e_i^*\) \\
+Cơ sở đối ngẫu trong \(K^n\) & cơ sở \(\mathcal B\) với ma trận \(P\) (cột là \(e_j\)): \(e_i^*\) là \textbf{dòng \(i\)} của \(P^{-1}\) \\
+Ánh xạ liên hợp & \({}^tf(u)=u\circ f\); \({}^t(f+g)={}^tf+{}^tg\); ma trận của \({}^tf\) trong cơ sở đối ngẫu là ma trận \textbf{chuyển vị} \({}^tM(f)\) \\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{ct}{Ma trận chuẩn các phép biến đổi hình học trong \(\mathbb R^2\)}
+\[\begin{array}{lll}
+\text{co dãn trục: }\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix} & \text{đối xứng qua }Ox_1:\begin{pmatrix}1&0\\0&-1\end{pmatrix} & \text{đối xứng qua }Ox_2:\begin{pmatrix}-1&0\\0&1\end{pmatrix}\\[12pt]
+\text{đối xứng tâm }O:\begin{pmatrix}-1&0\\0&-1\end{pmatrix} & \text{quay góc }\varphi:\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix} & \text{chiếu lên }Ox_1:\begin{pmatrix}1&0\\0&0\end{pmatrix}\\[12pt]
+\text{đối xứng qua }y=x:\begin{pmatrix}0&1\\1&0\end{pmatrix} & \multicolumn{2}{l}{\text{đối xứng qua đường thẳng góc }\theta\text{ với }Ox:\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}}
+\end{array}\]
+\end{ct}
+
+% =========================================================
+\part*{Phần IV. Đáp số nhanh 17 bài tập Chương 4}
+\addcontentsline{toc}{part}{Phần IV. Đáp số nhanh 17 bài tập Chương 4}
+\begin{multicols}{2}\small
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Tuyến tính: b), c), d), e). Không tuyến tính: a) (\(a\neq O\)) và f) (cả \(xy\), \(\sin x\), \(e^x\ln(1+|y|)\)).
+\item b) \(-I_n\); c) \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\); d) \(kI_n\); e) \(\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\).
+\item \(f\) tuyến tính \(\iff f(x)=AX\) với \(A=(f(e_1)\ \cdots\ f(e_n))\).
+\item Đạo hàm: \(C^1[a,b]\to C[a,b]\), \(K_n[X]\to K_{n-1}[X]\); tích phân: \(C[a,b]\to\R\), \(C[a,b]\to C^1[a,b]\).
+\item \(L\) là ánh xạ tuyến tính (đề ghi \(a_1,\dots,a_n\) nhưng công thức có \(a_0\)).
+\item \(M(D)=\diag(1,2,3)\) khả nghịch; \(D^{-1}(e^x)=e^x\), \(D^{-1}(e^{2x})=\dfrac{e^{2x}}2\), \(D^{-1}(e^{3x})=\dfrac{e^{3x}}3\).
+\item a) \(f(a,b,c)=4a-7b-3c\); b) \(T(x,y)=(-4x+3y,\ x)\).
+\item a) Chính tắc \(\begin{pmatrix}1&0&0\\0&1&1\end{pmatrix}\), \(M_{\mathcal B}^{\mathcal B'}=\begin{pmatrix}1&1&1\\-1&0&0\end{pmatrix}\); b) chính tắc \(\begin{pmatrix}1&1&1\\1&2&3\end{pmatrix}\), \(M_{\mathcal B}^{\mathcal B'}=\begin{pmatrix}\frac72&3&\frac52\\-\frac32&-1&-\frac12\end{pmatrix}\).
+\item a) \(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\); b) \(\begin{pmatrix}-1&0\\0&1\end{pmatrix}\); c) \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\); d) \(\begin{pmatrix}-\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&\frac12\end{pmatrix}\).
+\item (Quy ước giáo trình: chỉ số dưới là cơ sở nguồn, chỉ số trên là cơ sở đích.) \(M_{\mathcal B}^{\mathcal B}=\begin{pmatrix}1&1&0\\1&1&1\\0&0&1\end{pmatrix}\); \(M_{\mathcal C}^{\mathcal C}=\begin{pmatrix}2&1&1\\0&1&1\\0&0&0\end{pmatrix}\); \(M_{\mathcal C}^{\mathcal B}=\begin{pmatrix}2&1&1\\2&2&2\\0&1&1\end{pmatrix}\).
+\item \(A_1\): hạng 1, \(\operatorname{Im}=L((1,-3))\), \(\operatorname{Ker}=L((2,1))\). \(A_2\): hạng 2, \(\operatorname{Im}=L((2,2,2),(1,2,3))\), \(\operatorname{Ker}=L((-3,2,2))\). \(A_3\): hạng 2, \(\operatorname{Im}=L((1,3,1),(2,5,1))\), \(\operatorname{Ker}=L((-1,-1,1,0),(-1,1,0,1))\).
+\item \(f(x)=(x_1-x_2+2x_3,\ 2x_1+x_2+3x_3)\); \(\operatorname{Im}f=\R^2\) (\(\dim=2\)); \(\operatorname{Ker}f=L((-5,1,3))\) (\(\dim=1\)).
+\item \(f\) tuyến tính, toàn ánh; \(\operatorname{Ker}f\) là các đa thức hằng (\(\dim=1\)).
+\item a) Đúng; b) Đúng; c) Sai.
+\item Ma trận \(5\times4\): \(\begin{pmatrix}2&0&0&0\\1&2&0&0\\0&1&2&0\\0&0&1&2\\0&0&0&1\end{pmatrix}\); \(\operatorname{Ker}f=\{O\}\).
+\item \(f(1)=-2+X\), \(f(X)=-2X+X^2\), \(f(X^2)=X^3\); ma trận \(\begin{pmatrix}-2&0&0\\1&-2&0\\0&1&0\\0&0&1\end{pmatrix}\); \(\operatorname{Ker}f=\{0\}\), \(\operatorname{rank}f=3\).
+\item a) Sai; b) Đúng; c) Đúng; d) Đúng; e) Đúng; g) Đúng (đề không có ý f).
+\end{enumerate}
+\end{multicols}
+\end{document}
