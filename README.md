@@ -22,7 +22,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 2 | Ma trận – Phương pháp khử Gauss | ✅ Hoàn thành | 3 bài giảng (≈ 20 + 39 + 31 phút) + 5 ôn nhanh | 10 | 14 | 41 | 15 | 28 | 46 |
 | 3 | Không gian vector | ✅ Hoàn thành | 3 bài giảng (≈ 23 + 33 + 23 phút) + 5 ôn nhanh | 9 | 14 | 42 | 15 | 25 | 36 |
 | 4 | Ánh xạ tuyến tính | ✅ Hoàn thành | 3 bài giảng (≈ 30 + 26 + 22 phút) + 5 ôn nhanh | 10 | 14 | 42 | 14 | 25 | 30 |
-| 5 | Định thức | ⏳ Chưa làm | | | | | | | |
+| 5 | Định thức | ✅ Hoàn thành | 4 bài giảng (≈ 21 + 23 + 22 + 27 phút) + 5 ôn nhanh | 10 | 14 | 42 | 15 | 27 | 24 |
 <!-- /PROGRESS-TABLE -->
 
 ## ✨ Tính năng mỗi chương
@@ -32,7 +32,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 🎬 Video bài giảng | **Mỗi mục lớn của chương một video dài 20–60 phút.** Với từng mục nhỏ (1.1, 1.2, …): ví dụ quen thuộc ở THPT → khái niệm mới (nhắc lại kiến thức cũ) → chứng minh dễ hiểu (chỉ khi giáo trình có chứng minh) → tóm tắt → bài luyện tập theo đúng dạng bài, giải chậm từng bước; cuối video tổng ôn. Có mục lục bấm nhảy tới từng mục, thanh tiến độ, nhớ vị trí đang xem, giọng đọc tiếng Việt, phụ đề, chỉnh tốc độ, toàn màn hình. Kèm 5 video ôn nhanh 5–7 phút |
 | 📘 Lý thuyết tóm tắt | Định nghĩa, định lý, công thức, **mẹo nhớ**, **bẫy hay gặp**; nút “Đã nắm vững” |
 | 🧭 Dạng bài | Mỗi dạng gồm: nhận diện → các bước giải → ví dụ mẫu → luyện đúng dạng đó |
-| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp; Chương 3: độc lập tuyến tính và hệ thức liên hệ (cả vector lẫn đa thức), cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con; Chương 4: phép biến đổi hình học trong mặt phẳng, xác định ánh xạ từ giá trị trên cơ sở, Ker – Im – hạng và định lý số chiều, ma trận biểu diễn trong cặp cơ sở (cả đa thức), đổi cơ sở $P^{-1}AP$, cơ sở đối ngẫu) |
+| 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp; Chương 3: độc lập tuyến tính và hệ thức liên hệ (cả vector lẫn đa thức), cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con; Chương 4: phép biến đổi hình học trong mặt phẳng, xác định ánh xạ từ giá trị trên cơ sở, Ker – Im – hạng và định lý số chiều, ma trận biểu diễn trong cặp cơ sở (cả đa thức), đổi cơ sở $P^{-1}AP$, cơ sở đối ngẫu; Chương 5: hoán vị – nghịch thế – ký số, định thức bằng biến đổi sơ cấp (theo dõi dấu), khai triển theo dòng / cột và quy tắc Sarrus, quy tắc Cramer và đa thức nội suy, ma trận phụ hợp và ma trận ngược, định thức = diện tích, thể tích có hướng) |
 | 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
 | 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước |
 | 📖 Lời giải chi tiết | **Mọi câu** đều có: 🧠 hướng suy nghĩ → lời giải đánh số từng bước kèm *vì sao* → đáp số; khung **“Kiến thức sử dụng”** ghi rõ mục giáo trình (bấm để mở lý thuyết hoặc nhảy tới đúng đoạn video); khung **“Kiến thức ngoài giáo trình”** giải thích kỹ phần dùng từ THPT (hằng đẳng thức, nhị thức Newton, cấp số nhân, đạo hàm, Viète…) |
@@ -136,6 +136,18 @@ Khi CLI hỏi *“In which directory is your code located?”*, giữ `./`. Khi 
 - Trang 60, chứng minh 2.3: thiếu số hạng, đúng là $(f+g)(e_j)_{\mathcal B'}=f(e_j)_{\mathcal B'}+g(e_j)_{\mathcal B'}$.
 - Trang 63, tính chất 3.3(i): in ${}^t(f+g)={}^tf+6\,{}^tg$, đúng là ${}^tf+{}^tg$.
 - Bài 5: đề ghi $a_1,\dots,a_n$ nhưng công thức dùng $a_0$; Bài 17 không có ý f) (đề giữ nguyên).
+
+**Chương 5**
+
+- Trang 67: số hạng của định thức cấp 3 in $a_{21}a_{31}a_{13}$, đúng là $a_{21}a_{32}a_{13}$.
+- Trang 68: định thức Vandermonde cấp 3 in kết quả $(y-x)(z-x)(y-z)$, đúng là $(y-x)(z-x)(z-y)$.
+- Trang 69, chứng minh 2.3: in $c_j=\sum_k b_{jk}a_k$, đúng là $b_{kj}$ (kết quả cuối vẫn đúng vì $\det{}^tB=\det B$).
+- Trang 70, ví dụ 3.1: bước $D_3+2D_1$ in $(0,1,9,12)$, đúng là $(0,1,9,10)$, bước sau là $(0,0,7,0)$ (kết quả $-70$ vẫn đúng). Chứng minh công thức khai triển đổi vai trò chỉ số $i,j$ trong lời văn.
+- Trang 72: $(n-1)+\cdots+1=\frac{n(n-1)}2$ (giáo trình in $\frac{n(n+1)}2$).
+- Trang 74: công thức Cramer in $x_i=\frac{\det A}{\det A_i}$, đúng là $x_i=\frac{\det A_i}{\det A}$.
+- Trang 76–77: thiếu bình phương ở $\langle a_1,a_2\rangle^2$ và $\det(a_1,a_2,a_3)^2$.
+- Trang 78: in $\sqrt{140-60}$, đúng là $\sqrt{140-36}=2\sqrt{26}$; công thức cuối đúng là $V_k(T(P))=\sqrt{\det{}^tAA}\,V_k(P)$ và $V(P)=|\det B|$.
+- File bài tập, Bài 5a: in “$\lambda n\det A$”, đúng là $\lambda^n\det A$; hướng dẫn Bài 9 in $2.10^5+0.10^4+\cdots$, đúng là $20604=2\cdot10^4+0\cdot10^3+6\cdot10^2+0\cdot10+4$.
 
 ## 🤖 Làm tiếp các chương bằng Claude Code
 

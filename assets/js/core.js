@@ -316,6 +316,22 @@
     if (G.rank < n) return null;
     return G.R.map((r) => r.slice(n));
   };
+  /* Định thức (Chương 5) */
+  M.minor = (A, i, j) => A.filter((_, r) => r !== i).map((r) => r.filter((_, c) => c !== j)); // bỏ dòng i, cột j
+  M.det = (A) => { // khử Gauss (mục 3.1): đổi chỗ dòng đổi dấu, cộng bội dòng không đổi
+    const n = A.length; if (!n || n !== A[0].length) throw new Error("Định thức chỉ định nghĩa cho ma trận vuông");
+    let B = M.clone(A), s = F1();
+    for (let k = 0; k < n; k++) {
+      let p = -1; for (let i = k; i < n; i++) if (!B[i][k].isZero()) { p = i; break; }
+      if (p < 0) return F0();
+      if (p !== k) { [B[p], B[k]] = [B[k], B[p]]; s = s.neg(); }
+      for (let i = k + 1; i < n; i++) if (!B[i][k].isZero()) { const t = B[i][k].div(B[k][k]); B[i] = B[i].map((x, c) => x.sub(t.mul(B[k][c]))); }
+      s = s.mul(B[k][k]);
+    }
+    return s;
+  };
+  M.cof = (A, i, j) => { const d = A.length === 1 ? F1() : M.det(M.minor(A, i, j)); return (i + j) % 2 ? d.neg() : d; }; // phần phụ đại số
+  M.adj = (A) => A.map((_, i) => A.map((_, j) => M.cof(A, j, i))); // adj(A) = ᵗ(ã_ij)
   D.M = M;
 
   /* Nhận diện góc đẹp: trả TeX dạng kπ/n */
