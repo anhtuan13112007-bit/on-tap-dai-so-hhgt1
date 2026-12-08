@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\lhead{\small AT ĐSTT — Đề thi thử số 5}\rhead{\small Đại số và Hình học giải tích 1}\cfoot{\thepage}
+
+\begin{document}
+\vspace*{-10pt}
+\begin{center}
+{\small Tài liệu ôn tập cá nhân — đề luyện tập, không phải đề thi chính thức}\\[4pt]
+{\Large\bfseries\color{c1} AT ĐSTT — ĐỀ THI THỬ HỌC PHẦN\\ ĐẠI SỐ VÀ HÌNH HỌC GIẢI TÍCH 1}\\[6pt]
+{\LARGE\bfseries ĐỀ SỐ 5}\\[4pt]
+{\normalsize Thời gian làm bài: 90 phút — Không sử dụng tài liệu}\\[2pt]
+{\small\itshape Đề tự soạn theo cấu trúc đề mẫu — nội dung trong giáo trình Tạ Lê Lợi}
+\end{center}
+\vspace{2pt}\hrule\vspace{4pt}
+\textbf{Câu 1 (2 điểm):} Cho ánh xạ tuyến tính \(f:\mathbb R^3\to\mathbb R^3\), \(f(x,y,z)=(2x+y+z,\ x+2y+z,\ x+y+2z)\).\par\noindent a) Chứng minh \(\mathcal B=\{u_1=(1,1,1),\ u_2=(1,-1,0),\ u_3=(1,0,-1)\}\) là một cơ sở của \(\mathbb R^3\) và tìm ma trận của \(f\) trong cơ sở \(\mathcal B\).\par\noindent b) Tính \(f^n(x,y,z)\), trong đó \(f^n=f\circ f\circ\cdots\circ f\) (\(n\) lần).
+\smallskip
+
+\textbf{Câu 2 (1,5 điểm):} Cho hệ phương trình \(\displaystyle \begin{cases}x_1+2x_2-x_3+x_4=a\\2x_1+5x_2+x_3+3x_4=b\\x_1+3x_2+2x_3+2x_4=c\\3x_1+7x_2+4x_4=d\end{cases}\)\par\noindent a) Tìm điều kiện của \(a,b,c,d\) để hệ có nghiệm.\par\noindent b) Giải hệ khi \(a=1\), \(b=3\), \(c=2\), \(d=4\); chỉ ra một nghiệm riêng và một hệ nghiệm cơ bản của hệ thuần nhất tương ứng.
+\smallskip
+
+\textbf{Câu 3 (1,5 điểm):} Trong không gian \(Oxyz\) cho hai mặt phẳng \((P):\ x-y+2z-1=0\) và \((Q):\ 2x+y+z-5=0\).\par\noindent a) Chứng minh \((P)\) và \((Q)\) cắt nhau. Tính góc giữa \((P)\) và \((Q)\) và viết phương trình tham số của giao tuyến \(\Delta\).\par\noindent b) Viết phương trình mặt phẳng \((R)\) chứa \(\Delta\) và vuông góc với mặt phẳng \((S):\ x+2y+3z=0\).\par\noindent c) Viết phương trình các mặt phẳng phân giác của các góc tạo bởi \((P)\) và \((Q)\).
+\smallskip
+
+\textbf{Câu 4 (1,5 điểm):} Cho ma trận vuông cấp \(n\) (\(n\ge2\)) \(A_n=(a_{ij})\) với \(a_{ij}=|i-j|\), tức là
+\[D_n=\det A_n=\begin{vmatrix}0&1&2&\cdots&n-1\\1&0&1&\cdots&n-2\\2&1&0&\cdots&n-3\\\vdots&\vdots&\vdots&\ddots&\vdots\\n-1&n-2&n-3&\cdots&0\end{vmatrix}.\]
+a) Tính \(D_4\).\par\noindent b) Tính \(D_n\).
+\smallskip
+
+\textbf{Câu 5 (2 điểm):} Trong không gian \(\mathbb R_3[X]\) các đa thức hệ số thực bậc \(\le3\), cho \(W=\{p\in\mathbb R_3[X]:\ p(1)=0\ \text{và}\ p(2)=p(0)\}\).\par\noindent a) Chứng minh \(W\) là không gian vector con của \(\mathbb R_3[X]\). Tìm một cơ sở và số chiều của \(W\).\par\noindent b) Bổ sung cơ sở của \(W\) ở câu a) thành một cơ sở của \(\mathbb R_3[X]\).\par\noindent c) Chứng minh \(q=X^3+2X^2-8X+5\in W\) và tìm tọa độ của \(q\) trong cơ sở của \(W\) đã tìm.
+\smallskip
+
+\textbf{Câu 6 (1,5 điểm):} a) Giải phương trình \(z^2-(3+4i)z-1+7i=0\) trên \(\mathbb C\).\par\noindent b) Phân tích phân thức \(\displaystyle F(x)=\dfrac{3x^2+1}{(x-1)^2(x^2+1)}\) thành tổng các phân thức đơn giản trên \(\mathbb R\) và trên \(\mathbb C\).
+\smallskip
+
+\vfill\begin{center}\textbf{— HẾT —}\end{center}
+\newpage
+
+\begin{center}
+{\Large\bfseries\color{c1} LỜI GIẢI CHI TIẾT VÀ THANG ĐIỂM}\\[2pt]
+{\large\bfseries ĐỀ SỐ 5}
+\end{center}
+\begin{center}\small\begin{tabular}{@{}cccp{11cm}@{}}\toprule \textbf{Câu} & \textbf{Chương} & \textbf{Điểm} & \textbf{Nội dung}\\\midrule
+1 & 4 & 2 & Đổi cơ sở cho tự đồng cấu: ma trận trong cơ sở mới, lũy thừa\\
+2 & 2 & 1,5 & Điều kiện có nghiệm của hệ tuyến tính – nghiệm tổng quát\\
+3 & 1 & 1,5 & Hai mặt phẳng: góc, giao tuyến, mặt phẳng chứa giao tuyến, mặt phân giác\\
+4 & 5 & 1,5 & Định thức cấp n có phần tử |i - j|\\
+5 & 3 & 2 & Không gian con của không gian đa thức: cơ sở, số chiều, bổ sung, tọa độ\\
+6 & 0 & 1,5 & Phương trình bậc hai hệ số phức – phân tích phân thức đơn giản\\
+\bottomrule\end{tabular}\end{center}
+
+\section*{Câu 1 (2 điểm) — Đổi cơ sở cho tự đồng cấu: ma trận trong cơ sở mới, lũy thừa}
+\begin{dl}{Hướng suy nghĩ}
+Ma trận trong cơ sở mới: cột \(j\) là tọa độ của \(f(u_j)\) trong \(\mathcal B\), hoặc dùng công thức \(M_{\mathcal B}(f)=P^{-1}AP\) với \(P\) là ma trận có các cột \(u_1,u_2,u_3\). Nếu ma trận mới là \textbf{đường chéo} thì lũy thừa rất dễ: \(A^n=P\,\operatorname{diag}(\lambda_i^n)\,P^{-1}\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Cơ sở và ma trận trong \(\mathcal B\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\displaystyle P=\begin{pmatrix}1&1&1\\1&-1&0\\1&0&-1\end{pmatrix}\) (cột là \(u_1,u_2,u_3\)); \(\det P=1(1-0)-1(-1-0)+1(0+1)=3\neq0\) $\Rightarrow$ \(\mathcal B\) là cơ sở.
+\item Tính ảnh: \(f(u_1)=f(1,1,1)=(4,4,4)=4u_1\); \(f(u_2)=f(1,-1,0)=(1,-1,0)=u_2\); \(f(u_3)=f(1,0,-1)=(1,0,-1)=u_3\).
+\item Tọa độ trong \(\mathcal B\): \(f(u_1)\to(4,0,0)\), \(f(u_2)\to(0,1,0)\), \(f(u_3)\to(0,0,1)\). Xếp thành cột (mục 2.2): \(M_{\mathcal B}(f)=\operatorname{diag}(4,1,1)\).
+\item Đối chiếu bằng công thức đổi cơ sở: \(\displaystyle P^{-1}=\allowbreak \frac13\begin{pmatrix}1&1&1\\1&-2&1\\1&1&-2\end{pmatrix}\), và \(P^{-1}AP=\operatorname{diag}(4,1,1)\) với \(\displaystyle A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\displaystyle M_{\mathcal B}(f)=\allowbreak \begin{pmatrix}4&0&0\\0&1&0\\0&0&1\end{pmatrix}\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Tính \(f^n\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Ma trận của \(f^n\) trong \(\mathcal B\) là \(\big(M_{\mathcal B}(f)\big)^n=\operatorname{diag}(4^n,1,1)\) (mục 2.3: hợp ánh xạ $\leftrightarrow$ tích ma trận).
+\item Viết \(\operatorname{diag}(4^n,1,1)=I+(4^n-1)E_{11}\) $\Rightarrow$ \[A^n=P\big(I+(4^n-1)E_{11}\big)P^{-1}=I+(4^n-1)\,u_1\cdot\big(\text{dòng 1 của }P^{-1}\big).\]
+\item \(\displaystyle u_1\cdot\frac13(1,1,1)=\frac13J\) với \(J\) là ma trận toàn số 1 $\Rightarrow$ \(\displaystyle A^n=I+\dfrac{4^n-1}{3}J\).
+\item Kiểm tra \(n=1\): \(I+J=A\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \[f^n(x,y,z)=\Big(x+\dfrac{4^n-1}3s,\ \ y+\dfrac{4^n-1}3s,\ \ z+\dfrac{4^n-1}3s\Big)\] với \(s=x+y+z\).
+\end{ct}
+\begin{meo}{ý nghĩa}
+\(u_1\) bị \(f\) “kéo dãn” 4 lần, còn mọi vector trong mặt phẳng \(x+y+z=0\) (sinh bởi \(u_2,u_3\)) giữ nguyên. Chọn đúng cơ sở làm ma trận trở nên đơn giản — đó là mục đích của việc đổi cơ sở.
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Chứng minh \(\mathcal B\) là cơ sở & 0,25\\
+Tính \(f(u_j)\) và ma trận trong \(\mathcal B\) & 0,75\\
+Ma trận của \(f^n\) trong \(\mathcal B\) & 0,25\\
+Chuyển về cơ sở chính tắc, ra \(f^n\) & 0,75\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 4. Ánh xạ tuyến tính):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.2 — Ma trận biểu diễn ánh xạ tuyến tính
+\item §2.3 — Quan hệ giữa ánh xạ tuyến tính và ma trận
+\end{itemize}
+
+\bigskip
+\section*{Câu 2 (1,5 điểm) — Điều kiện có nghiệm của hệ tuyến tính – nghiệm tổng quát}
+\begin{dl}{Hướng suy nghĩ}
+Khử Gauss ma trận bổ sung, \textbf{mang theo} các chữ \(a,b,c,d\) ở cột vế phải. Những dòng có vế trái bằng 0 cho ra điều kiện (mục 3.6: có nghiệm $\Leftrightarrow$ \(\operatorname{rank}A=\operatorname{rank}(A\mid b)\)). Nghiệm tổng quát = nghiệm riêng + nghiệm tổng quát của hệ thuần nhất.
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Điều kiện có nghiệm}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\displaystyle \left(\begin{array}{cccc|c}1&2&-1&1&a\\2&5&1&3&b\\1&3&2&2&c\\3&7&0&4&d\end{array}\right)\xrightarrow{D_2-2D_1,\ D_3-D_1,\ D_4-3D_1}\left(\begin{array}{cccc|c}1&2&-1&1&a\\0&1&3&1&b-2a\\0&1&3&1&c-a\\0&1&3&1&d-3a\end{array}\right)\).
+\item \(D_3-D_2\), \(D_4-D_2\): \(\displaystyle \left(\begin{array}{cccc|c}1&2&-1&1&a\\0&1&3&1&b-2a\\0&0&0&0&a-b+c\\0&0&0&0&d-a-b\end{array}\right)\).
+\item \(\operatorname{rank}A=2\). Hệ có nghiệm $\Leftrightarrow$ \(\operatorname{rank}(A\mid b)=2\) $\Leftrightarrow$ hai số ở cột vế phải của hai dòng cuối bằng 0 (mục 3.6).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Hệ có nghiệm \(\iff a-b+c=0\) và \(d=a+b\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Giải với \(a=1\), \(b=3\), \(c=2\), \(d=4\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Điều kiện: \(1-3+2=0\) $\checkmark$, \(4=1+3\) $\checkmark$ $\Rightarrow$ có nghiệm; hệ tương đương: \(x_1+2x_2-x_3+x_4=1\), \(\ x_2+3x_3+x_4=1\).
+\item Ẩn tự do \(x_3=s\), \(x_4=t\): \(x_2=1-3s-t\); \(x_1=1-2x_2+x_3-x_4=1-2+6s+2t+s-t=-1+7s+t\).
+\item Nghiệm tổng quát: \((x_1,x_2,x_3,x_4)=(-1,1,0,0)+s(7,-3,1,0)+t(1,-1,0,1)\).
+\item Thử nghiệm riêng \((-1,1,0,0)\) vào phương trình 4: \(-3+7=4\) $\checkmark$; vào phương trình 3: \(-1+3=2\) $\checkmark$. Thử \((7,-3,1,0)\) vào phương trình thuần nhất 2: \(14-15+1=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) Nghiệm riêng \((-1;1;0;0)\); hệ nghiệm cơ bản \(\{(7,-3,1,0),\ (1,-1,0,1)\}\); nghiệm tổng quát \((-1+7s+t;\ 1-3s-t;\ s;\ t)\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Khử Gauss đúng, mang theo \(a,b,c,d\) & 0,5\\
+Hai điều kiện có nghiệm & 0,25\\
+Nghiệm tổng quát đúng & 0,5\\
+Nghiệm riêng và hệ nghiệm cơ bản & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 2. Ma trận – Phương pháp khử Gauss):
+\begin{itemize}[nosep,leftmargin=*]
+\item §3.5 — Phương pháp khử Gauss
+\item §3.6 — Biện luận số nghiệm theo hạng
+\end{itemize}
+
+\bigskip
+\section*{Câu 3 (1,5 điểm) — Hai mặt phẳng: góc, giao tuyến, mặt phẳng chứa giao tuyến, mặt phân giác}
+\begin{dl}{Hướng suy nghĩ}
+Hai pháp tuyến không cùng phương $\Rightarrow$ cắt nhau; góc giữa hai mặt phẳng: \(\displaystyle \cos\varphi=\allowbreak \dfrac{|\vec n_P\cdot\vec n_Q|}{\|\vec n_P\|\|\vec n_Q\|}\). Giao tuyến có chỉ phương \([\vec n_P,\vec n_Q]\), lấy một điểm bằng cách cho \(z=0\). Mặt phẳng phân giác = tập điểm cách đều hai mặt phẳng.
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Góc và giao tuyến}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\vec n_P=(1;-1;2)\), \(\vec n_Q=(2;1;1)\) không tỉ lệ $\Rightarrow$ \((P)\), \((Q)\) cắt nhau.
+\item \(\displaystyle \cos\varphi=\allowbreak \dfrac{|2-1+2|}{\sqrt6\cdot\sqrt6}=\allowbreak \dfrac36=\allowbreak \dfrac12\) $\Rightarrow$ \(\varphi=60^\circ\).
+\item Chỉ phương của \(\Delta\): \[[\vec n_P,\vec n_Q]=\left(\begin{vmatrix}-1&2\\1&1\end{vmatrix};\begin{vmatrix}2&1\\1&2\end{vmatrix};\begin{vmatrix}1&-1\\2&1\end{vmatrix}\right)=(-3;3;3)\parallel(-1;1;1).\]
+\item Một điểm của \(\Delta\): cho \(z=0\): \(x-y=1\), \(2x+y=5\) $\Rightarrow$ \(x=2\), \(y=1\) $\Rightarrow$ \(M(2;1;0)\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Góc \(60^\circ\); \(\Delta:\ x=2-t,\ y=1+t,\ z=t\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Mặt phẳng \((R)\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \((R)\supset\Delta\) $\Rightarrow$ \(\vec n_R\perp(-1;1;1)\); \((R)\perp(S)\) $\Rightarrow$ \(\vec n_R\perp\vec n_S=(1;2;3)\) $\Rightarrow$ \[\vec n_R=[(-1;1;1),(1;2;3)]=\left(\begin{vmatrix}1&1\\2&3\end{vmatrix};\begin{vmatrix}1&-1\\3&1\end{vmatrix};\begin{vmatrix}-1&1\\1&2\end{vmatrix}\right)=(1;4;-3).\]
+\item \((R)\) qua \(M(2;1;0)\): \((x-2)+4(y-1)-3z=0\iff x+4y-3z-6=0\). Thử điểm \(t=1\) của \(\Delta\) là \((1;2;1)\): \(1+8-3-6=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \((R):\ x+4y-3z-6=0\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}c) Mặt phẳng phân giác}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(M(x;y;z)\) cách đều \((P)\), \((Q)\) (mục 4.3): \[\dfrac{|x-y+2z-1|}{\sqrt6}=\dfrac{|2x+y+z-5|}{\sqrt6}\iff x-y+2z-1=\pm(2x+y+z-5).\]
+\item Dấu “+”: \(-x-2y+z+4=0\iff x+2y-z-4=0\). Dấu “-”: \(3x+3z-6=0\iff x+z-2=0\).
+\item Kiểm tra: cả hai mặt chứa \(M(2;1;0)\) $\checkmark$ và hai pháp tuyến \((1;2;-1)\), \((1;0;1)\) vuông góc với nhau $\checkmark$ (hai mặt phân giác luôn vuông góc).
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(x+2y-z-4=0\) và \(x+z-2=0\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Cắt nhau, góc \(60^\circ\) & 0,25\\
+Giao tuyến \(\Delta\) & 0,25\\
+Mặt phẳng \((R)\) & 0,5\\
+Hai mặt phân giác & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 1. Không gian vector hình học):
+\begin{itemize}[nosep,leftmargin=*]
+\item §3.5 — Tích vô hướng
+\item §3.6 — Tích hữu hướng (tích vector)
+\item §4.1 — Phương trình đường thẳng
+\item §4.2 — Phương trình mặt phẳng
+\item §4.3 — Một số bài toán: vị trí, góc, khoảng cách, vuông góc chung
+\end{itemize}
+
+\bigskip
+\section*{Câu 4 (1,5 điểm) — Định thức cấp n có phần tử |i - j|}
+\begin{dl}{Hướng suy nghĩ}
+Hai dòng liên tiếp khác nhau rất “đều”: \(a_{ij}-a_{i+1,j}=-1\) nếu \(j\le i\) và \(=+1\) nếu \(j\ge i+1\). Lấy \textbf{mỗi dòng trừ dòng kế dưới} (từ trên xuống) được các dòng chỉ gồm \(\pm1\); sau đó cộng cột cuối vào các cột khác để tạo nhiều số 0, rồi khai triển theo cột 1.
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Tính \(D_4\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\displaystyle D_4=\allowbreak \begin{vmatrix}0&1&2&3\\1&0&1&2\\2&1&0&1\\3&2&1&0\end{vmatrix}\). Lấy \(D_1-D_2\), \(D_2-D_3\), \(D_3-D_4\) (theo thứ tự từ trên xuống, mỗi lần dùng dòng dưới \textbf{chưa} đổi): \(\displaystyle \begin{vmatrix}-1&1&1&1\\-1&-1&1&1\\-1&-1&-1&1\\3&2&1&0\end{vmatrix}\).
+\item Cộng cột 4 vào cột 1, 2, 3: \(\displaystyle \begin{vmatrix}0&2&2&1\\0&0&2&1\\0&0&0&1\\3&2&1&0\end{vmatrix}\) \textit{(cộng bội một cột vào cột khác không đổi định thức — mục 2.2)}.
+\item Khai triển theo cột 1 (chỉ có số 3 ở dòng 4): \[D_4=(-1)^{4+1}\cdot3\cdot\begin{vmatrix}2&2&1\\0&2&1\\0&0&1\end{vmatrix}=-3\cdot4=-12.\]
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(D_4=-12\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Tính \(D_n\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Với \(i=1,\dots,n-1\) lấy \(D_i-D_{i+1}\) (dòng dưới chưa bị đổi): dòng mới \(i\) có \(|i-j|-|i+1-j|=-1\) nếu \(j\le i\) và \(=+1\) nếu \(j\ge i+1\). Dòng \(n\) giữ nguyên \((n-1,n-2,\dots,1,0)\).
+\item Cộng cột \(n\) vào mọi cột \(j< n\). Dòng \(i< n\) có phần tử cuối là \(1\) nên thành \(\displaystyle (\underbrace{0,\dots,0}_{i},2,\dots,2,1)\); dòng \(n\) có phần tử cuối là \(0\) nên giữ nguyên \((n-1,\dots,1,0)\).
+\item Khai triển theo cột 1: chỉ có phần tử \(n-1\) ở dòng \(n\): \(D_n=(-1)^{n+1}(n-1)\cdot\Delta\), với \(\Delta\) là định thức cấp \(n-1\) của ma trận \textbf{tam giác trên} có đường chéo \(\displaystyle \underbrace{2,\dots,2}_{n-2},1\) $\Rightarrow$ \(\Delta=2^{n-2}\).
+\item Kiểm tra: \(n=2\): \(\displaystyle (-1)\cdot1\cdot1=-1=\begin{vmatrix}0&1\\1&0\end{vmatrix}\) $\checkmark$; \(n=3\): \((+1)\cdot2\cdot2=4\) $\checkmark$; \(n=4\): \(-3\cdot4=-12\) $\checkmark$ (khớp câu a).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(D_n=(-1)^{n-1}(n-1)\,2^{n-2}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Câu a: \(D_4=-12\) (có trình bày) & 0,5\\
+Biến đổi dòng đúng cho cấp \(n\) & 0,5\\
+Biến đổi cột, khai triển, ra công thức & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 5. Định thức):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.2 — Tính đa tuyến tính, thay phiên (D1)–(D4), các hệ quả
+\item §3.1 — Tính định thức bằng biến đổi sơ cấp
+\item §3.2 — Khai triển theo dòng (cột)
+\end{itemize}
+
+\bigskip
+\section*{Câu 5 (2 điểm) — Không gian con của không gian đa thức: cơ sở, số chiều, bổ sung, tọa độ}
+\begin{dl}{Hướng suy nghĩ}
+Kiểm tra không gian con: chứa đa thức 0 và đóng với tổ hợp tuyến tính (điều kiện là các đẳng thức \textbf{tuyến tính} theo \(p\)). Viết \(p=a+bX+cX^2+dX^3\): hai điều kiện thành hệ thuần nhất 2 phương trình 4 ẩn $\Rightarrow$ 2 ẩn tự do $\Rightarrow$ \(\dim W=2\). Bổ sung: chọn thêm các đa thức sao cho ma trận hệ số có dạng bậc thang.
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Không gian con, cơ sở, số chiều}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Đa thức \(0\) thỏa \(0(1)=0\), \(0(2)=0(0)\) $\Rightarrow$ \(0\in W\). Với \(p,q\in W\), \(\alpha,\beta\in\mathbb R\): \((\alpha p+\beta q)(1)=\alpha p(1)+\beta q(1)=0\) và \[(\alpha p+\beta q)(2)-(\alpha p+\beta q)(0)=\alpha\big(p(2)-p(0)\big)+\beta\big(q(2)-q(0)\big)=0\] $\Rightarrow$ \(\alpha p+\beta q\in W\) $\Rightarrow$ \(W\) là không gian con (mục 1.2).
+\item \(p=a+bX+cX^2+dX^3\): \(p(1)=a+b+c+d=0\); \(p(2)-p(0)=2b+4c+8d=0\).
+\item Ẩn tự do \(c,d\): \(b=-2c-4d\); \(a=-b-c-d=c+3d\). Vậy \(p=c(1-2X+X^2)+d(3-4X+X^3)\).
+\item \(p_1=X^2-2X+1=(X-1)^2\) và \(p_2=X^3-4X+3=(X-1)(X^2+X-3)\) sinh ra \(W\) và ĐLTT (bậc khác nhau) $\Rightarrow$ cơ sở; \(\dim W=2\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Cơ sở \(\{X^2-2X+1,\ X^3-4X+3\}\), \(\dim W=2\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Bổ sung thành cơ sở của \(\mathbb R_3[X]\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Viết tọa độ theo thứ tự \((X^3,X^2,X,1)\): \(p_2\to(1,0,-4,3)\), \(p_1\to(0,1,-2,1)\). Thêm \(X\to(0,0,1,0)\) và \(1\to(0,0,0,1)\).
+\item Bốn dòng \((1,0,-4,3),(0,1,-2,1),(0,0,1,0),(0,0,0,1)\) có dạng tam giác trên với đường chéo toàn 1 $\Rightarrow$ ĐLTT; 4 vector trong không gian 4 chiều $\Rightarrow$ cơ sở (Mệnh đề 2.4).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\{X^2-2X+1,\ X^3-4X+3,\ X,\ 1\}\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}c) \(q\in W\) và tọa độ}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(q(1)=1+2-8+5=0\); \(q(2)=8+8-16+5=5=q(0)\) $\Rightarrow$ \(q\in W\).
+\item \(q=c\,p_1+d\,p_2\): so hệ số \(X^3\): \(d=1\); hệ số \(X^2\): \(c=2\). Thử: \(2(X^2-2X+1)+(X^3-4X+3)=X^3+2X^2-8X+5\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \([q]=(2;\,1)\) trong cơ sở \(\{p_1,p_2\}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Chứng minh không gian con & 0,5\\
+Cơ sở, số chiều của \(W\) & 0,75\\
+Bổ sung thành cơ sở & 0,25\\
+\(q\in W\) và tọa độ & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 3. Không gian vector):
+\begin{itemize}[nosep,leftmargin=*]
+\item §1.2 — Không gian vector con
+\item §2.2 — Độc lập – phụ thuộc tuyến tính, cơ sở
+\item §2.3 — Định lý cơ sở, số chiều
+\item §2.4 — Mệnh đề về hệ vector trong không gian n chiều
+\item §2.5 — Tọa độ theo một cơ sở
+\end{itemize}
+\smallskip\textbf{\color{c3}Kiến thức ngoài giáo trình:} \textbf{Đa thức (lớp 9–10):} tính giá trị \(p(1)=a+b+c+d\), \(p(0)=a\), \(p(2)=a+2b+4c+8d\); phân tích \(X^3-4X+3=(X-1)(X^2+X-3)\) bằng chia Horner.
+
+\bigskip
+\section*{Câu 6 (1,5 điểm) — Phương trình bậc hai hệ số phức – phân tích phân thức đơn giản}
+\begin{dl}{Hướng suy nghĩ}
+Phương trình bậc hai hệ số phức: vẫn dùng \(\Delta=b^2-4ac\), nhưng phải tìm \textbf{căn bậc hai phức} \(w=u+iv\) của \(\Delta\) bằng cách giải \(u^2-v^2=\operatorname{Re}\Delta\), \(2uv=\operatorname{Im}\Delta\) (kèm \(u^2+v^2=|\Delta|\)). Phân thức: đặt dạng \(\displaystyle \frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{Cx+D}{x^2+1}\), quy đồng rồi thay giá trị đặc biệt / đồng nhất hệ số.
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Phương trình bậc hai}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\Delta=(3+4i)^2-4(-1+7i)=(9+24i-16)+4-28i=-3-4i\).
+\item Tìm \(w=u+iv\) với \(w^2=\Delta\): \(u^2-v^2=-3\), \(2uv=-4\), và \(u^2+v^2=|\Delta|=\sqrt{9+16}=5\) $\Rightarrow$ \(u^2=1\), \(v^2=4\); \(uv=-2<0\) $\Rightarrow$ \(w=1-2i\) (hoặc \(-1+2i\)).
+\item \(\displaystyle z=\dfrac{(3+4i)\pm(1-2i)}{2}\): \(\displaystyle z_1=\dfrac{4+2i}2=2+i\), \(\displaystyle z_2=\dfrac{2+6i}2=1+3i\).
+\item Thử bằng Viète: \(z_1+z_2=3+4i\) $\checkmark$, \(z_1z_2=(2+i)(1+3i)=2+6i+i-3=-1+7i\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(z\in\{2+i;\ 1+3i\}\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Phân thức đơn giản}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Trên \(\mathbb R\), \(x^2+1\) bất khả quy (mục 3.9): \(\displaystyle F=\dfrac{A}{x-1}+\dfrac{B}{(x-1)^2}+\dfrac{Cx+D}{x^2+1}\), tức \(3x^2+1=A(x-1)(x^2+1)+B(x^2+1)+(Cx+D)(x-1)^2\).
+\item \(x=1\): \(4=2B\Rightarrow B=2\). Hệ số \(x^3\): \(0=A+C\). \(x=0\): \(1=-A+B+D\Rightarrow D=A-1\).
+\item \(x=-1\): \(4=-4A+2B+4(-C+D)=-4A+4+4(A+D)\) (vì \(C=-A\)) \(=4+4D\) $\Rightarrow$ \(D=0\) $\Rightarrow$ \(A=1\), \(C=-1\).
+\item Trên \(\mathbb C\): \(x^2+1=(x-i)(x+i)\) và \(\displaystyle \dfrac{-x}{x^2+1}=\dfrac{\alpha}{x-i}+\dfrac{\beta}{x+i}\) với \(\displaystyle \alpha=\dfrac{-i}{2i}=-\dfrac12\), \(\displaystyle \beta=\dfrac{i}{-2i}=-\dfrac12\) (che thừa số rồi thay nghiệm).
+\item Thử lại tại \(x=0\): \(F(0)=1\) và \(-1+2-0=1\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) Trên \(\mathbb R\): \(\displaystyle F=\dfrac1{x-1}+\dfrac2{(x-1)^2}-\dfrac{x}{x^2+1}\). Trên \(\mathbb C\): \(\displaystyle F=\allowbreak \dfrac1{x-1}+\dfrac2{(x-1)^2}-\dfrac{1/2}{x-i}-\dfrac{1/2}{x+i}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+\(\Delta=-3-4i\) và căn bậc hai \(1-2i\) & 0,25\\
+Hai nghiệm đúng & 0,25\\
+Dạng phân tích đúng trên \(\mathbb R\) & 0,25\\
+Tìm đúng \(A,B,C,D\) & 0,5\\
+Phân tích trên \(\mathbb C\) & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 0. Kiến thức chuẩn bị):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.2 — Các phép toán, liên hợp, phép chia
+\item §3.6 — Đa thức trên trường phức (ĐL cơ bản, Viète)
+\item §3.9 — Phân thức, phân tích thành phân thức đơn giản
+\end{itemize}
+\smallskip\textbf{\color{c3}Kiến thức ngoài giáo trình:} \textbf{Định lý Viète (lớp 9):} \(\displaystyle z_1+z_2=-\frac ba\), \(\displaystyle z_1z_2=\frac ca\) — vẫn đúng trên \(\mathbb C\) (mục 3.6). \textbf{Đồng nhất hệ số:} hai đa thức bằng nhau với mọi \(x\) $\Leftrightarrow$ các hệ số tương ứng bằng nhau.
+
+\bigskip
+\end{document}

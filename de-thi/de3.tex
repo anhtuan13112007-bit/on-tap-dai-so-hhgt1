@@ -1,0 +1,390 @@
+% =========================================================
+%  ĐỀ THI THỬ — Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Web AT ĐSTT. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,beginpenalty=10000}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\sloppy
+\emergencystretch=2em
+\lhead{\small AT ĐSTT — Đề thi thử số 3}\rhead{\small Đại số và Hình học giải tích 1}
+\begin{document}
+\begin{center}
+{\small Tài liệu ôn tập cá nhân — đề luyện tập, không phải đề thi chính thức}\\[4pt]
+{\LARGE\bfseries\color{c1} AT ĐSTT — ĐỀ THI THỬ HỌC PHẦN}\\[2pt]
+{\Large\bfseries ĐẠI SỐ VÀ HÌNH HỌC GIẢI TÍCH 1}\\[6pt]
+{\Large\bfseries ĐỀ SỐ 3}\\[4pt]
+{\itshape Thời gian làm bài: 90 phút — Không sử dụng tài liệu}\\[3pt]
+{\footnotesize\itshape Nguồn: Đề tự soạn theo cấu trúc đề mẫu — nội dung trong giáo trình Tạ Lê Lợi}
+\end{center}
+\vspace{2pt}\hrule\vspace{8pt}
+\noindent\textbf{\color{c1}Câu 1} \textbf{(1,5 điểm):} Cho ma trận \(\displaystyle A=\begin{pmatrix}1&2&-1&1\\2&5&1&3\\1&3&m+1&m+1\\3&8&m+2&m^2-2m+6\end{pmatrix}\) (\(m\) là tham số thực).\par\vspace{2pt}\noindent a) Biện luận hạng của \(A\) theo \(m\).\par\vspace{2pt}\noindent b) Với \(m=2\), giải hệ phương trình \(AX=0\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 2} \textbf{(2 điểm):} Cho hệ phương trình \(\displaystyle \begin{cases}mx+y+z=1\\x+my+z=m\\x+y+mz=m^2\end{cases}\) (\(m\) là tham số).\par\vspace{2pt}\noindent a) Tìm \(m\) để hệ là hệ Cramer và giải hệ bằng công thức Cramer trong trường hợp đó.\par\vspace{2pt}\noindent b) Giải hệ khi \(m=1\) và khi \(m=-2\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 3} \textbf{(1,5 điểm):} Cho đa thức \(P(x)=x^4+ax^3+bx^2-5x+2\).\par\vspace{2pt}\noindent a) Tìm \(a,b\) để \(P(x)\) chia hết cho \((x-1)^2\). Với \(a,b\) vừa tìm, phân tích \(P(x)\) thành tích các đa thức bất khả quy trên \(\mathbb R\) và trên \(\mathbb C\).\par\vspace{2pt}\noindent b) Tìm số dư khi chia \(x^{2026}\) cho \((x-1)^2(x+1)\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 4} \textbf{(2 điểm):} Cho ánh xạ \(f:\mathbb R_3[X]\to\mathbb R_3[X]\), \(f(p)=p(X+1)-p(X)\), trong đó \(\mathbb R_3[X]\) là không gian các đa thức hệ số thực bậc \(\le3\).\par\vspace{2pt}\noindent a) Chứng minh \(f\) là ánh xạ tuyến tính. Tìm ma trận của \(f\) trong cơ sở chính tắc \(\{1,X,X^2,X^3\}\).\par\vspace{2pt}\noindent b) Tìm một cơ sở và số chiều của \(\operatorname{Ker}f\) và \(\operatorname{Im}f\).\par\vspace{2pt}\noindent c) Tìm đa thức \(p\in\mathbb R_3[X]\) thỏa \(p(0)=0\) và \(f(p)=X^2\). Từ đó suy ra công thức tính tổng \(1^2+2^2+\cdots+n^2\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 5} \textbf{(1,5 điểm):} Trong không gian \(Oxyz\) cho đường thẳng \(d:\ \dfrac{x-1}{2}=\dfrac{y+1}{1}=\dfrac{z-2}{-1}\) và mặt phẳng \((P):\ x+2y+z-4=0\).\par\vspace{2pt}\noindent a) Chứng minh \(d\) cắt \((P)\). Tìm giao điểm \(I\) và tính góc giữa \(d\) và \((P)\).\par\vspace{2pt}\noindent b) Viết phương trình hình chiếu vuông góc \(d'\) của \(d\) lên \((P)\).\par\vspace{2pt}\noindent c) Viết phương trình đường thẳng \(\Delta\) nằm trong \((P)\), đi qua \(I\) và vuông góc với \(d\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 6} \textbf{(1,5 điểm):} Trong \(\mathbb R^4\) cho các vector \(a_1=(1,1,0,1)\), \(a_2=(1,2,1,0)\), \(a_3=(2,3,1,m)\), \(a_4=(1,0,m,2)\).\par\vspace{2pt}\noindent a) Tìm \(m\) để \(\{a_1,a_2,a_3,a_4\}\) là một cơ sở của \(\mathbb R^4\).\par\vspace{2pt}\noindent b) Với \(m=1\): tìm hạng và một cơ sở của \(L(a_1,a_2,a_3,a_4)\), chỉ ra một hệ thức phụ thuộc tuyến tính giữa các vector; bổ sung cơ sở đó thành một cơ sở của \(\mathbb R^4\).
+
+\vspace{5pt}
+\vspace{6pt}\begin{center}\textbf{— HẾT —}\end{center}
+\newpage
+\begin{center}
+{\LARGE\bfseries\color{c1} LỜI GIẢI CHI TIẾT VÀ THANG ĐIỂM}\\[3pt]
+{\large\bfseries ĐỀ SỐ 3} — {\itshape Đại số và Hình học giải tích 1}
+\end{center}
+
+\section*{Câu 1 (1,5 điểm) — Biện luận hạng của ma trận theo tham số – hệ thuần nhất}
+\textbf{\color{c2}Đề bài.} Cho ma trận \(\displaystyle A=\begin{pmatrix}1&2&-1&1\\2&5&1&3\\1&3&m+1&m+1\\3&8&m+2&m^2-2m+6\end{pmatrix}\) (\(m\) là tham số thực).\par\vspace{2pt}\noindent a) Biện luận hạng của \(A\) theo \(m\).\par\vspace{2pt}\noindent b) Với \(m=2\), giải hệ phương trình \(AX=0\).
+
+\begin{meo}{Hướng suy nghĩ}
+Khử Gauss bằng các phép biến đổi \textbf{không chia cho biểu thức chứa \(m\)}, đưa \(A\) về dạng bậc thang; hạng = số dòng khác 0, phụ thuộc vào việc các biểu thức \(m-1\), \((m-1)(m-2)\) có bằng 0 hay không. Câu b dùng luôn dạng bậc thang vừa tìm.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Biện luận hạng}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Khử cột 1: \(D_2-2D_1=(0,1,3,1)\); \(D_3-D_1=(0,1,m+2,m)\); \(D_4-3D_1=(0,2,m+5,m^2-2m+3)\).
+\item Khử cột 2: \(D_3-D_2=(0,0,m-1,m-1)\); \(D_4-2D_2=(0,0,m-1,m^2-2m+1)=(0,0,m-1,(m-1)^2)\).
+\item Khử cột 3: \(D_4-D_3=\big(0,0,0,(m-1)^2-(m-1)\big)=\big(0,0,0,(m-1)(m-2)\big)\). Dạng bậc thang:\\ \(\displaystyle \begin{pmatrix}1&2&-1&1\\0&1&3&1\\0&0&m-1&m-1\\0&0&0&(m-1)(m-2)\end{pmatrix}\) {\itshape (biến đổi sơ cấp không đổi hạng — mục 2.9)}.
+\item \textbf{\(m\neq1\) và \(m\neq2\):} 4 dòng khác 0 $\Rightarrow$ \(\operatorname{rank}A=4\).
+\item \textbf{\(m=2\):} dòng 3 là \((0,0,1,1)\neq0\), dòng 4 bằng 0 $\Rightarrow$ \(\operatorname{rank}A=3\).
+\item \textbf{\(m=1\):} dòng 3 và dòng 4 đều bằng 0 $\Rightarrow$ \(\operatorname{rank}A=2\).
+\item Đối chiếu: \(\det A=(m-1)^2(m-2)\) (tích các phần tử trụ khi \(m\ne1,2\)) — bằng 0 đúng tại \(m=1\), \(m=2\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\operatorname{rank}A=4\) nếu \(m\notin\{1;2\}\); \(\operatorname{rank}A=3\) nếu \(m=2\); \(\operatorname{rank}A=2\) nếu \(m=1\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) \(m=2\): giải \(AX=0\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Hệ tương đương với dạng bậc thang: \(\displaystyle \begin{cases}x_1+2x_2-x_3+x_4=0\\x_2+3x_3+x_4=0\\x_3+x_4=0\end{cases}\) (\(\operatorname{rank}=3<4\) ẩn $\Rightarrow$ có 1 ẩn tự do — mục 3.6).
+\item Đặt \(x_4=t\): \(x_3=-t\); \(x_2=-3x_3-x_4=3t-t=2t\); \(x_1=-2x_2+x_3-x_4=-4t-t-t=-6t\).
+\item Thử lại phương trình 4 (\(m=2\): hệ số \(3,8,4,6\)): \(3(-6t)+8(2t)+4(-t)+6t=-18t+16t-4t+6t=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(X=t\,(-6;\ 2;\ -1;\ 1)\), \(t\in\mathbb R\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Khử Gauss đúng đến dạng bậc thang & 0,5\\
+Biện luận đủ 3 trường hợp & 0,5\\
+Câu b: nghiệm tổng quát đúng & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 2 (Ma trận – Phương pháp khử Gauss): §2.8 Ma trận dạng bậc thang; §2.9 Thuật toán Gauss, hạng của ma trận; §3.6 Biện luận số nghiệm theo hạng.\par
+\bigskip
+
+\section*{Câu 2 (2 điểm) — Hệ Cramer theo tham số — công thức Cramer}
+\textbf{\color{c2}Đề bài.} Cho hệ phương trình \(\displaystyle \begin{cases}mx+y+z=1\\x+my+z=m\\x+y+mz=m^2\end{cases}\) (\(m\) là tham số).\par\vspace{2pt}\noindent a) Tìm \(m\) để hệ là hệ Cramer và giải hệ bằng công thức Cramer trong trường hợp đó.\par\vspace{2pt}\noindent b) Giải hệ khi \(m=1\) và khi \(m=-2\).
+
+\begin{meo}{Hướng suy nghĩ}
+Hệ Cramer $\iff$ ma trận hệ số vuông có \(\det A\neq0\); khi đó \(x_i=\dfrac{\det A_i}{\det A}\) với \(A_i\) là \(A\) thay cột \(i\) bằng cột vế phải (mục 4.2). Định thức có \textbf{tổng mỗi dòng bằng nhau} $\Rightarrow$ cộng các cột vào cột 1 rồi đặt thừa số chung.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Điều kiện hệ Cramer và nghiệm}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(\displaystyle \det A=\begin{vmatrix}m&1&1\\1&m&1\\1&1&m\end{vmatrix}\): cộng cột 2, cột 3 vào cột 1 $\Rightarrow$ cột 1 thành \((m+2)(1,1,1)^T\) $\Rightarrow$ \(\displaystyle \det A=(m+2)\begin{vmatrix}1&1&1\\1&m&1\\1&1&m\end{vmatrix}\). Trừ dòng 1 khỏi dòng 2, dòng 3: \(\displaystyle (m+2)\begin{vmatrix}1&1&1\\0&m-1&0\\0&0&m-1\end{vmatrix}=(m+2)(m-1)^2\).
+\item Hệ Cramer \(\iff\det A\neq0\iff m\neq1\) và \(m\neq-2\).
+\item \(\displaystyle \det A_1=\begin{vmatrix}1&1&1\\m&m&1\\m^2&1&m\end{vmatrix}=1(m^2-1)-1(m^2-m^2)+1(m-m^3)=m^2-1+m-m^3=-(m-1)^2(m+1)\).
+\item \(\displaystyle \det A_2=\begin{vmatrix}m&1&1\\1&m&1\\1&m^2&m\end{vmatrix}=m(m^2-m^2)-1(m-1)+1(m^2-m)=(m-1)^2\).
+\item \(\displaystyle \det A_3=\begin{vmatrix}m&1&1\\1&m&m\\1&1&m^2\end{vmatrix}=m(m^3-m)-1(m^2-m)+1(1-m)=m^4-2m^2+1=(m-1)^2(m+1)^2\).
+\item Công thức Cramer: \(x=\dfrac{\det A_1}{\det A}=-\dfrac{m+1}{m+2}\), \(\ y=\dfrac{\det A_2}{\det A}=\dfrac{1}{m+2}\), \(\ z=\dfrac{\det A_3}{\det A}=\dfrac{(m+1)^2}{m+2}\).
+\item Thử lại phương trình 1: \(mx+y+z=\dfrac{-m(m+1)+1+(m+1)^2}{m+2}=\dfrac{m+2}{m+2}=1\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Hệ Cramer \(\iff m\notin\{1;-2\}\); nghiệm \(\left(-\dfrac{m+1}{m+2};\ \dfrac1{m+2};\ \dfrac{(m+1)^2}{m+2}\right)\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Hai giá trị đặc biệt}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \textbf{\(m=1\):} cả ba phương trình đều là \(x+y+z=1\) $\Rightarrow$ vô số nghiệm \((1-s-t;\ s;\ t)\), \(s,t\in\mathbb R\).
+\item \textbf{\(m=-2\):} hệ \(-2x+y+z=1\), \(x-2y+z=-2\), \(x+y-2z=4\). Cộng ba phương trình: \(0=3\) — vô lý $\Rightarrow$ hệ \textbf{vô nghiệm}.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(m=1\): vô số nghiệm \((1-s-t;\,s;\,t)\); \(m=-2\): vô nghiệm.
+\end{ct}
+
+\begin{bay}{cần tránh}
+Bẫy: khi \(\det A=0\) \textbf{không} được kết luận ngay “vô nghiệm” — phải xét riêng (mục 4.2 chỉ áp dụng khi \(\det A\neq0\)). Ở đây \(m=1\) cho vô số nghiệm, \(m=-2\) mới vô nghiệm.
+\end{bay}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Tính đúng \(\det A=(m+2)(m-1)^2\) & 0,5\\
+Tính đúng \(\det A_1\), \(\det A_2\), \(\det A_3\) & 0,5\\
+Nghiệm theo Cramer & 0,5\\
+Hai trường hợp \(m=1\), \(m=-2\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 5 (Định thức): §3.1 Tính định thức bằng biến đổi sơ cấp; §4.2 Công thức Cramer, đa thức nội suy.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Phân tích đa thức (lớp 8):} \(m^3-m^2-m+1=m^2(m-1)-(m-1)=(m-1)^2(m+1)\); \(m^4-2m^2+1=(m^2-1)^2\).\par
+\bigskip
+
+\section*{Câu 3 (1,5 điểm) — Đa thức: Horner, nghiệm bội, phân tích trên $\mathbb R$ và $\mathbb C$, số dư}
+\textbf{\color{c2}Đề bài.} Cho đa thức \(P(x)=x^4+ax^3+bx^2-5x+2\).\par\vspace{2pt}\noindent a) Tìm \(a,b\) để \(P(x)\) chia hết cho \((x-1)^2\). Với \(a,b\) vừa tìm, phân tích \(P(x)\) thành tích các đa thức bất khả quy trên \(\mathbb R\) và trên \(\mathbb C\).\par\vspace{2pt}\noindent b) Tìm số dư khi chia \(x^{2026}\) cho \((x-1)^2(x+1)\).
+
+\begin{meo}{Hướng suy nghĩ}
+\(P\) chia hết cho \((x-1)^2\) $\iff$ \(1\) là nghiệm bội \(\ge2\) $\iff$ chia \(P\) cho \(x-1\) \textbf{hai lần liên tiếp bằng sơ đồ Horner} đều dư 0 (hoặc \(P(1)=P'(1)=0\)). Câu b: số dư có bậc \(<3\): \(r=\alpha x^2+\beta x+\gamma\); thay các nghiệm của số chia (\(x=1\) bội 2 $\Rightarrow$ dùng thêm đạo hàm, \(x=-1\)).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Tìm \(a,b\) và phân tích}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Horner chia \(P\) cho \(x-1\) (hệ số \(1,\ a,\ b,\ -5,\ 2\)): \(b_0=1\); \(b_1=a+1\); \(b_2=b+a+1\); \(b_3=-5+a+b+1=a+b-4\); số dư \(r_1=2+a+b-4=a+b-2\).
+\item Thương \(Q_1=x^3+(a+1)x^2+(a+b+1)x+(a+b-4)\). Horner lần hai: \(Q_1(1)=1+(a+1)+(a+b+1)+(a+b-4)=3a+2b-1\).
+\item \((x-1)^2\mid P\iff r_1=0\) và \(Q_1(1)=0\) {\itshape (mục 3.5: \(x-1\mid P\) $\iff$ \(P(1)=0\) — định lý Bézout)} \(\displaystyle \iff\begin{cases}a+b=2\\3a+2b=1\end{cases}\iff a=-3,\ b=5\).
+\item Khi đó \(Q_1=x^3-2x^2+3x-2\); chia tiếp cho \(x-1\) (Horner: \(1,\ -1,\ 2\), dư 0) $\Rightarrow$ \(P=(x-1)^2(x^2-x+2)\).
+\item \(x^2-x+2\) có \(\Delta=1-8=-7<0\) $\Rightarrow$ bất khả quy trên \(\mathbb R\) (mục 3.7); trên \(\mathbb C\) có hai nghiệm \(\dfrac{1\pm i\sqrt7}{2}\) (mục 3.6).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(a=-3\), \(b=5\). Trên \(\mathbb R\): \(P=(x-1)^2(x^2-x+2)\); trên \(\mathbb C\): \(P=(x-1)^2\Big(x-\dfrac{1+i\sqrt7}2\Big)\Big(x-\dfrac{1-i\sqrt7}2\Big)\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Số dư của \(x^{2026}\) khi chia cho \((x-1)^2(x+1)\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Số chia bậc 3 $\Rightarrow$ số dư bậc \(\le2\) (mục 3.3): \(x^{2026}=(x-1)^2(x+1)Q(x)+\alpha x^2+\beta x+\gamma\).
+\item Thay \(x=1\): \(\alpha+\beta+\gamma=1\). Thay \(x=-1\): \(\alpha-\beta+\gamma=1\).
+\item Đạo hàm hai vế: \(2026x^{2025}=\big[(x-1)^2(x+1)Q\big]'+2\alpha x+\beta\); số hạng đầu vẫn chứa thừa số \(x-1\) nên bằng 0 tại \(x=1\) $\Rightarrow$ \(2\alpha+\beta=2026\).
+\item Trừ hai phương trình đầu: \(2\beta=0\Rightarrow\beta=0\) $\Rightarrow$ \(\alpha=1013\), \(\gamma=1-1013=-1012\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) Số dư là \(1013x^2-1012\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Horner hai lần / lập hệ điều kiện & 0,25\\
+\(a=-3\), \(b=5\) & 0,25\\
+Phân tích trên \(\mathbb R\) và \(\mathbb C\) & 0,5\\
+Số dư \(1013x^2-1012\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 0 (Kiến thức chuẩn bị): §3.3 Phép chia Euclid; §3.5 Nghiệm, Horner, định lý Bézout, nghiệm bội; §3.6 Đa thức trên trường phức (ĐL cơ bản, Viète); §3.7 Đa thức trên trường thực.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Đạo hàm (lớp 11):} \((x^n)'=nx^{n-1}\); \((uv)'=u'v+uv'\), nên \(\big[(x-1)^2G(x)\big]'=(x-1)\big[2G+(x-1)G'\big]\) vẫn có nghiệm \(x=1\). \textbf{Tam thức bậc hai (lớp 10):} \(\Delta<0\) $\Rightarrow$ vô nghiệm thực, nghiệm phức \(\frac{-b\pm i\sqrt{-\Delta}}{2a}\).\par
+\bigskip
+
+\section*{Câu 4 (2 điểm) — Ánh xạ tuyến tính trên không gian đa thức: ma trận, Ker, Im}
+\textbf{\color{c2}Đề bài.} Cho ánh xạ \(f:\mathbb R_3[X]\to\mathbb R_3[X]\), \(f(p)=p(X+1)-p(X)\), trong đó \(\mathbb R_3[X]\) là không gian các đa thức hệ số thực bậc \(\le3\).\par\vspace{2pt}\noindent a) Chứng minh \(f\) là ánh xạ tuyến tính. Tìm ma trận của \(f\) trong cơ sở chính tắc \(\{1,X,X^2,X^3\}\).\par\vspace{2pt}\noindent b) Tìm một cơ sở và số chiều của \(\operatorname{Ker}f\) và \(\operatorname{Im}f\).\par\vspace{2pt}\noindent c) Tìm đa thức \(p\in\mathbb R_3[X]\) thỏa \(p(0)=0\) và \(f(p)=X^2\). Từ đó suy ra công thức tính tổng \(1^2+2^2+\cdots+n^2\).
+
+\begin{meo}{Hướng suy nghĩ}
+Ma trận: tính ảnh của từng vector cơ sở rồi viết \textbf{hệ số} của ảnh thành \textbf{cột}. Ker: các cột cho biết \(f(a_0+a_1X+a_2X^2+a_3X^3)\); Im: sinh bởi ảnh các vector cơ sở. Câu c: đặt \(p=aX^3+bX^2+cX\), đồng nhất hệ số; rồi cộng các đẳng thức \(p(k+1)-p(k)=k^2\) (tổng “xếp ống lồng”).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Tuyến tính và ma trận}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Với \(p,q\in\mathbb R_3[X]\), \(\alpha,\beta\in\mathbb R\): \(f(\alpha p+\beta q)=(\alpha p+\beta q)(X+1)-(\alpha p+\beta q)(X)=\alpha\big[p(X+1)-p(X)\big]+\beta\big[q(X+1)-q(X)\big]=\alpha f(p)+\beta f(q)\). Ngoài ra \(\deg f(p)\le3\) nên \(f\) đi vào \(\mathbb R_3[X]\) $\Rightarrow$ \(f\) tuyến tính (mục 1.1).
+\item \(f(1)=1-1=0\); \(f(X)=(X+1)-X=1\); \(f(X^2)=(X+1)^2-X^2=2X+1\); \(f(X^3)=(X+1)^3-X^3=3X^2+3X+1\).
+\item Viết tọa độ theo \(\{1,X,X^2,X^3\}\) thành cột (mục 2.2): \(\displaystyle M=\begin{pmatrix}0&1&1&1\\0&0&2&3\\0&0&0&3\\0&0&0&0\end{pmatrix}\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\displaystyle M=\begin{pmatrix}0&1&1&1\\0&0&2&3\\0&0&0&3\\0&0&0&0\end{pmatrix}\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) \(\operatorname{Ker}f\), \(\operatorname{Im}f\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(p=a_0+a_1X+a_2X^2+a_3X^3\in\operatorname{Ker}f\iff M(a_0,a_1,a_2,a_3)^T=0\iff a_1+a_2+a_3=0,\ 2a_2+3a_3=0,\ 3a_3=0\iff a_1=a_2=a_3=0\).
+\item \(\operatorname{Ker}f=\{a_0\}\) = các đa thức hằng \(=L(1)\), \(\dim\operatorname{Ker}f=1\).
+\item \(\operatorname{Im}f=L\big(f(1),f(X),f(X^2),f(X^3)\big)=L\big(1,\ 2X+1,\ 3X^2+3X+1\big)\). Ba đa thức có bậc \(0,1,2\) khác nhau $\Rightarrow$ ĐLTT $\Rightarrow$ là cơ sở; \(\dim\operatorname{Im}f=3\) và \(\operatorname{Im}f=\mathbb R_2[X]\).
+\item Kiểm tra định lý số chiều (mục 1.3): \(1+3=4=\dim\mathbb R_3[X]\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\operatorname{Ker}f=L(1)\), \(\dim=1\); \(\operatorname{Im}f=\mathbb R_2[X]\) với cơ sở \(\{1,\,2X+1,\,3X^2+3X+1\}\) (hoặc \(\{1,X,X^2\}\)), \(\dim=3\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}c) Giải \(f(p)=X^2\) và tính tổng bình phương}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(p(0)=0\) $\Rightarrow$ \(p=aX^3+bX^2+cX\). Theo câu a: \(f(p)=a(3X^2+3X+1)+b(2X+1)+c=3aX^2+(3a+2b)X+(a+b+c)\).
+\item Đồng nhất với \(X^2\): \(3a=1\), \(3a+2b=0\), \(a+b+c=0\) $\Rightarrow$ \(a=\frac13\), \(b=-\frac12\), \(c=\frac16\).
+\item \(p=\dfrac{X^3}3-\dfrac{X^2}2+\dfrac X6=\dfrac{X(X-1)(2X-1)}{6}\) (nghiệm duy nhất vì \(\operatorname{Ker}f\) chỉ gồm hằng số và ta đã ép \(p(0)=0\)).
+\item Với mỗi số nguyên \(k\): \(k^2=f(p)(k)=p(k+1)-p(k)\). Cộng từ \(k=1\) đến \(n\), các số hạng triệt tiêu xen kẽ: \(1^2+2^2+\cdots+n^2=p(n+1)-p(1)=\dfrac{(n+1)n(2n+1)}6-0\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(p=\dfrac{X(X-1)(2X-1)}6\); \(\ 1^2+2^2+\cdots+n^2=\dfrac{n(n+1)(2n+1)}6\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Chứng minh tuyến tính & 0,25\\
+Ma trận đúng & 0,5\\
+Ker f đúng & 0,25\\
+Im f đúng & 0,25\\
+Tìm đúng \(p\) & 0,5\\
+Suy ra công thức tổng & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 4 (Ánh xạ tuyến tính): §1.1 Định nghĩa ánh xạ tuyến tính, tính chất; §1.3 Im – Ker – hạng, định lý số chiều; §2.2 Ma trận biểu diễn ánh xạ tuyến tính.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Hằng đẳng thức (lớp 8):} \((X+1)^2=X^2+2X+1\), \((X+1)^3=X^3+3X^2+3X+1\). \textbf{Tổng xếp ống lồng:} \(\sum_{k=1}^n\big(u_{k+1}-u_k\big)=u_{n+1}-u_1\).\par
+\bigskip
+
+\section*{Câu 5 (1,5 điểm) — Đường thẳng và mặt phẳng: giao điểm, góc, hình chiếu}
+\textbf{\color{c2}Đề bài.} Trong không gian \(Oxyz\) cho đường thẳng \(d:\ \dfrac{x-1}{2}=\dfrac{y+1}{1}=\dfrac{z-2}{-1}\) và mặt phẳng \((P):\ x+2y+z-4=0\).\par\vspace{2pt}\noindent a) Chứng minh \(d\) cắt \((P)\). Tìm giao điểm \(I\) và tính góc giữa \(d\) và \((P)\).\par\vspace{2pt}\noindent b) Viết phương trình hình chiếu vuông góc \(d'\) của \(d\) lên \((P)\).\par\vspace{2pt}\noindent c) Viết phương trình đường thẳng \(\Delta\) nằm trong \((P)\), đi qua \(I\) và vuông góc với \(d\).
+
+\begin{meo}{Hướng suy nghĩ}
+\(d\) cắt \((P)\) $\iff$ \(\vec u\cdot\vec n\neq0\). Góc giữa đường và mặt: \(\sin\varphi=\dfrac{|\vec u\cdot\vec n|}{\|\vec u\|\|\vec n\|}\). Hình chiếu \(d'\) = giao tuyến của \((P)\) với mặt phẳng \((Q)\) chứa \(d\) và vuông góc \((P)\) (pháp tuyến \([\vec u,\vec n]\)). \(\Delta\) vuông góc cả \(\vec u\) và \(\vec n\) $\Rightarrow$ chỉ phương \([\vec u,\vec n]\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Giao điểm và góc}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(d\) qua \(A(1;-1;2)\), chỉ phương \(\vec u=(2;1;-1)\); \((P)\) có pháp tuyến \(\vec n=(1;2;1)\). \(\vec u\cdot\vec n=2+2-1=3\neq0\) $\Rightarrow$ \(d\) không song song và không nằm trong \((P)\) $\Rightarrow$ \(d\) cắt \((P)\).
+\item Thế \(x=1+2t\), \(y=-1+t\), \(z=2-t\) vào \((P)\): \((1+2t)+2(-1+t)+(2-t)-4=3t-3=0\Rightarrow t=1\) $\Rightarrow$ \(I(3;0;1)\).
+\item \(\sin\varphi=\dfrac{|\vec u\cdot\vec n|}{\|\vec u\|\,\|\vec n\|}=\dfrac{3}{\sqrt6\cdot\sqrt6}=\dfrac12\) $\Rightarrow$ \(\varphi=30^\circ\) {\itshape (góc giữa đường và mặt phụ với góc giữa \(\vec u\) và \(\vec n\), nên dùng sin)}.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(I(3;0;1)\); góc \((d,(P))=30^\circ\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Hình chiếu \(d'\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(\displaystyle [\vec u,\vec n]=\left(\begin{vmatrix}1&-1\\2&1\end{vmatrix};\begin{vmatrix}-1&2\\1&1\end{vmatrix};\begin{vmatrix}2&1\\1&2\end{vmatrix}\right)=(3;-3;3)\), chọn \(\vec n_Q=(1;-1;1)\).
+\item Mặt phẳng \((Q)\) chứa \(d\), vuông góc \((P)\): qua \(A(1;-1;2)\), pháp tuyến \(\vec n_Q\): \((x-1)-(y+1)+(z-2)=0\iff x-y+z-4=0\).
+\item \(d'=(P)\cap(Q)\): chỉ phương \(\displaystyle [\vec n,\vec n_Q]=\left(\begin{vmatrix}2&1\\-1&1\end{vmatrix};\begin{vmatrix}1&1\\1&1\end{vmatrix};\begin{vmatrix}1&2\\1&-1\end{vmatrix}\right)=(3;0;-3)\parallel(1;0;-1)\), đi qua \(I(3;0;1)\) (vì \(I\in d\subset(Q)\) và \(I\in(P)\)).
+\item Kiểm tra bằng cách khác: hình chiếu của \(A\) lên \((P)\) là \(H\big(\frac32;0;\frac52\big)\) và \(H\) nằm trên \(d'\) (ứng với \(t=-\frac32\)) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\displaystyle d':\ \begin{cases}x=3+t\\y=0\\z=1-t\end{cases}\)
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}c) Đường thẳng \(\Delta\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(\Delta\subset(P)\) $\Rightarrow$ chỉ phương vuông góc \(\vec n\); \(\Delta\perp d\) $\Rightarrow$ chỉ phương vuông góc \(\vec u\) $\Rightarrow$ chọn \([\vec u,\vec n]\parallel(1;-1;1)\).
+\item \(\Delta\) qua \(I(3;0;1)\). Kiểm tra \(\Delta\subset(P)\): \((3+t)+2(-t)+(1+t)-4=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(\Delta:\ \dfrac{x-3}{1}=\dfrac{y}{-1}=\dfrac{z-1}{1}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Chứng minh cắt, tìm \(I\) & 0,25\\
+Góc \(30^\circ\) & 0,25\\
+Mặt phẳng \((Q)\) & 0,25\\
+Phương trình \(d'\) & 0,5\\
+Phương trình \(\Delta\) & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 1 (Không gian vector hình học): §3.5 Tích vô hướng; §3.6 Tích hữu hướng (tích vector); §4.1 Phương trình đường thẳng; §4.2 Phương trình mặt phẳng; §4.3 Một số bài toán: vị trí, góc, khoảng cách, vuông góc chung.\par
+\bigskip
+
+\section*{Câu 6 (1,5 điểm) — Hệ vector chứa tham số: độc lập tuyến tính, hạng, bổ sung thành cơ sở}
+\textbf{\color{c2}Đề bài.} Trong \(\mathbb R^4\) cho các vector \(a_1=(1,1,0,1)\), \(a_2=(1,2,1,0)\), \(a_3=(2,3,1,m)\), \(a_4=(1,0,m,2)\).\par\vspace{2pt}\noindent a) Tìm \(m\) để \(\{a_1,a_2,a_3,a_4\}\) là một cơ sở của \(\mathbb R^4\).\par\vspace{2pt}\noindent b) Với \(m=1\): tìm hạng và một cơ sở của \(L(a_1,a_2,a_3,a_4)\), chỉ ra một hệ thức phụ thuộc tuyến tính giữa các vector; bổ sung cơ sở đó thành một cơ sở của \(\mathbb R^4\).
+
+\begin{meo}{Hướng suy nghĩ}
+4 vector trong \(\mathbb R^4\) là cơ sở $\iff$ ĐLTT $\iff$ hạng bằng 4. Khử Gauss các dòng, \textbf{ghi lại phép biến đổi} để đọc ra hệ thức phụ thuộc khi một dòng bị triệt tiêu. Bổ sung thành cơ sở: thêm các vector chính tắc \(e_j\) ở những cột không có phần tử trụ.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Điều kiện là cơ sở}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Xếp thành dòng: \(D_2-D_1=a_2-a_1=(0,1,1,-1)\); \(D_3-2D_1=a_3-2a_1=(0,1,1,m-2)\); \(D_4-D_1=a_4-a_1=(0,-1,m,1)\).
+\item Khử cột 2: \((a_3-2a_1)-(a_2-a_1)=a_3-a_1-a_2=(0,0,0,m-1)\); \((a_4-a_1)+(a_2-a_1)=a_4+a_2-2a_1=(0,0,m+1,0)\).
+\item Dạng bậc thang (đổi chỗ hai dòng cuối): \(\displaystyle \begin{pmatrix}1&1&0&1\\0&1&1&-1\\0&0&m+1&0\\0&0&0&m-1\end{pmatrix}\) $\Rightarrow$ \(\det(a_1,a_2,a_3,a_4)=-(m+1)(m-1)\).
+\item Là cơ sở \(\iff\) hạng bằng 4 \(\iff(m+1)(m-1)\neq0\iff m\neq\pm1\) {\itshape (Mệnh đề 2.4: 4 vector ĐLTT trong không gian 4 chiều là cơ sở)}.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(m\neq1\) và \(m\neq-1\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Trường hợp \(m=1\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Với \(m=1\): dòng \(a_3-a_1-a_2=(0,0,0,0)\) $\Rightarrow$ hệ thức phụ thuộc \(a_3=a_1+a_2\) (thử: \((1,1,0,1)+(1,2,1,0)=(2,3,1,1)\) $\checkmark$).
+\item Các dòng còn lại \((1,1,0,1)\), \((0,1,1,-1)\), \((0,0,2,0)\) khác 0, dạng bậc thang $\Rightarrow$ hạng bằng 3; một cơ sở của \(L(a_1,a_2,a_3,a_4)\) là \(\{a_1,a_2,a_4\}\) (ba dòng trên là tổ hợp của đúng \(a_1,a_2,a_4\)).
+\item Các phần tử trụ nằm ở cột 1, 2, 3 $\Rightarrow$ thêm \(e_4=(0,0,0,1)\) (trụ ở cột 4): 4 dòng \((1,1,0,1),(0,1,1,-1),(0,0,2,0),(0,0,0,1)\) có dạng bậc thang $\Rightarrow$ ĐLTT $\Rightarrow$ \(\{a_1,a_2,a_4,e_4\}\) là cơ sở của \(\mathbb R^4\) (định thức bằng \(2\neq0\)).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) Hạng 3; cơ sở \(\{a_1,a_2,a_4\}\); hệ thức \(a_3=a_1+a_2\); bổ sung \(e_4=(0,0,0,1)\) được cơ sở \(\{a_1,a_2,a_4,e_4\}\).
+\end{ct}
+
+\begin{meo}{ghi chú}
+Với \(m=-1\): dòng \(a_4+a_2-2a_1=0\) $\Rightarrow$ hệ thức \(a_4=2a_1-a_2\) — cách đọc hệ thức từ phép biến đổi giống hệt.
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Khử Gauss đúng, điều kiện \(m\ne\pm1\) & 0,5\\
+Hạng 3, cơ sở và hệ thức khi \(m=1\) & 0,5\\
+Bổ sung thành cơ sở có giải thích & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 3 (Không gian vector): §2.2 Độc lập – phụ thuộc tuyến tính, cơ sở; §2.4 Mệnh đề về hệ vector trong không gian n chiều; §2.6 Hạng của hệ vector; §3.2 Phần bù đại số, số đối chiều, công thức số chiều.\par
+\bigskip
+
+\end{document}

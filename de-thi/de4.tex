@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\lhead{\small AT ĐSTT — Đề thi thử số 4}\rhead{\small Đại số và Hình học giải tích 1}\cfoot{\thepage}
+
+\begin{document}
+\vspace*{-10pt}
+\begin{center}
+{\small Tài liệu ôn tập cá nhân — đề luyện tập, không phải đề thi chính thức}\\[4pt]
+{\Large\bfseries\color{c1} AT ĐSTT — ĐỀ THI THỬ HỌC PHẦN\\ ĐẠI SỐ VÀ HÌNH HỌC GIẢI TÍCH 1}\\[6pt]
+{\LARGE\bfseries ĐỀ SỐ 4}\\[4pt]
+{\normalsize Thời gian làm bài: 90 phút — Không sử dụng tài liệu}\\[2pt]
+{\small\itshape Đề tự soạn theo cấu trúc đề mẫu — nội dung trong giáo trình Tạ Lê Lợi}
+\end{center}
+\vspace{2pt}\hrule\vspace{4pt}
+\textbf{Câu 1 (1,5 điểm):} Trong \(\mathbb R^3\) cho hai hệ vector \(\mathcal B=\{u_1=(1,1,0),\ u_2=(0,1,1),\ u_3=(1,1,1)\}\) và \(\mathcal B'=\{v_1=(1,1,2),\ v_2=(1,2,1),\ v_3=(1,2,2)\}\).\par\noindent a) Chứng minh \(\mathcal B\) và \(\mathcal B'\) đều là cơ sở của \(\mathbb R^3\). Tìm ma trận chuyển \(T\) từ cơ sở \(\mathcal B\) sang cơ sở \(\mathcal B'\).\par\noindent b) Vector \(x\) có tọa độ trong cơ sở \(\mathcal B\) là \((1;\,2;\,-1)\). Tìm \(x\) và tọa độ của \(x\) trong cơ sở \(\mathcal B'\).
+\smallskip
+
+\textbf{Câu 2 (1,5 điểm):} Cho \(f:\mathbb R^3\to\mathbb R^3\) là ánh xạ tuyến tính thỏa \(f(1,1,0)=(3,1,3)\), \(f(0,1,1)=(2,2,3)\), \(f(1,0,1)=(1,1,2)\).\par\noindent a) Tìm biểu thức \(f(x,y,z)\) và ma trận của \(f\) trong cơ sở chính tắc.\par\noindent b) Chứng minh \(f\) là một đẳng cấu tuyến tính và tìm \(f^{-1}(x,y,z)\).
+\smallskip
+
+\textbf{Câu 3 (2 điểm):} Cho ma trận \(\displaystyle A=\begin{pmatrix}1&0&m\\2&1&0\\0&m&1\end{pmatrix}\), \(m\in\mathbb R\).\par\noindent a) Tính \(\det A\). Chứng minh \(A\) khả nghịch với mọi \(m\).\par\noindent b) Tìm \(A^{-1}\) bằng phương pháp ma trận phụ hợp.\par\noindent c) Tính \(\det(\operatorname{adj}A)\) và \(\det\big(2A^{-1}\,{}^tA\big)\). Tìm tất cả \(m\) để mọi phần tử của \(A^{-1}\) đều là số nguyên.
+\smallskip
+
+\textbf{Câu 4 (1,5 điểm):} Trên tập \(G=\mathbb R\setminus\{-1\}\) xét phép toán \(a*b=a+b+ab\).\par\noindent a) Chứng minh \((G,*)\) là một nhóm giao hoán.\par\noindent b) Giải phương trình \(2*x*5=71\) trong \(G\).\par\noindent c) Với \(x\in G\) và \(n\) nguyên dương, tính \(\displaystyle x^{(n)}=\underbrace{x*x*\cdots*x}_{n\ \text{lần}}\).
+\smallskip
+
+\textbf{Câu 5 (2 điểm):} Cho ma trận \(\displaystyle A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}\).\par\noindent a) Tính \(A^n\) với \(n\) nguyên dương.\par\noindent b) Chứng minh \(A^3-6A^2+12A-8I=0\). Từ đó suy ra \(A\) khả nghịch và tìm \(A^{-1}\).
+\smallskip
+
+\textbf{Câu 6 (1,5 điểm):} Trong không gian \(Oxyz\) cho điểm \(A(5;-2;1)\) và đường thẳng \(\displaystyle d:\ \begin{cases}x=1+2t\\y=-1+t\\z=2t\end{cases}\).\par\noindent a) Tính khoảng cách từ \(A\) đến \(d\). Tìm tọa độ hình chiếu vuông góc \(H\) của \(A\) trên \(d\) và điểm \(A'\) đối xứng với \(A\) qua \(d\).\par\noindent b) Viết phương trình đường thẳng \(\Delta\) đi qua \(A\), vuông góc và cắt \(d\); viết phương trình mặt phẳng \((\alpha)\) chứa \(A\) và \(d\).
+\smallskip
+
+\vfill\begin{center}\textbf{— HẾT —}\end{center}
+\newpage
+
+\begin{center}
+{\Large\bfseries\color{c1} LỜI GIẢI CHI TIẾT VÀ THANG ĐIỂM}\\[2pt]
+{\large\bfseries ĐỀ SỐ 4}
+\end{center}
+\begin{center}\small\begin{tabular}{@{}cccp{11cm}@{}}\toprule \textbf{Câu} & \textbf{Chương} & \textbf{Điểm} & \textbf{Nội dung}\\\midrule
+1 & 3 & 1,5 & Ma trận chuyển cơ sở – công thức đổi tọa độ\\
+2 & 4 & 1,5 & Ánh xạ tuyến tính xác định bởi giá trị trên cơ sở – đẳng cấu, ánh xạ ngược\\
+3 & 5 & 2 & Ma trận phụ hợp và ma trận ngược có tham số\\
+4 & 0 & 1,5 & Nhóm: kiểm tra tiên đề, phương trình trong nhóm, lũy thừa\\
+5 & 2 & 2 & Lũy thừa ma trận – đa thức triệt tiêu và ma trận ngược\\
+6 & 1 & 1,5 & Điểm và đường thẳng: khoảng cách, hình chiếu, đối xứng, mặt phẳng chứa\\
+\bottomrule\end{tabular}\end{center}
+
+\section*{Câu 1 (1,5 điểm) — Ma trận chuyển cơ sở – công thức đổi tọa độ}
+\begin{dl}{Hướng suy nghĩ}
+Ma trận chuyển \(T\) từ \(\mathcal B\) sang \(\mathcal B'\) có \textbf{cột \(j\) = tọa độ của \(v_j\) trong \(\mathcal B\)}; tìm cả ba cột cùng lúc bằng Gauss–Jordan \((u_1\,u_2\,u_3\mid v_1\,v_2\,v_3)\to(I\mid T)\) (các vector viết thành cột). Công thức đổi tọa độ: \([x]_{\mathcal B}=T\,[x]_{\mathcal B'}\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Cơ sở và ma trận chuyển}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \[\det(u_1,u_2,u_3)=\begin{vmatrix}1&0&1\\1&1&1\\0&1&1\end{vmatrix}=1(1-1)-0+1(1-0)=1\neq0;\] \[\ \det(v_1,v_2,v_3)=\begin{vmatrix}1&1&1\\1&2&2\\2&1&2\end{vmatrix}=1(4-2)-1(2-4)+1(1-4)=1\neq0\] $\Rightarrow$ mỗi hệ gồm 3 vector ĐLTT trong \(\mathbb R^3\) $\Rightarrow$ là cơ sở (Mệnh đề 2.4).
+\item Lập \(\displaystyle \left(\begin{array}{ccc|ccc}1&0&1&1&1&1\\1&1&1&1&2&2\\0&1&1&2&1&2\end{array}\right)\) (cột = các vector \(u_j\) rồi \(v_j\)).
+\item \(D_2-D_1\): \((0\ 1\ 0\mid0\ 1\ 1)\). Rồi \(D_3-D_2\): \((0\ 0\ 1\mid2\ 0\ 1)\). Rồi \(D_1-D_3\): \((1\ 0\ 0\mid-1\ 1\ 0)\).
+\item Vế trái là \(I_3\) $\Rightarrow$ vế phải là \(T\). Kiểm tra cột 1: \(-u_1+0u_2+2u_3=(-1+2,\,-1+2,\,0+2)=(1,1,2)=v_1\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\displaystyle T=\begin{pmatrix}-1&1&0\\0&1&1\\2&0&1\end{pmatrix}\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Tìm \(x\) và \([x]_{\mathcal B'}\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(x=1\cdot u_1+2u_2-u_3=(1+0-1,\ 1+2-1,\ 0+2-1)=(0,2,1)\).
+\item \([x]_{\mathcal B}=T[x]_{\mathcal B'}\) $\Rightarrow$ giải \(T\,y=(1,2,-1)^T\): \(-y_1+y_2=1\); \(y_2+y_3=2\); \(2y_1+y_3=-1\).
+\item Từ phương trình 1: \(y_2=1+y_1\); phương trình 2: \(y_3=2-y_2=1-y_1\); phương trình 3: \(2y_1+1-y_1=-1\Rightarrow y_1=-2\), \(y_2=-1\), \(y_3=3\).
+\item (Tương đương \([x]_{\mathcal B'}=T^{-1}[x]_{\mathcal B}\) với \(\displaystyle T^{-1}=\begin{pmatrix}1&-1&1\\2&-1&1\\-2&2&-1\end{pmatrix}\).) Thử: \(-2v_1-v_2+3v_3=(-2-1+3,\,-2-2+6,\,-4-1+6)=(0,2,1)\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(x=(0,2,1)\); \([x]_{\mathcal B'}=(-2;\,-1;\,3)\).
+\end{ct}
+\begin{bay}{hay gặp}
+Đừng nhầm chiều. \(T\) đổi tọa độ \textbf{mới $\to$ cũ}: \([x]_{\mathcal B}=T[x]_{\mathcal B'}\). Muốn tọa độ trong cơ sở mới phải dùng \(T^{-1}\) (hoặc giải hệ).
+\end{bay}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Chứng minh hai hệ là cơ sở & 0,25\\
+Tìm đúng \(T\) & 0,5\\
+Tìm \(x\) & 0,25\\
+Tìm đúng \([x]_{\mathcal B'}\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 3. Không gian vector):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.4 — Mệnh đề về hệ vector trong không gian n chiều
+\item §2.5 — Tọa độ theo một cơ sở
+\end{itemize}
+
+\bigskip
+\section*{Câu 2 (1,5 điểm) — Ánh xạ tuyến tính xác định bởi giá trị trên cơ sở – đẳng cấu, ánh xạ ngược}
+\begin{dl}{Hướng suy nghĩ}
+\(\{(1,1,0),(0,1,1),(1,0,1)\}\) là một cơ sở nên \(f\) được xác định duy nhất (mục 2.1). Viết \((x,y,z)=\alpha u_1+\beta u_2+\gamma u_3\), khi đó \(f(x,y,z)=\alpha f(u_1)+\beta f(u_2)+\gamma f(u_3)\). \(f\) đẳng cấu $\Leftrightarrow$ ma trận vuông khả nghịch $\Leftrightarrow$ \(\det\neq0\); ma trận của \(f^{-1}\) là \(A^{-1}\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Biểu thức của \(f\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Đặt \(u_1=(1,1,0)\), \(u_2=(0,1,1)\), \(u_3=(1,0,1)\); \(\det(u_1,u_2,u_3)=2\neq0\) $\Rightarrow$ cơ sở, nên \(f\) được xác định duy nhất (mục 2.1).
+\item Giải \((x,y,z)=\alpha u_1+\beta u_2+\gamma u_3\): \(\alpha+\gamma=x\), \(\alpha+\beta=y\), \(\beta+\gamma=z\). Cộng ba phương trình: \(\displaystyle \alpha+\beta+\gamma=\frac{x+y+z}2\) $\Rightarrow$ \(\displaystyle \alpha=\dfrac{x+y-z}2\), \(\displaystyle \beta=\dfrac{-x+y+z}2\), \(\displaystyle \gamma=\dfrac{x-y+z}2\).
+\item \(f(x,y,z)=\alpha(3,1,3)+\beta(2,2,3)+\gamma(1,1,2)\). Thành phần 1: \[3\alpha+2\beta+\gamma=\frac{3(x+y-z)+2(-x+y+z)+(x-y+z)}2=\frac{2x+4y}2=x+2y.\]
+\item Thành phần 2: \[\alpha+2\beta+\gamma=\frac{(x+y-z)+2(-x+y+z)+(x-y+z)}2=\frac{2y+2z}2=y+z.\] Thành phần 3: \(\displaystyle 3\alpha+3\beta+2\gamma=\frac{2x+4y+2z}2=x+2y+z\).
+\item Kiểm tra: \(f(1,1,0)=(3,1,3)\) $\checkmark$, \(f(0,1,1)=(2,2,3)\) $\checkmark$, \(f(1,0,1)=(1,1,2)\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(f(x,y,z)=(x+2y,\ y+z,\ x+2y+z)\); \(\displaystyle A=\begin{pmatrix}1&2&0\\0&1&1\\1&2&1\end{pmatrix}\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Đẳng cấu và ánh xạ ngược}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\det A=1(1-2)-2(0-1)+0=1\neq0\) $\Rightarrow$ \(A\) khả nghịch $\Rightarrow$ \(\operatorname{Ker}f=\{0\}\), \(f\) đơn ánh, và theo định lý số chiều \(f\) toàn ánh $\Rightarrow$ \(f\) là đẳng cấu (mục 1.5).
+\item Tìm \(A^{-1}\) (Gauss–Jordan hoặc phụ hợp): \((A\mid I)\): \(D_3-D_1\): \((0\ 0\ 1\mid-1\ 0\ 1)\); \(D_2-D_3\): \((0\ 1\ 0\mid1\ 1\ -1)\); \(D_1-2D_2\): \((1\ 0\ 0\mid-1\ -2\ 2)\) $\Rightarrow$ \(\displaystyle A^{-1}=\begin{pmatrix}-1&-2&2\\1&1&-1\\-1&0&1\end{pmatrix}\).
+\item Ma trận của \(f^{-1}\) là \(A^{-1}\) (mục 2.3) $\Rightarrow$ \(f^{-1}(x,y,z)=(-x-2y+2z,\ x+y-z,\ -x+z)\).
+\item Thử: \(f^{-1}(1,0,0)=(-1,1,-1)\) và \(f(-1,1,-1)=(-1+2,\ 1-1,\ -1+2-1)=(1,0,0)\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(f\) là đẳng cấu; \(f^{-1}(x,y,z)=(-x-2y+2z,\ x+y-z,\ -x+z)\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Biểu diễn \((x,y,z)\) theo cơ sở & 0,25\\
+Biểu thức \(f\) và ma trận đúng & 0,5\\
+Lập luận đẳng cấu & 0,25\\
+\(f^{-1}\) đúng & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 4. Ánh xạ tuyến tính):
+\begin{itemize}[nosep,leftmargin=*]
+\item §1.5 — Đẳng cấu tuyến tính
+\item §2.1 — Ánh xạ tuyến tính xác định bởi giá trị trên cơ sở
+\item §2.2 — Ma trận biểu diễn ánh xạ tuyến tính
+\item §2.3 — Quan hệ giữa ánh xạ tuyến tính và ma trận
+\end{itemize}
+
+\bigskip
+\section*{Câu 3 (2 điểm) — Ma trận phụ hợp và ma trận ngược có tham số}
+\begin{dl}{Hướng suy nghĩ}
+Khai triển theo dòng 1 (có một số 0). \(\displaystyle A^{-1}=\frac1{\det A}\operatorname{adj}A\) với \(\operatorname{adj}A\) là \textbf{chuyển vị} của bảng phần phụ đại số \(\tilde a_{ij}=(-1)^{i+j}\det A_{ij}\). Câu c dùng \(\det(AB)=\det A\det B\), \(\det(\lambda A)=\lambda^n\det A\), \(\det{}^tA=\det A\) và \(A\operatorname{adj}A=(\det A)I\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Định thức}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Khai triển dòng 1: \[\det A=1\cdot\begin{vmatrix}1&0\\m&1\end{vmatrix}-0+m\begin{vmatrix}2&1\\0&m\end{vmatrix}=1+2m^2.\]
+\item \(1+2m^2\ge1>0\) với mọi \(m\) $\Rightarrow$ \(\det A\neq0\) $\Rightarrow$ \(A\) khả nghịch (mục 4.1).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\det A=2m^2+1>0\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Ma trận phụ hợp}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Phần phụ đại số dòng 1: \(\displaystyle \tilde a_{11}=+\begin{vmatrix}1&0\\m&1\end{vmatrix}=1\); \(\displaystyle \tilde a_{12}=-\begin{vmatrix}2&0\\0&1\end{vmatrix}=-2\); \(\displaystyle \tilde a_{13}=+\begin{vmatrix}2&1\\0&m\end{vmatrix}=2m\).
+\item Dòng 2: \(\displaystyle \tilde a_{21}=-\begin{vmatrix}0&m\\m&1\end{vmatrix}=m^2\); \(\displaystyle \tilde a_{22}=+\begin{vmatrix}1&m\\0&1\end{vmatrix}=1\); \(\displaystyle \tilde a_{23}=-\begin{vmatrix}1&0\\0&m\end{vmatrix}=-m\).
+\item Dòng 3: \(\displaystyle \tilde a_{31}=+\begin{vmatrix}0&m\\1&0\end{vmatrix}=-m\); \(\displaystyle \tilde a_{32}=-\begin{vmatrix}1&m\\2&0\end{vmatrix}=2m\); \(\displaystyle \tilde a_{33}=+\begin{vmatrix}1&0\\2&1\end{vmatrix}=1\).
+\item \textbf{Chuyển vị} bảng phần phụ: \[\operatorname{adj}A=\begin{pmatrix}1&m^2&-m\\-2&1&2m\\2m&-m&1\end{pmatrix}.\]
+\item Kiểm tra: dòng 1 của \(A\) nhân cột 1 của \(\operatorname{adj}A\): \(1+0+2m^2=\det A\) $\checkmark$; dòng 2 nhân cột 1: \(2-2+0=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \[A^{-1}=\dfrac1{2m^2+1}\begin{pmatrix}1&m^2&-m\\-2&1&2m\\2m&-m&1\end{pmatrix}.\]
+\end{ct}
+\medskip\noindent\textbf{\color{c1}c) Các định thức và điều kiện nguyên}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Từ \(A\operatorname{adj}A=(\det A)I_3\): \(\det A\cdot\det(\operatorname{adj}A)=(\det A)^3\) $\Rightarrow$ \(\det(\operatorname{adj}A)=(\det A)^2=(2m^2+1)^2\) (mục 2.3).
+\item \[\det\big(2A^{-1}\,{}^tA\big)=2^3\det(A^{-1})\det({}^tA)=8\cdot\dfrac1{\det A}\cdot\det A=8\] \textit{(\(\det(\lambda B)=\lambda^3\det B\) với ma trận cấp 3; \(\det{}^tA=\det A\))}.
+\item Phần tử \((1,1)\) của \(A^{-1}\) là \(\displaystyle \dfrac1{2m^2+1}\in(0;1]\). Muốn là số nguyên thì phải bằng 1 $\Rightarrow$ \(m=0\). Ngược lại \(m=0\): \(\displaystyle A^{-1}=\begin{pmatrix}1&0&0\\-2&1&0\\0&0&1\end{pmatrix}\) — mọi phần tử nguyên $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(\det(\operatorname{adj}A)=(2m^2+1)^2\); \(\det(2A^{-1}\,{}^tA)=8\); \(m=0\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+\(\det A\) và lập luận khả nghịch & 0,25\\
+9 phần phụ đại số đúng dấu & 0,5\\
+Chuyển vị, \(A^{-1}\) đúng & 0,5\\
+\(\det(\operatorname{adj}A)\), \(\det(2A^{-1}\,{}^tA)\) & 0,5\\
+Điều kiện nguyên \(m=0\) & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 5. Định thức):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.3 — Định thức của tích, của ma trận ngược
+\item §3.2 — Khai triển theo dòng (cột)
+\item §4.1 — Công thức tính ma trận ngược
+\end{itemize}
+
+\bigskip
+\section*{Câu 4 (1,5 điểm) — Nhóm: kiểm tra tiên đề, phương trình trong nhóm, lũy thừa}
+\begin{dl}{Hướng suy nghĩ}
+Mẹo: \(a*b+1=a+b+ab+1=(a+1)(b+1)\). Nhờ đẳng thức này, mọi tiên đề (đóng, kết hợp, đơn vị, nghịch đảo) quy về tính chất của phép nhân số thực khác 0. Phương trình và lũy thừa cũng tính qua đại lượng \(a+1\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) \((G,*)\) là nhóm giao hoán}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \textbf{Đóng (phép toán hai ngôi trên \(G\), mục 1.1):} \(a,b\neq-1\) $\Rightarrow$ \(a*b+1=(a+1)(b+1)\neq0\) $\Rightarrow$ \(a*b\neq-1\), tức \(a*b\in G\).
+\item \textbf{Giao hoán:} \(a*b=a+b+ab=b+a+ba=b*a\).
+\item \textbf{Kết hợp:} \((a*b)*c+1=\big((a*b)+1\big)(c+1)=(a+1)(b+1)(c+1)\), và \(a*(b*c)+1=(a+1)\big((b*c)+1\big)=(a+1)(b+1)(c+1)\) $\Rightarrow$ \((a*b)*c=a*(b*c)\).
+\item \textbf{Phần tử trung lập:} \(a*e=a\iff e(1+a)=0\iff e=0\) (vì \(a\neq-1\)); \(0\in G\).
+\item \textbf{Phần tử đối xứng:} \(\displaystyle a*a'=\allowbreak 0\iff(a+1)(a'+1)=\allowbreak 1\iff a'=\allowbreak \dfrac1{a+1}-1=\allowbreak -\dfrac{a}{a+1}\); \(a'\neq-1\) vì \(\displaystyle \frac1{a+1}\neq0\) $\Rightarrow$ \(a'\in G\).
+\item Vậy \((G,*)\) là nhóm giao hoán (mục 1.2).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Nhóm giao hoán, đơn vị \(e=0\), nghịch đảo \(\displaystyle a'=-\dfrac a{a+1}\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Giải \(2*x*5=71\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(2*x*5+1=(2+1)(x+1)(5+1)=18(x+1)\). Phương trình \(\iff18(x+1)=72\iff x+1=4\iff x=3\in G\).
+\item Thử: \(2*3=2+3+6=11\); \(11*5=11+5+55=71\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(x=3\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}c) Tính \(x^{(n)}\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Quy nạp: \(x^{(1)}+1=x+1\); nếu \(x^{(n-1)}+1=(x+1)^{n-1}\) thì \(x^{(n)}+1=x^{(n-1)}*x+1=(x^{(n-1)}+1)(x+1)=(x+1)^n\).
+\item Vậy \(x^{(n)}=(x+1)^n-1\) (luôn khác \(-1\) vì \(x+1\neq0\)).
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(x^{(n)}=(x+1)^n-1\).
+\end{ct}
+\begin{meo}{bản chất}
+Ánh xạ \(\varphi(a)=a+1\) biến \((G,*)\) thành nhóm nhân \((\mathbb R\setminus\{0\},\cdot)\), vì \(\varphi(a*b)=\varphi(a)\varphi(b)\). Mọi phép tính trong \(G\) trở thành phép nhân thông thường.
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Đóng, giao hoán, kết hợp & 0,5\\
+Đơn vị, nghịch đảo (có kiểm tra thuộc \(G\)) & 0,25\\
+Câu b: \(x=3\) & 0,25\\
+Câu c: \((x+1)^n-1\) có chứng minh & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 0. Kiến thức chuẩn bị):
+\begin{itemize}[nosep,leftmargin=*]
+\item §1.1 — Phép toán hai ngôi
+\item §1.2 — Nhóm
+\end{itemize}
+\smallskip\textbf{\color{c3}Kiến thức ngoài giáo trình:} \textbf{Quy nạp toán học (lớp 11)} và phép biến đổi \(a+b+ab+1=(a+1)(b+1)\) (phân tích thành nhân tử, lớp 8).
+
+\bigskip
+\section*{Câu 5 (2 điểm) — Lũy thừa ma trận – đa thức triệt tiêu và ma trận ngược}
+\begin{dl}{Hướng suy nghĩ}
+Tách \(A=2I+N\) với \(N\) là ma trận “lũy linh” (\(N^3=0\)). Vì \(2I\) giao hoán với \(N\) nên được dùng \textbf{nhị thức Newton}, và chỉ còn 3 số hạng đầu. Câu b: \(A^3-6A^2+12A-8I=(A-2I)^3=N^3\). Từ một đẳng thức \(A\cdot B=cI\) (\(c\neq0\)) suy ra \(\displaystyle A^{-1}=\frac1cB\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Tính \(A^n\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(A=2I+N\) với \(\displaystyle N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\); \(\displaystyle N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}\); \(N^3=0\) (nhân trực tiếp).
+\item \((2I)N=N(2I)=2N\) $\Rightarrow$ hai ma trận giao hoán nên khai triển nhị thức Newton được: \[A^n=\sum_{k=0}^n\binom nk(2I)^{n-k}N^k\] \textit{(nếu không giao hoán thì \((X+Y)^2\neq X^2+2XY+Y^2\) — mục 2.6)}.
+\item Vì \(N^k=0\) với \(k\ge3\): \(A^n=2^nI+n2^{n-1}N+\binom n2 2^{n-2}N^2\).
+\item \(\displaystyle \binom n22^{n-2}=\frac{n(n-1)}2\cdot2^{n-2}=n(n-1)2^{n-3}\).
+\item Kiểm tra \(n=2\): công thức cho \(\displaystyle \begin{pmatrix}4&4&1\\0&4&4\\0&0&4\end{pmatrix}\), nhân trực tiếp \(A\cdot A\) cũng ra như vậy $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \[A^n=\begin{pmatrix}2^n&n2^{n-1}&n(n-1)2^{n-3}\\0&2^n&n2^{n-1}\\0&0&2^n\end{pmatrix}.\]
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Đa thức triệt tiêu và \(A^{-1}\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(A-2I=N\) $\Rightarrow$ \((A-2I)^3=N^3=0\). Khai triển (\(A\) giao hoán với \(I\)): \((A-2I)^3=A^3-3A^2(2I)+3A(2I)^2-(2I)^3=A^3-6A^2+12A-8I\) $\Rightarrow$ \(A^3-6A^2+12A-8I=0\).
+\item Chuyển vế: \(A(A^2-6A+12I)=8I\) và \((A^2-6A+12I)A=8I\) $\Rightarrow$ \(A\) khả nghịch, \(\displaystyle A^{-1}=\frac18(A^2-6A+12I)\) (mục 2.4).
+\item \(\displaystyle A^2=\begin{pmatrix}4&4&1\\0&4&4\\0&0&4\end{pmatrix}\) $\Rightarrow$ \(\displaystyle A^2-6A+12I=\begin{pmatrix}4&-2&1\\0&4&-2\\0&0&4\end{pmatrix}\).
+\item Kiểm tra dòng 1 của \(A\) nhân \(A^{-1}\): \(\displaystyle (2,1,0)\cdot\big(\frac12,0,0\big)=1\), \(\displaystyle (2,1,0)\cdot\big(-\frac14,\frac12,0\big)=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \[A^{-1}=\dfrac18\begin{pmatrix}4&-2&1\\0&4&-2\\0&0&4\end{pmatrix}=\begin{pmatrix}\frac12&-\frac14&\frac18\\0&\frac12&-\frac14\\0&0&\frac12\end{pmatrix}.\]
+\end{ct}
+\begin{meo}{thú vị}
+Thay \(n=-1\) vào công thức câu a: \(2^{-1}\), \(\displaystyle -1\cdot2^{-2}=-\frac14\), \(\displaystyle (-1)(-2)2^{-4}=\frac18\) — đúng bằng \(A^{-1}\)!
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Tách \(A=2I+N\), tính \(N^2\), \(N^3=0\) & 0,5\\
+Lập luận giao hoán, nhị thức Newton, ra \(A^n\) & 0,75\\
+Chứng minh đẳng thức & 0,25\\
+Suy ra khả nghịch và \(A^{-1}\) đúng & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 2. Ma trận – Phương pháp khử Gauss):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.3 — Nhân ma trận
+\item §2.4 — Ma trận ngược
+\item §2.6 — Lũy thừa ma trận
+\end{itemize}
+\smallskip\textbf{\color{c3}Kiến thức ngoài giáo trình:} \textbf{Nhị thức Newton (lớp 10):} \[(a+b)^n=\sum_{k=0}^n\binom nka^{n-k}b^k,\] \(\displaystyle \binom nk=\frac{n!}{k!(n-k)!}\); áp dụng được cho ma trận khi \(XY=YX\). Hằng đẳng thức \((a-b)^3=a^3-3a^2b+3ab^2-b^3\).
+
+\bigskip
+\section*{Câu 6 (1,5 điểm) — Điểm và đường thẳng: khoảng cách, hình chiếu, đối xứng, mặt phẳng chứa}
+\begin{dl}{Hướng suy nghĩ}
+Khoảng cách điểm – đường: \(\displaystyle d(A,d)=\allowbreak \dfrac{\|[\overrightarrow{M_0A},\vec u]\|}{\|\vec u\|}\) (diện tích hình bình hành chia đáy). Hình chiếu \(H=M_0+t\vec u\) với \(\overrightarrow{HA}\perp\vec u\). \(\Delta\) chính là đường \(AH\); mặt phẳng chứa \(A\) và \(d\) có pháp tuyến \([\overrightarrow{M_0A},\vec u]\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Khoảng cách, hình chiếu, đối xứng}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(d\) qua \(M_0(1;-1;0)\), chỉ phương \(\vec u=(2;1;2)\), \(\|\vec u\|=3\). \(\overrightarrow{M_0A}=(4;-1;1)\).
+\item \[[\overrightarrow{M_0A},\vec u]=\left(\begin{vmatrix}-1&1\\1&2\end{vmatrix};\begin{vmatrix}1&4\\2&2\end{vmatrix};\begin{vmatrix}4&-1\\2&1\end{vmatrix}\right)=(-3;-6;6),\] độ dài \(\sqrt{9+36+36}=9\).
+\item \(\displaystyle d(A,d)=\dfrac{9}{3}=3\) (mục 4.3).
+\item \(H=(1+2t;\,-1+t;\,2t)\), \(\overrightarrow{HA}=(4-2t;\,-1-t;\,1-2t)\). \[\overrightarrow{HA}\cdot\vec u=2(4-2t)+(-1-t)+2(1-2t)=9-9t=0\Rightarrow t=1\] $\Rightarrow$ \(H(3;0;2)\).
+\item Kiểm tra: \(AH=\sqrt{4+4+1}=3\) $\checkmark$. \(H\) là trung điểm \(AA'\) $\Rightarrow$ \(A'=2H-A=(1;2;3)\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(d(A,d)=3\); \(H(3;0;2)\); \(A'(1;2;3)\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Đường thẳng \(\Delta\) và mặt phẳng \((\alpha)\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\Delta\) đi qua \(A\) và \(H\) (vì \(AH\perp d\) và \(H\in d\)): chỉ phương \(\overrightarrow{AH}=(-2;2;1)\).
+\item \((\alpha)\) chứa \(A\) và \(d\): pháp tuyến \(\displaystyle \vec n=-\frac13[\overrightarrow{M_0A},\vec u]=(1;2;-2)\), qua \(A\): \((x-5)+2(y+2)-2(z-1)=0\iff x+2y-2z+1=0\).
+\item Kiểm tra: \(M_0\): \(1-2-0+1=0\) $\checkmark$; \(\vec n\cdot\vec u=2+2-4=0\) $\checkmark$ (nên \(d\subset(\alpha)\)).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\displaystyle \Delta:\ \dfrac{x-5}{-2}=\dfrac{y+2}{2}=\dfrac{z-1}{1}\); \(\ (\alpha):\ x+2y-2z+1=0\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Khoảng cách bằng tích hữu hướng & 0,25\\
+Hình chiếu \(H\) & 0,25\\
+Điểm đối xứng \(A'\) & 0,25\\
+Đường thẳng \(\Delta\) & 0,25\\
+Mặt phẳng \((\alpha)\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 1. Không gian vector hình học):
+\begin{itemize}[nosep,leftmargin=*]
+\item §3.5 — Tích vô hướng
+\item §3.6 — Tích hữu hướng (tích vector)
+\item §4.1 — Phương trình đường thẳng
+\item §4.2 — Phương trình mặt phẳng
+\item §4.3 — Một số bài toán: vị trí, góc, khoảng cách, vuông góc chung
+\end{itemize}
+
+\bigskip
+\end{document}

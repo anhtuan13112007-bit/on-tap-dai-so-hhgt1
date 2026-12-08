@@ -1,0 +1,364 @@
+% =========================================================
+%  ĐỀ THI THỬ — Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Web AT ĐSTT. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,beginpenalty=10000}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\sloppy
+\emergencystretch=2em
+\lhead{\small AT ĐSTT — Đề thi thử số 1}\rhead{\small Đại số và Hình học giải tích 1}
+\begin{document}
+\begin{center}
+{\small Tài liệu ôn tập cá nhân — đề luyện tập, không phải đề thi chính thức}\\[4pt]
+{\LARGE\bfseries\color{c1} AT ĐSTT — ĐỀ THI THỬ HỌC PHẦN}\\[2pt]
+{\Large\bfseries ĐẠI SỐ VÀ HÌNH HỌC GIẢI TÍCH 1}\\[6pt]
+{\Large\bfseries ĐỀ SỐ 1}\\[4pt]
+{\itshape Thời gian làm bài: 90 phút — Không sử dụng tài liệu}\\[3pt]
+{\footnotesize\itshape Nguồn: Chép nguyên văn đề mẫu của giảng viên (bản gốc ghi “ĐỀ SỐ 3”)}
+\end{center}
+\vspace{2pt}\hrule\vspace{8pt}
+\noindent\textbf{\color{c1}Câu 1} \textbf{(1,5 điểm):} Tìm các đa thức \(U,V\) sao cho \(UP+VQ=GCD(P,Q)\), trong đó: \(P=4x^4-5x^2-2x-1\) và \(Q=2x^3+x^2-3x-2\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 2} \textbf{(1,5 điểm):} Trong không gian \(Oxyz\) cho hai đường thẳng \(d_1:\ \dfrac{x-2}{1}=\dfrac{y-3}{1}=\dfrac{z-2}{2}\); \(\quad d_2:\ \dfrac{x-1}{2}=\dfrac{y-5}{-1}=\dfrac{z+3}{1}\).\par\vspace{2pt}\noindent a) Chứng minh rằng \(d_1\) và \(d_2\) chéo nhau. Tính khoảng cách giữa \(d_1\) và \(d_2\).\par\vspace{2pt}\noindent b) Lập phương trình đường vuông góc chung của \(d_1\) và \(d_2\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 3} \textbf{(2 điểm):} Giải và biện luận hệ phương trình sau (\(m\) là tham số):
+\[\begin{cases}x_1-x_2+x_3+2x_4=1\\2x_1-x_2+4x_3+3x_4=4\\x_1+x_2+6x_3+mx_4=6\\x_1+x_2+7x_3+(m^2+2m-4)x_4=m+5\end{cases}\]
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 4} \textbf{(2 điểm):} Trong \(\mathbb R^4\) cho tập: \(B=\{(1,0,1,1);\ (-1,2,3,1);\ (-1,1,3,0);\ (1,2,-1,1)\}\).\par\vspace{2pt}\noindent a) Chứng minh rằng \(B\) là cơ sở của \(\mathbb R^4\).\par\vspace{2pt}\noindent b) Tìm tọa độ của vector \(x=(3,3,1,4)\) trong cơ sở trên.
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 5} \textbf{(2 điểm):} Cho \(f:\mathbb R^4\to\mathbb R^4\) là ánh xạ tuyến tính xác định bởi:
+\[f(x_1,x_2,x_3,x_4)=(x_1+2x_2+x_3-x_4;\ x_1+x_2-x_3+2x_4;\ x_2+2x_3-3x_4;\ 3x_1+4x_2-x_3+3x_4).\]
+a) Tìm \(\operatorname{Im}f\) và \(\operatorname{Ker}f\).\par\vspace{2pt}\noindent b) Tính \(\dim\operatorname{Ker}f\), \(\dim\operatorname{Im}f\) và chứng minh rằng \(\mathbb R^4=\operatorname{Im}f\oplus\operatorname{Ker}f\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 6} \textbf{(1 điểm):} Hãy tính định thức cấp \(n\):
+\[D_n=\begin{vmatrix}x+3&3&0&\cdots&0&0\\x&x+3&3&\cdots&0&0\\0&x&x+3&\cdots&0&0\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&\cdots&x+3&3\\0&0&0&\cdots&x&x+3\end{vmatrix}_n,\quad x\in\mathbb R.\]
+
+\vspace{5pt}
+\vspace{6pt}\begin{center}\textbf{— HẾT —}\end{center}
+\newpage
+\begin{center}
+{\LARGE\bfseries\color{c1} LỜI GIẢI CHI TIẾT VÀ THANG ĐIỂM}\\[3pt]
+{\large\bfseries ĐỀ SỐ 1} — {\itshape Đại số và Hình học giải tích 1}
+\end{center}
+
+\section*{Câu 1 (1,5 điểm) — Thuật toán Euclid – đẳng thức Bézout}
+\textbf{\color{c2}Đề bài.} Tìm các đa thức \(U,V\) sao cho \(UP+VQ=GCD(P,Q)\), trong đó: \(P=4x^4-5x^2-2x-1\) và \(Q=2x^3+x^2-3x-2\).
+
+\begin{meo}{Hướng suy nghĩ}
+Đây là dạng “tìm UCLN và hệ số Bézout”. Làm \textbf{thuật toán Euclid}: chia liên tiếp, số dư cuối cùng khác 0 (chuẩn hóa hệ số cao nhất bằng 1) là \(GCD(P,Q)\). Sau đó \textbf{đi ngược} các đẳng thức chia để viết \(GCD\) dưới dạng \(UP+VQ\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}Bước 1 — Thuật toán Euclid}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \textbf{Chia \(P\) cho \(Q\).} \(4x^4:2x^3=2x\); \(2x\cdot Q=4x^4+2x^3-6x^2-4x\); lấy \(P\) trừ đi: \(-2x^3+x^2+2x-1\). Tiếp: \(-2x^3:2x^3=-1\); \(-Q=-2x^3-x^2+3x+2\); trừ tiếp: \(2x^2-x-3\) (bậc \(2<3\) nên dừng).\\ \(\Rightarrow P=(2x-1)\,Q+R_1,\quad R_1=2x^2-x-3.\)
+\item \textbf{Chia \(Q\) cho \(R_1\).} \(2x^3:2x^2=x\); \(x\cdot R_1=2x^3-x^2-3x\); \(Q-xR_1=2x^2-2\). Tiếp: \(2x^2:2x^2=1\); \((2x^2-2)-R_1=x+1\).\\ \(\Rightarrow Q=(x+1)\,R_1+R_2,\quad R_2=x+1.\)
+\item \textbf{Chia \(R_1\) cho \(R_2\).} \(2x^2-x-3=(x+1)(2x-3)\), dư \(0\) {\itshape (thử: \(x=-1\) là nghiệm của \(R_1\) vì \(2+1-3=0\))}.
+\item Số dư khác 0 cuối cùng là \(R_2=x+1\), đã có hệ số cao nhất bằng 1 $\Rightarrow$ \(GCD(P,Q)=x+1\) {\itshape (mục 3.4: UCLN là đa thức dạng chuẩn, số dư cuối khác 0 của thuật toán Euclid)}.
+\end{enumerate}
+\medskip\noindent\textbf{\color{c2}Bước 2 — Đi ngược để có đẳng thức Bézout}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Từ phép chia thứ hai: \(x+1=Q-(x+1)R_1\).
+\item Từ phép chia thứ nhất: \(R_1=P-(2x-1)Q\). Thế vào: \(x+1=Q-(x+1)\big[P-(2x-1)Q\big]=-(x+1)P+\big[1+(x+1)(2x-1)\big]Q\).
+\item Rút gọn: \(1+(x+1)(2x-1)=1+2x^2+x-1=2x^2+x\). Vậy \(\;-(x+1)\,P+(2x^2+x)\,Q=x+1\).
+\item \textbf{Thử lại:} \(P=(x+1)(4x^3-4x^2-x-1)\), \(Q=(x+1)(2x^2-x-2)\); \(-(x+1)P+x(2x+1)Q=(x+1)\big[-P+(4x^4-5x^2-2x)\big]=(x+1)\cdot1=x+1\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+\(GCD(P,Q)=x+1\); \(\;U=-x-1,\quad V=2x^2+x\).
+\end{ct}
+
+\begin{meo}{ghi chú}
+\(U,V\) không duy nhất: \(U'=U+T\dfrac{Q}{x+1}\), \(V'=V-T\dfrac{P}{x+1}\) (với \(T\) tùy ý) cũng thỏa. Đáp án trên là cặp có \(\deg U<\deg Q-\deg GCD\), \(\deg V<\deg P-\deg GCD\) — cặp “nhỏ nhất” do thuật toán Euclid sinh ra.
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Chia đúng \(P\) cho \(Q\) (thương \(2x-1\), dư \(2x^2-x-3\)) & 0,25\\
+Chia đúng \(Q\) cho \(R_1\) và \(R_1\) cho \(R_2\) & 0,25\\
+Kết luận \(GCD=x+1\) & 0,25\\
+Đi ngược, tìm được \(U=-x-1\), \(V=2x^2+x\) & 0,5\\
+Thử lại / trình bày chặt & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 0 (Kiến thức chuẩn bị): §3.3 Phép chia Euclid; §3.4 Ước chung lớn nhất, đẳng thức Bézout.\par
+\bigskip
+
+\section*{Câu 2 (1,5 điểm) — Hai đường thẳng chéo nhau – khoảng cách – đường vuông góc chung}
+\textbf{\color{c2}Đề bài.} Trong không gian \(Oxyz\) cho hai đường thẳng \(d_1:\ \dfrac{x-2}{1}=\dfrac{y-3}{1}=\dfrac{z-2}{2}\); \(\quad d_2:\ \dfrac{x-1}{2}=\dfrac{y-5}{-1}=\dfrac{z+3}{1}\).\par\vspace{2pt}\noindent a) Chứng minh rằng \(d_1\) và \(d_2\) chéo nhau. Tính khoảng cách giữa \(d_1\) và \(d_2\).\par\vspace{2pt}\noindent b) Lập phương trình đường vuông góc chung của \(d_1\) và \(d_2\).
+
+\begin{meo}{Hướng suy nghĩ}
+Đọc từ phương trình chính tắc: một điểm và một vector chỉ phương của mỗi đường. \textbf{Chéo nhau} $\iff$ tích hỗn hợp \([\vec u_1,\vec u_2]\cdot\overrightarrow{M_1M_2}\neq0\). Khoảng cách = thể tích hình hộp chia diện tích đáy. Đường vuông góc chung: lấy \(M\in d_1\), \(N\in d_2\) theo tham số, ép \(\overrightarrow{MN}\) vuông góc với cả hai vector chỉ phương.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Chứng minh chéo nhau và tính khoảng cách}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(d_1\) qua \(M_1(2;3;2)\), vector chỉ phương \(\vec u_1=(1;1;2)\); \(d_2\) qua \(M_2(1;5;-3)\), vector chỉ phương \(\vec u_2=(2;-1;1)\) {\itshape (đọc từ mẫu số của phương trình chính tắc, mục 4.1)}.
+\item Tích hữu hướng (mục 3.6): \(\displaystyle [\vec u_1,\vec u_2]=\left(\begin{vmatrix}1&2\\-1&1\end{vmatrix};\begin{vmatrix}2&1\\1&2\end{vmatrix};\begin{vmatrix}1&1\\2&-1\end{vmatrix}\right)=(3;3;-3)\neq\vec0\) $\Rightarrow$ \(\vec u_1,\vec u_2\) không cùng phương.
+\item \(\overrightarrow{M_1M_2}=(-1;2;-5)\). Tích hỗn hợp (mục 3.7): \([\vec u_1,\vec u_2]\cdot\overrightarrow{M_1M_2}=3\cdot(-1)+3\cdot2+(-3)(-5)=-3+6+15=18\neq0\).
+\item Ba vector \(\vec u_1,\vec u_2,\overrightarrow{M_1M_2}\) không đồng phẳng $\Rightarrow$ \(d_1\), \(d_2\) \textbf{chéo nhau} {\itshape (nếu cắt nhau hoặc song song thì hai đường cùng nằm trên một mặt phẳng, khi đó tích hỗn hợp bằng 0)}.
+\item Khoảng cách (mục 4.3): \(d(d_1,d_2)=\dfrac{\big|[\vec u_1,\vec u_2]\cdot\overrightarrow{M_1M_2}\big|}{\big\|[\vec u_1,\vec u_2]\big\|}=\dfrac{18}{\sqrt{9+9+9}}=\dfrac{18}{3\sqrt3}=2\sqrt3\) {\itshape (thể tích hình hộp dựng trên 3 vector chia cho diện tích đáy = chiều cao)}.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(d_1\), \(d_2\) chéo nhau; \(d(d_1,d_2)=2\sqrt3\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Đường vuông góc chung}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Lấy \(M\in d_1\): \(M(2+t;\,3+t;\,2+2t)\) và \(N\in d_2\): \(N(1+2s;\,5-s;\,-3+s)\). Khi đó \(\overrightarrow{MN}=(-1+2s-t;\ 2-s-t;\ -5+s-2t)\).
+\item \(MN\) là đoạn vuông góc chung $\iff$ \(\overrightarrow{MN}\cdot\vec u_1=0\) và \(\overrightarrow{MN}\cdot\vec u_2=0\):\\ • \((-1+2s-t)+(2-s-t)+2(-5+s-2t)=3s-6t-9=0\iff s-2t=3\);\\ • \(2(-1+2s-t)-(2-s-t)+(-5+s-2t)=6s-3t-9=0\iff 2s-t=3\).
+\item Giải hệ: từ \(s=2t+3\) thế vào \(2s-t=3\): \(4t+6-t=3\Rightarrow t=-1\), \(s=1\).
+\item \(M(1;2;0)\), \(N(3;4;-2)\), \(\overrightarrow{MN}=(2;2;-2)=2(1;1;-1)\) — cùng phương với \([\vec u_1,\vec u_2]=(3;3;-3)\) $\checkmark$. Kiểm tra: \(MN=\sqrt{4+4+4}=2\sqrt3\) đúng bằng khoảng cách ở câu a $\checkmark$.
+\item Đường vuông góc chung qua \(M(1;2;0)\), vector chỉ phương \((1;1;-1)\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\Delta:\ \dfrac{x-1}{1}=\dfrac{y-2}{1}=\dfrac{z}{-1}\) (chân đường vuông góc chung: \(M(1;2;0)\in d_1\), \(N(3;4;-2)\in d_2\)).
+\end{ct}
+
+\begin{meo}{ghi chú}
+Cách khác cho câu b: \(\Delta\) là giao tuyến của mặt phẳng chứa \(d_1\) và \([\vec u_1,\vec u_2]\) với mặt phẳng chứa \(d_2\) và \([\vec u_1,\vec u_2]\). Cách dùng tham số như trên cho luôn tọa độ hai chân đường vuông góc.
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Xác định điểm, vector chỉ phương; tính \([\vec u_1,\vec u_2]\) & 0,25\\
+Tích hỗn hợp \(\ne0\) $\Rightarrow$ chéo nhau & 0,25\\
+Khoảng cách \(2\sqrt3\) & 0,25\\
+Lập hệ điều kiện vuông góc, tìm \(t=-1\), \(s=1\) & 0,5\\
+Viết phương trình đường vuông góc chung & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 1 (Không gian vector hình học): §3.6 Tích hữu hướng (tích vector); §3.7 Tích hỗn hợp; §4.1 Phương trình đường thẳng; §4.3 Một số bài toán: vị trí, góc, khoảng cách, vuông góc chung.\par
+\bigskip
+
+\section*{Câu 3 (2 điểm) — Giải và biện luận hệ phương trình tuyến tính theo tham số}
+\textbf{\color{c2}Đề bài.} Giải và biện luận hệ phương trình sau (\(m\) là tham số):
+\[\begin{cases}x_1-x_2+x_3+2x_4=1\\2x_1-x_2+4x_3+3x_4=4\\x_1+x_2+6x_3+mx_4=6\\x_1+x_2+7x_3+(m^2+2m-4)x_4=m+5\end{cases}\]
+
+\begin{meo}{Hướng suy nghĩ}
+Khử Gauss trên \textbf{ma trận bổ sung} \((A\mid b)\), cố gắng để tham số \(m\) dồn xuống dòng cuối. Sau đó so sánh \(\operatorname{rank}A\) và \(\operatorname{rank}(A\mid b)\) (mục 3.6): bằng nhau và bằng số ẩn $\Rightarrow$ nghiệm duy nhất; bằng nhau nhưng nhỏ hơn số ẩn $\Rightarrow$ vô số nghiệm; khác nhau $\Rightarrow$ vô nghiệm.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Ma trận bổ sung: \(\displaystyle \left(\begin{array}{cccc|c}1&-1&1&2&1\\2&-1&4&3&4\\1&1&6&m&6\\1&1&7&m^2+2m-4&m+5\end{array}\right)\).
+\item Khử cột 1: \(D_2-2D_1\), \(D_3-D_1\), \(D_4-D_1\):\\ \(\displaystyle \left(\begin{array}{cccc|c}1&-1&1&2&1\\0&1&2&-1&2\\0&2&5&m-2&5\\0&2&6&m^2+2m-6&m+4\end{array}\right)\).
+\item Khử cột 2: \(D_3-2D_2\), \(D_4-2D_2\):\\ \(\displaystyle \left(\begin{array}{cccc|c}1&-1&1&2&1\\0&1&2&-1&2\\0&0&1&m&1\\0&0&2&m^2+2m-4&m\end{array}\right)\).
+\item Khử cột 3: \(D_4-2D_3\): dòng cuối thành \(\big(0\ 0\ 0\ \ m^2+2m-4-2m\ \big|\ m-2\big)=\big(0\ 0\ 0\ \ m^2-4\ \big|\ m-2\big)\).\\ Hệ tương đương: \(\displaystyle \begin{cases}x_1-x_2+x_3+2x_4=1\\x_2+2x_3-x_4=2\\x_3+mx_4=1\\(m-2)(m+2)\,x_4=m-2\end{cases}\)
+\item \textbf{Trường hợp \(m\neq\pm2\):} \(\operatorname{rank}A=\operatorname{rank}(A\mid b)=4\) = số ẩn $\Rightarrow$ nghiệm duy nhất. Giải ngược: \(x_4=\dfrac{1}{m+2}\); \(x_3=1-mx_4=\dfrac{2}{m+2}\); \(x_2=2-2x_3+x_4=\dfrac{2m+4-4+1}{m+2}=\dfrac{2m+1}{m+2}\); \(x_1=1+x_2-x_3-2x_4=\dfrac{(m+2)+(2m+1)-2-2}{m+2}=\dfrac{3m-1}{m+2}\).
+\item \textbf{Trường hợp \(m=-2\):} dòng cuối là \(0\cdot x_4=-4\) — vô lý; \(\operatorname{rank}A=3\neq\operatorname{rank}(A\mid b)=4\) $\Rightarrow$ hệ \textbf{vô nghiệm}.
+\item \textbf{Trường hợp \(m=2\):} dòng cuối là \(0=0\); \(\operatorname{rank}A=\operatorname{rank}(A\mid b)=3<4\) $\Rightarrow$ \textbf{vô số nghiệm}, một ẩn tự do \(x_4=t\): \(x_3=1-2t\); \(x_2=2-2(1-2t)+t=5t\); \(x_1=1+5t-(1-2t)-2t=5t\).
+\item \textbf{Thử lại} (\(m=2\), phương trình 4 có hệ số \(m^2+2m-4=4\), vế phải \(7\)): \(5t+5t+7(1-2t)+4t=7\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+• \(m\neq\pm2\): nghiệm duy nhất \(\left(\dfrac{3m-1}{m+2};\ \dfrac{2m+1}{m+2};\ \dfrac{2}{m+2};\ \dfrac{1}{m+2}\right)\).\\ • \(m=-2\): vô nghiệm.\\ • \(m=2\): vô số nghiệm \((5t;\ 5t;\ 1-2t;\ t)\), \(t\in\mathbb R\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Khử Gauss đúng đến dạng bậc thang, dòng cuối \((m^2-4)x_4=m-2\) & 0,75\\
+\(m\ne\pm2\): nghiệm duy nhất đúng & 0,5\\
+\(m=-2\): vô nghiệm (lập luận hạng) & 0,25\\
+\(m=2\): nghiệm tổng quát đúng & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 2 (Ma trận – Phương pháp khử Gauss): §3.2 Biểu diễn ma trận Ax = b; §3.5 Phương pháp khử Gauss; §3.6 Biện luận số nghiệm theo hạng.\par
+\bigskip
+
+\section*{Câu 4 (2 điểm) — Chứng minh cơ sở – tọa độ của vector theo cơ sở}
+\textbf{\color{c2}Đề bài.} Trong \(\mathbb R^4\) cho tập: \(B=\{(1,0,1,1);\ (-1,2,3,1);\ (-1,1,3,0);\ (1,2,-1,1)\}\).\par\vspace{2pt}\noindent a) Chứng minh rằng \(B\) là cơ sở của \(\mathbb R^4\).\par\vspace{2pt}\noindent b) Tìm tọa độ của vector \(x=(3,3,1,4)\) trong cơ sở trên.
+
+\begin{meo}{Hướng suy nghĩ}
+\(\dim\mathbb R^4=4\) và \(B\) có đúng 4 vector, nên chỉ cần chứng minh \(B\) \textbf{độc lập tuyến tính} (Mệnh đề 2.4). Xếp 4 vector thành các dòng rồi khử Gauss: hạng 4 $\iff$ ĐLTT. Tọa độ: giải hệ \(x=\alpha b_1+\beta b_2+\gamma b_3+\delta b_4\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) \(B\) là cơ sở}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Xếp các vector thành dòng: \(\displaystyle \begin{pmatrix}1&0&1&1\\-1&2&3&1\\-1&1&3&0\\1&2&-1&1\end{pmatrix}\).
+\item \(D_2+D_1\), \(D_3+D_1\), \(D_4-D_1\): \(\displaystyle \begin{pmatrix}1&0&1&1\\0&2&4&2\\0&1&4&1\\0&2&-2&0\end{pmatrix}\). Đổi chỗ \(D_2\leftrightarrow D_3\) cho dễ khử: \(\displaystyle \begin{pmatrix}1&0&1&1\\0&1&4&1\\0&2&4&2\\0&2&-2&0\end{pmatrix}\).
+\item \(D_3-2D_2\), \(D_4-2D_2\): \(\displaystyle \begin{pmatrix}1&0&1&1\\0&1&4&1\\0&0&-4&0\\0&0&-10&-2\end{pmatrix}\); rồi \(D_4-\frac52D_3\): dòng cuối \((0\ 0\ 0\ -2)\).
+\item Dạng bậc thang có 4 dòng khác 0 $\Rightarrow$ hạng của hệ bằng 4 $\Rightarrow$ 4 vector \textbf{độc lập tuyến tính} {\itshape (biến đổi sơ cấp dòng không đổi hạng — mục 2.6; định thức tương ứng \(=-8\neq0\))}.
+\item \(B\) gồm \(4=\dim\mathbb R^4\) vector ĐLTT $\Rightarrow$ \(B\) là cơ sở của \(\mathbb R^4\) {\itshape (Mệnh đề 2.4: trong không gian \(n\) chiều, \(n\) vector ĐLTT là một cơ sở)}.
+\end{enumerate}
+\medskip\noindent\textbf{\color{c2}b) Tọa độ của \(x=(3,3,1,4)\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Tìm \(\alpha,\beta,\gamma,\delta\) với \(x=\alpha(1,0,1,1)+\beta(-1,2,3,1)+\gamma(-1,1,3,0)+\delta(1,2,-1,1)\), tức là hệ\\ \(\displaystyle \begin{cases}\alpha-\beta-\gamma+\delta=3&(1)\\2\beta+\gamma+2\delta=3&(2)\\\alpha+3\beta+3\gamma-\delta=1&(3)\\\alpha+\beta+\delta=4&(4)\end{cases}\)
+\item \((4)-(1)\): \(2\beta+\gamma=1\). So với \((2)\): \(2\delta=3-1=2\Rightarrow\delta=1\).
+\item \((3)-(1)\): \(4\beta+4\gamma-2\delta=-2\Rightarrow4\beta+4\gamma=0\Rightarrow\gamma=-\beta\). Thế vào \(2\beta+\gamma=1\): \(\beta=1\), \(\gamma=-1\).
+\item Từ \((4)\): \(\alpha=4-\beta-\delta=2\).
+\item \textbf{Thử lại:} \(2(1,0,1,1)+(-1,2,3,1)-(-1,1,3,0)+(1,2,-1,1)=(3,3,1,4)\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(B\) là cơ sở của \(\mathbb R^4\). b) \([x]_B=(2;\ 1;\ -1;\ 1)\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Lập luận: đủ 4 vector, cần chứng minh ĐLTT & 0,25\\
+Khử Gauss đúng, hạng 4 $\Rightarrow$ ĐLTT $\Rightarrow$ cơ sở & 0,75\\
+Lập đúng hệ tìm tọa độ & 0,25\\
+Giải đúng \((2,1,-1,1)\) và thử lại & 0,75\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 3 (Không gian vector): §2.2 Độc lập – phụ thuộc tuyến tính, cơ sở; §2.3 Định lý cơ sở, số chiều; §2.4 Mệnh đề về hệ vector trong không gian n chiều; §2.5 Tọa độ theo một cơ sở.\par
+\bigskip
+
+\section*{Câu 5 (2 điểm) — Im f, Ker f, định lý số chiều, tổng trực tiếp}
+\textbf{\color{c2}Đề bài.} Cho \(f:\mathbb R^4\to\mathbb R^4\) là ánh xạ tuyến tính xác định bởi:
+\[f(x_1,x_2,x_3,x_4)=(x_1+2x_2+x_3-x_4;\ x_1+x_2-x_3+2x_4;\ x_2+2x_3-3x_4;\ 3x_1+4x_2-x_3+3x_4).\]
+a) Tìm \(\operatorname{Im}f\) và \(\operatorname{Ker}f\).\par\vspace{2pt}\noindent b) Tính \(\dim\operatorname{Ker}f\), \(\dim\operatorname{Im}f\) và chứng minh rằng \(\mathbb R^4=\operatorname{Im}f\oplus\operatorname{Ker}f\).
+
+\begin{meo}{Hướng suy nghĩ}
+\(\operatorname{Im}f=L\big(f(e_1),\dots,f(e_4)\big)\) = không gian sinh bởi các \textbf{cột} của ma trận \(A\) $\Rightarrow$ khử Gauss trên các dòng của \(\,{}^tA\). \(\operatorname{Ker}f\) = nghiệm của hệ thuần nhất \(AX=0\). Muốn chứng minh tổng trực tiếp: ghép cơ sở của \(\operatorname{Im}f\) và \(\operatorname{Ker}f\) thành 4 vector, kiểm tra chúng là cơ sở của \(\mathbb R^4\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Tìm \(\operatorname{Im}f\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Ma trận của \(f\) trong cơ sở chính tắc: \(\displaystyle A=\begin{pmatrix}1&2&1&-1\\1&1&-1&2\\0&1&2&-3\\3&4&-1&3\end{pmatrix}\); \(f(e_1)=(1,1,0,3)\), \(f(e_2)=(2,1,1,4)\), \(f(e_3)=(1,-1,2,-1)\), \(f(e_4)=(-1,2,-3,3)\).
+\item \(\operatorname{Im}f=L(f(e_1),f(e_2),f(e_3),f(e_4))\) {\itshape (mục 1.3: ảnh của một hệ sinh là hệ sinh của ảnh)}. Xếp thành dòng và khử Gauss: \(D_2-2D_1=(0,-1,1,-2)\), \(D_3-D_1=(0,-2,2,-4)=2(0,-1,1,-2)\), \(D_4+D_1=(0,3,-3,6)=-3(0,-1,1,-2)\).
+\item Còn đúng 2 dòng khác 0 $\Rightarrow$ \(\operatorname{Im}f=L\big((1,1,0,3),(0,1,-1,2)\big)\), \(\dim\operatorname{Im}f=2\).
+\item (Mô tả bằng phương trình) \(y\in\operatorname{Im}f\iff y=\alpha(1,1,0,3)+\beta(0,1,-1,2)\iff y_3=y_1-y_2\) và \(y_4=y_1+2y_2\).
+\end{enumerate}
+\medskip\noindent\textbf{\color{c2}a) Tìm \(\operatorname{Ker}f\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(x\in\operatorname{Ker}f\iff AX=0\): \(\displaystyle \begin{cases}x_1+2x_2+x_3-x_4=0\\x_1+x_2-x_3+2x_4=0\\x_2+2x_3-3x_4=0\\3x_1+4x_2-x_3+3x_4=0\end{cases}\)
+\item \(D_2-D_1\): \(-x_2-2x_3+3x_4=0\) (chính là \(-D_3\)); \(D_4-3D_1\): \(-2x_2-4x_3+6x_4=0\) (là \(-2D_3\)). Hệ chỉ còn: \(x_1+2x_2+x_3-x_4=0\), \(x_2+2x_3-3x_4=0\).
+\item Ẩn tự do \(x_3,x_4\): \(x_2=-2x_3+3x_4\); \(x_1=-2x_2-x_3+x_4=3x_3-5x_4\).
+\item \(\operatorname{Ker}f=\{(3x_3-5x_4,\ -2x_3+3x_4,\ x_3,\ x_4)\}=L\big((3,-2,1,0),\,(-5,3,0,1)\big)\); hai vector này ĐLTT (nhìn 2 tọa độ cuối) $\Rightarrow$ là cơ sở.
+\end{enumerate}
+\begin{ct}{Đáp số}
+\(\operatorname{Im}f=L\big((1,1,0,3),(0,1,-1,2)\big)\); \(\operatorname{Ker}f=L\big((3,-2,1,0),(-5,3,0,1)\big)\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Số chiều và tổng trực tiếp}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(\dim\operatorname{Ker}f=2\), \(\dim\operatorname{Im}f=2\); kiểm tra định lý số chiều: \(\dim\operatorname{Ker}f+\dim\operatorname{Im}f=4=\dim\mathbb R^4\) $\checkmark$.
+\item Xét 4 vector \(u_1=(1,1,0,3)\), \(u_2=(0,1,-1,2)\), \(v_1=(3,-2,1,0)\), \(v_2=(-5,3,0,1)\). Định thức của ma trận có các dòng \(u_1,u_2,v_1,v_2\) bằng \(-8\neq0\) (khử Gauss) $\Rightarrow$ 4 vector ĐLTT $\Rightarrow$ là cơ sở của \(\mathbb R^4\).
+\item Do đó \(\mathbb R^4=L(u_1,u_2)+L(v_1,v_2)=\operatorname{Im}f+\operatorname{Ker}f\), và vì \(\dim\operatorname{Im}f+\dim\operatorname{Ker}f=4=\dim\mathbb R^4\) nên \(\operatorname{Im}f\cap\operatorname{Ker}f=\{0\}\) {\itshape (công thức số chiều mục 3.2 Chương III: \(\dim(U+W)=\dim U+\dim W-\dim(U\cap W)\))}.
+\item Kết luận: \(\mathbb R^4=\operatorname{Im}f\oplus\operatorname{Ker}f\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+\(\dim\operatorname{Ker}f=\dim\operatorname{Im}f=2\); \(\mathbb R^4=\operatorname{Im}f\oplus\operatorname{Ker}f\).
+\end{ct}
+
+\begin{bay}{cần tránh}
+Bẫy: định lý số chiều \textbf{không} tự cho \(V=\operatorname{Im}f\oplus\operatorname{Ker}f\). Ví dụ \(f(x,y)=(y,0)\) có \(\operatorname{Im}f=\operatorname{Ker}f=L(e_1)\). Phải kiểm tra giao bằng \(\{0\}\) (hoặc ghép cơ sở như trên).
+\end{bay}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Tìm đúng cơ sở \(\operatorname{Im}f\) & 0,5\\
+Tìm đúng cơ sở \(\operatorname{Ker}f\) & 0,5\\
+Số chiều + định lý số chiều & 0,25\\
+Chứng minh \(\operatorname{Im}f\cap\operatorname{Ker}f=\{0\}\) (hoặc ghép thành cơ sở) $\Rightarrow$ tổng trực tiếp & 0,75\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 4 (Ánh xạ tuyến tính): §1.3 Im – Ker – hạng, định lý số chiều; §2.4 Hạng của ma trận, hệ vector, ánh xạ.\par
+\bigskip
+
+\section*{Câu 6 (1 điểm) — Định thức cấp n ba đường chéo — công thức truy hồi}
+\textbf{\color{c2}Đề bài.} Hãy tính định thức cấp \(n\):
+\[D_n=\begin{vmatrix}x+3&3&0&\cdots&0&0\\x&x+3&3&\cdots&0&0\\0&x&x+3&\cdots&0&0\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&\cdots&x+3&3\\0&0&0&\cdots&x&x+3\end{vmatrix}_n,\quad x\in\mathbb R.\]
+
+\begin{meo}{Hướng suy nghĩ}
+Ma trận \textbf{ba đường chéo}: khai triển theo dòng 1 (mục 3.2) cho công thức truy hồi \(D_n=(x+3)D_{n-1}-3xD_{n-2}\). Phương trình đặc trưng \(r^2-(x+3)r+3x=0\) có hai nghiệm \(r=x\), \(r=3\) — gợi ý tách thành hai dãy cấp số nhân.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Khai triển theo dòng 1: \(D_n=(x+3)\,D_{n-1}-3\cdot\det M_{12}\), trong đó \(M_{12}\) là ma trận bỏ dòng 1, cột 2. Cột đầu của \(M_{12}\) là \((x,0,\dots,0)^T\), khai triển tiếp theo cột này: \(\det M_{12}=x\,D_{n-2}\).
+\item Vậy \(D_n=(x+3)D_{n-1}-3x\,D_{n-2}\) với \(n\ge3\); \(D_1=x+3\); \(D_2=(x+3)^2-3x=x^2+3x+9\).
+\item Viết lại \(D_n-xD_{n-1}=3\,(D_{n-1}-xD_{n-2})\) $\Rightarrow$ dãy \(D_n-xD_{n-1}\) là cấp số nhân công bội 3: \(D_n-xD_{n-1}=3^{n-2}(D_2-xD_1)=3^{n-2}\cdot9=3^n\).
+\item Tương tự \(D_n-3D_{n-1}=x\,(D_{n-1}-3D_{n-2})\) $\Rightarrow$ \(D_n-3D_{n-1}=x^{n-2}(D_2-3D_1)=x^{n-2}\cdot x^2=x^n\).
+\item \textbf{Nếu \(x\neq3\):} trừ hai đẳng thức: \((3-x)D_{n-1}=3^n-x^n\) $\Rightarrow$ \(D_{n-1}=\dfrac{3^n-x^n}{3-x}\), tức \(D_n=\dfrac{3^{n+1}-x^{n+1}}{3-x}\).
+\item \textbf{Nếu \(x=3\):} \(D_n-3D_{n-1}=3^n\) $\Rightarrow$ \(\dfrac{D_n}{3^n}-\dfrac{D_{n-1}}{3^{n-1}}=1\) $\Rightarrow$ \(\dfrac{D_n}{3^n}=\dfrac{D_1}{3}+(n-1)=n+1\) $\Rightarrow$ \(D_n=(n+1)3^n\).
+\item Kiểm tra \(n=1\): \(\frac{9-x^2}{3-x}=x+3\) $\checkmark$; \(n=2\): \(\frac{27-x^3}{3-x}=x^2+3x+9\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+\(\displaystyle D_n=\displaystyle\sum_{k=0}^{n}x^k3^{n-k}=\begin{cases}\dfrac{3^{n+1}-x^{n+1}}{3-x},&x\neq3\\(n+1)\,3^n,&x=3\end{cases}\)
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Khai triển, lập đúng công thức truy hồi và \(D_1\), \(D_2\) & 0,5\\
+Giải truy hồi đúng cả hai trường hợp \(x\ne3\), \(x=3\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 5 (Định thức): §3.2 Khai triển theo dòng (cột).\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Cấp số nhân (lớp 11):} dãy \(u_n=q\,u_{n-1}\) có \(u_n=q^{n-k}u_k\); tổng \(1+q+\cdots+q^n=\frac{q^{n+1}-1}{q-1}\) (\(q\neq1\)). Hằng đẳng thức \(a^{n+1}-b^{n+1}=(a-b)(a^n+a^{n-1}b+\cdots+b^n)\).\par
+\bigskip
+
+\end{document}

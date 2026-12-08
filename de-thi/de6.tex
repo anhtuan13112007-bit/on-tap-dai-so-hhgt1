@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\lhead{\small AT ĐSTT — Đề thi thử số 6}\rhead{\small Đại số và Hình học giải tích 1}\cfoot{\thepage}
+
+\begin{document}
+\vspace*{-10pt}
+\begin{center}
+{\small Tài liệu ôn tập cá nhân — đề luyện tập, không phải đề thi chính thức}\\[4pt]
+{\Large\bfseries\color{c1} AT ĐSTT — ĐỀ THI THỬ HỌC PHẦN\\ ĐẠI SỐ VÀ HÌNH HỌC GIẢI TÍCH 1}\\[6pt]
+{\LARGE\bfseries ĐỀ SỐ 6}\\[4pt]
+{\normalsize Thời gian làm bài: 90 phút — Không sử dụng tài liệu}\\[2pt]
+{\small\itshape Đề tự soạn theo cấu trúc đề mẫu — nội dung trong giáo trình Tạ Lê Lợi}
+\end{center}
+\vspace{2pt}\hrule\vspace{4pt}
+{\small
+\textbf{Câu 1 (1,5 điểm):} a) Giải phương trình \(\displaystyle \begin{vmatrix}1&x&x^2&x^3\\1&1&1&1\\1&2&4&8\\1&3&9&27\end{vmatrix}=\allowbreak 0\).\par\noindent b) Cho \(a\neq b\). Tính định thức cấp \(n\): \[\ D_n=\begin{vmatrix}x&a&a&\cdots&a\\b&x&a&\cdots&a\\b&b&x&\cdots&a\\\vdots&\vdots&\vdots&\ddots&\vdots\\b&b&b&\cdots&x\end{vmatrix}\] (trên đường chéo là \(x\), phía trên là \(a\), phía dưới là \(b\)).
+\smallskip
+
+\textbf{Câu 2 (2 điểm):} Trong không gian \(M_2(\mathbb R)\) các ma trận vuông cấp 2, cho \(W_1=\{A:\ {}^tA=A\}\) (ma trận đối xứng) và \(W_2=\{A:\ \operatorname{tr}A=0\}\) (vết bằng 0).\par\noindent a) Chứng minh \(W_1\), \(W_2\) là các không gian con của \(M_2(\mathbb R)\). Tìm cơ sở và số chiều của chúng.\par\noindent b) Tìm cơ sở và số chiều của \(W_1\cap W_2\) và \(W_1+W_2\). Tổng \(W_1+W_2\) có phải là tổng trực tiếp không?\par\noindent c) Cho \(W_3=\{A:\ {}^tA=-A\}\). Chứng minh \(M_2(\mathbb R)=W_1\oplus W_3\).
+\smallskip
+
+\textbf{Câu 3 (1,5 điểm):} Trong \(\mathbb R^3\) cho \(\mathcal B=\{u_1=(1,1,0),\ u_2=(0,1,1),\ u_3=(1,2,2)\}\).\par\noindent a) Chứng minh \(\mathcal B\) là cơ sở của \(\mathbb R^3\) và tìm cơ sở đối ngẫu \(\mathcal B^*=\{u_1^*,u_2^*,u_3^*\}\).\par\noindent b) Biểu diễn phiếm hàm \(\varphi(x,y,z)=2x-y+3z\) theo cơ sở \(\mathcal B^*\).\par\noindent c) Tìm phiếm hàm tuyến tính \(\psi\) trên \(\mathbb R^3\) thỏa \(\psi(u_1)=1\), \(\psi(u_2)=-1\), \(\psi(u_3)=2\).
+\smallskip
+
+\textbf{Câu 4 (1,5 điểm):} Trong không gian \(Oxyz\) cho hai đường thẳng \(\displaystyle d_1:\ \begin{cases}x=1+t\\y=2t\\z=3-t\end{cases}\), \(\displaystyle \ d_2:\ \begin{cases}x=2+s\\y=1-s\\z=2s\end{cases}\) và điểm \(M(5;0;1)\).\par\noindent a) Chứng minh \(d_1\) và \(d_2\) chéo nhau. Viết phương trình mặt phẳng \((P)\) chứa \(d_1\) và song song với \(d_2\).\par\noindent b) Viết phương trình đường thẳng \(\Delta\) đi qua \(M\) và cắt cả \(d_1\) lẫn \(d_2\).\par\noindent c) Viết phương trình đường thẳng song song với trục \(Oz\) và cắt cả \(d_1\) lẫn \(d_2\).
+\smallskip
+
+\textbf{Câu 5 (1,5 điểm):} a) Tìm các nghiệm hữu tỉ của đa thức \(P(x)=2x^4-x^3-2x^2+13x-6\). Phân tích \(P(x)\) thành tích các đa thức bất khả quy trên \(\mathbb R\) và trên \(\mathbb C\).\par\noindent b) Gọi \(x_1,x_2,x_3\) là ba nghiệm phức của phương trình \(x^3-2x^2+3x-5=0\). Tính \(S_2=x_1^2+x_2^2+x_3^2\), \(\ S_3=x_1^3+x_2^3+x_3^3\) và \(\displaystyle T=\dfrac1{x_1^2}+\dfrac1{x_2^2}+\dfrac1{x_3^2}\).
+\smallskip
+
+\textbf{Câu 6 (2 điểm):} Cho ma trận \(\displaystyle A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}\).\par\noindent a) Tìm tất cả các ma trận \(X\in M_3(\mathbb R)\) giao hoán với \(A\), tức là \(AX=XA\).\par\noindent b) Tìm tất cả các ma trận \(X\in M_3(\mathbb R)\) thỏa mãn \(X^2=A\).
+\smallskip
+
+}
+\vfill\begin{center}\textbf{— HẾT —}\end{center}
+\newpage
+
+\begin{center}
+{\Large\bfseries\color{c1} LỜI GIẢI CHI TIẾT VÀ THANG ĐIỂM}\\[2pt]
+{\large\bfseries ĐỀ SỐ 6}
+\end{center}
+\begin{center}\small\begin{tabular}{@{}cccp{11cm}@{}}\toprule \textbf{Câu} & \textbf{Chương} & \textbf{Điểm} & \textbf{Nội dung}\\\midrule
+1 & 5 & 1,5 & Phương trình định thức (Vandermonde) – định thức cấp n hai tham số\\
+2 & 3 & 2 & Không gian con của không gian ma trận: tổng, giao, tổng trực tiếp\\
+3 & 4 & 1,5 & Không gian đối ngẫu: cơ sở đối ngẫu, biểu diễn phiếm hàm\\
+4 & 1 & 1,5 & Đường thẳng cắt hai đường thẳng chéo nhau\\
+5 & 0 & 1,5 & Nghiệm hữu tỉ, phân tích trên $\mathbb Q$, $\mathbb R$, $\mathbb C$ – định lý Viète\\
+6 & 2 & 2 & Ma trận giao hoán – phương trình ma trận X$^2$ = A\\
+\bottomrule\end{tabular}\end{center}
+
+\section*{Câu 1 (1,5 điểm) — Phương trình định thức (Vandermonde) – định thức cấp n hai tham số}
+\begin{dl}{Hướng suy nghĩ}
+a) Khai triển theo dòng 1 thấy vế trái là đa thức bậc \(\le3\) theo \(x\); thay \(x=1,2,3\) thì có hai dòng bằng nhau. b) Tách cột cuối \(=(a,\dots,a,a)^T+(0,\dots,0,x-a)^T\) để có truy hồi \(D_n=(x-a)D_{n-1}+a(x-b)^{n-1}\); \textbf{chuyển vị} đổi vai trò \(a,b\) mà không đổi định thức $\Rightarrow$ có thêm một công thức thứ hai; khử \(D_{n-1}\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Phương trình định thức}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Khai triển theo dòng 1 (mục 3.2): vế trái \(=c_0+c_1x+c_2x^2+c_3x^3\) — đa thức bậc \(\le3\), với \(\displaystyle c_3=\allowbreak (-1)^{1+4}\begin{vmatrix}1&1&1\\1&2&4\\1&3&9\end{vmatrix}=\allowbreak -2\) (Sarrus: \(18+4+3-2-12-9=2\)).
+\item Thay \(x=1\): dòng 1 trùng dòng 2 $\Rightarrow$ định thức bằng 0 (mục 2.2). Tương tự \(x=2\) (trùng dòng 3), \(x=3\) (trùng dòng 4). Vậy \(1,2,3\) là ba nghiệm của đa thức bậc 3 có hệ số cao nhất \(-2\).
+\item Do đó vế trái \(=-2(x-1)(x-2)(x-3)\) (đúng bằng công thức Vandermonde \(\prod_{i< j}(x_j-x_i)\) với \(x_1=x\), \(x_2=1\), \(x_3=2\), \(x_4=3\)).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(x\in\{1;\,2;\,3\}\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Định thức \(D_n\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Tách cột \(n\): \((a,\dots,a,x)^T=(a,\dots,a,a)^T+(0,\dots,0,x-a)^T\) $\Rightarrow$ \(D_n=\Delta_n+(x-a)D_{n-1}\) (tính chất (D1), mục 2.2; định thức thứ hai khai triển theo cột cuối).
+\item Trong \(\Delta_n\) (cột cuối toàn \(a\)): lấy \(D_i-D_n\) với \(i< n\). Dòng \(D_n\) của \(\Delta_n\) là \((b,\dots,b,a)\) nên dòng mới \(i\) có: các vị trí \(j< i\) bằng \(0\), vị trí \(j=i\) bằng \(x-b\), vị trí \(i< j< n\) bằng \(a-b\), vị trí cuối bằng \(0\).
+\item Khai triển \(\Delta_n\) theo cột cuối (chỉ còn \(a\) ở dòng \(n\)): \(\Delta_n=a\cdot(x-b)^{n-1}\) (định thức tam giác trên cấp \(n-1\) có đường chéo \(x-b\)).
+\item Vậy \(D_n=(x-a)D_{n-1}+a(x-b)^{n-1}\) \(\ (1)\). Ma trận chuyển vị có \(b\) ở trên, \(a\) ở dưới, và \(\det{}^tM=\det M\) (mục 2.1) $\Rightarrow$ đổi vai \(a\leftrightarrow b\): \(D_n=(x-b)D_{n-1}+b(x-a)^{n-1}\) \(\ (2)\).
+\item Nhân \((1)\) với \(x-b\), \((2)\) với \(x-a\) rồi trừ: \((x-b)D_n-(x-a)D_n=a(x-b)^n-b(x-a)^n\) $\Rightarrow$ \((a-b)D_n=a(x-b)^n-b(x-a)^n\).
+\item Kiểm tra \(n=1\): \(\displaystyle \frac{a(x-b)-b(x-a)}{a-b}=x\) $\checkmark$; \(n=2\): \(\displaystyle \frac{a(x-b)^2-b(x-a)^2}{a-b}=x^2-ab\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\displaystyle D_n=\dfrac{a(x-b)^n-b(x-a)^n}{a-b}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Câu a: lập luận đa thức bậc 3 / Vandermonde, ra 3 nghiệm & 0,5\\
+Tách cột, công thức truy hồi (1) & 0,5\\
+Dùng chuyển vị có (2), khử ra \(D_n\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 5. Định thức):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.1 — Định thức của ma trận chuyển vị
+\item §2.2 — Tính đa tuyến tính, thay phiên (D1)–(D4), các hệ quả
+\item §3.2 — Khai triển theo dòng (cột)
+\end{itemize}
+
+\bigskip
+\section*{Câu 2 (2 điểm) — Không gian con của không gian ma trận: tổng, giao, tổng trực tiếp}
+\begin{dl}{Hướng suy nghĩ}
+Cả ba điều kiện đều \textbf{tuyến tính} theo \(A\) (\(\,{}^t(\alpha A+\beta B)=\alpha{}^tA+\beta{}^tB\), \(\operatorname{tr}\) tuyến tính) nên cho không gian con. Viết ma trận tổng quát thỏa điều kiện rồi tách theo các tham số tự do để có cơ sở. Tổng: dùng công thức số chiều; tổng trực tiếp $\Leftrightarrow$ giao bằng \(\{0\}\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Không gian con, cơ sở, số chiều}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(0\in W_1\); nếu \(\,{}^tA=A\), \(\,{}^tB=B\) thì \(\,{}^t(\alpha A+\beta B)=\alpha A+\beta B\) $\Rightarrow$ \(W_1\) là không gian con. Tương tự \[\operatorname{tr}(\alpha A+\beta B)=\alpha\operatorname{tr}A+\beta\operatorname{tr}B=0\] $\Rightarrow$ \(W_2\) là không gian con (mục 1.2).
+\item \[A\in W_1\iff A=\begin{pmatrix}a&b\\b&d\end{pmatrix}=a\begin{pmatrix}1&0\\0&0\end{pmatrix}+b\begin{pmatrix}0&1\\1&0\end{pmatrix}+d\begin{pmatrix}0&0\\0&1\end{pmatrix}.\] Ba ma trận này ĐLTT (tổ hợp bằng 0 $\Rightarrow$ \(a=b=d=0\)) $\Rightarrow$ cơ sở \(\{E_{11},\ E_{12}+E_{21},\ E_{22}\}\), \(\dim W_1=3\).
+\item \[A\in W_2\iff A=\begin{pmatrix}a&b\\c&-a\end{pmatrix}=a(E_{11}-E_{22})+bE_{12}+cE_{21}\] $\Rightarrow$ cơ sở \(\{E_{11}-E_{22},\ E_{12},\ E_{21}\}\), \(\dim W_2=3\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\dim W_1=\dim W_2=3\) với các cơ sở như trên.
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Giao và tổng}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \[A\in W_1\cap W_2\iff A=\begin{pmatrix}a&b\\b&-a\end{pmatrix}=a(E_{11}-E_{22})+b(E_{12}+E_{21})\] $\Rightarrow$ cơ sở \(\{E_{11}-E_{22},\ E_{12}+E_{21}\}\), \(\dim(W_1\cap W_2)=2\).
+\item Công thức số chiều (mục 3.2): \(\dim(W_1+W_2)=3+3-2=4=\dim M_2(\mathbb R)\) $\Rightarrow$ \(W_1+W_2=M_2(\mathbb R)\), cơ sở \(\{E_{11},E_{12},E_{21},E_{22}\}\).
+\item \(W_1\cap W_2\neq\{0\}\) $\Rightarrow$ tổng \textbf{không} là tổng trực tiếp (mục 3.1).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\dim(W_1\cap W_2)=2\); \(W_1+W_2=M_2(\mathbb R)\) (4 chiều); không phải tổng trực tiếp.
+\end{ct}
+\medskip\noindent\textbf{\color{c1}c) \(M_2(\mathbb R)=W_1\oplus W_3\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(W_3\) là không gian con (lập luận như a); \[\,{}^tA=-A\iff A=\begin{pmatrix}0&b\\-b&0\end{pmatrix}=b(E_{12}-E_{21})\] $\Rightarrow$ \(\dim W_3=1\).
+\item \(A\in W_1\cap W_3\) $\Rightarrow$ \(A={}^tA=-A\) $\Rightarrow$ \(2A=0\) $\Rightarrow$ \(A=0\). Vậy \(W_1\cap W_3=\{0\}\) và \(\dim(W_1+W_3)=3+1-0=4\) $\Rightarrow$ \(W_1+W_3=M_2(\mathbb R)\).
+\item Kết luận \(M_2(\mathbb R)=W_1\oplus W_3\); cụ thể mỗi \(\displaystyle A=\allowbreak \underbrace{\tfrac12(A+{}^tA)}_{\in W_1}+\underbrace{\tfrac12(A-{}^tA)}_{\in W_3}\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(M_2(\mathbb R)=W_1\oplus W_3\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Chứng minh \(W_1\), \(W_2\) là không gian con & 0,25\\
+Cơ sở, số chiều \(W_1\), \(W_2\) & 0,5\\
+\(W_1\cap W_2\) và \(W_1+W_2\), kết luận không trực tiếp & 0,75\\
+Câu c & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 3. Không gian vector):
+\begin{itemize}[nosep,leftmargin=*]
+\item §1.2 — Không gian vector con
+\item §2.3 — Định lý cơ sở, số chiều
+\item §3.1 — Tổng, tổng trực tiếp
+\item §3.2 — Phần bù đại số, số đối chiều, công thức số chiều
+\end{itemize}
+
+\bigskip
+\section*{Câu 3 (1,5 điểm) — Không gian đối ngẫu: cơ sở đối ngẫu, biểu diễn phiếm hàm}
+\begin{dl}{Hướng suy nghĩ}
+\(u_i^*\) là phiếm hàm “lấy tọa độ thứ \(i\) trong \(\mathcal B\)”: \(u_i^*(u_j)=\delta_{ij}\) (mục 3.2). Giải \((x,y,z)=\alpha u_1+\beta u_2+\gamma u_3\) là có ngay \(u_1^*=\alpha\), \(u_2^*=\beta\), \(u_3^*=\gamma\) (chúng là các dòng của \(P^{-1}\)). Mọi phiếm hàm: \[\varphi=\sum_i\varphi(u_i)\,u_i^*.\]
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Cơ sở đối ngẫu}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \[\det(u_1,u_2,u_3)=\begin{vmatrix}1&0&1\\1&1&2\\0&1&2\end{vmatrix}=1(2-2)-0+1(1-0)=1\neq0\] $\Rightarrow$ \(\mathcal B\) là cơ sở.
+\item Giải \((x,y,z)=\alpha u_1+\beta u_2+\gamma u_3\): \(\alpha+\gamma=x\); \(\alpha+\beta+2\gamma=y\); \(\beta+2\gamma=z\).
+\item Trừ phương trình 2 cho 3: \(\alpha=y-z\). Khi đó \(\gamma=x-\alpha=x-y+z\); \(\beta=z-2\gamma=-2x+2y-z\).
+\item Theo định nghĩa (mục 3.2), \(u_1^*(x,y,z)=\alpha\), \(u_2^*(x,y,z)=\beta\), \(u_3^*(x,y,z)=\gamma\).
+\item Kiểm tra \(u_i^*(u_j)=\delta_{ij}\): \(u_1^*(u_1)=1-0=1\), \(u_1^*(u_2)=1-1=0\), \(u_1^*(u_3)=2-2=0\); \(u_2^*(u_2)=0+2-1=1\); \(u_3^*(u_3)=1-2+2=1\); $\dots$ $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(u_1^*(x,y,z)=y-z\); \(\ u_2^*(x,y,z)=-2x+2y-z\); \(\ u_3^*(x,y,z)=x-y+z\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Biểu diễn \(\varphi\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\varphi(u_1)=2-1+0=1\); \(\varphi(u_2)=0-1+3=2\); \(\varphi(u_3)=2-2+6=6\).
+\item \[\varphi=\varphi(u_1)u_1^*+\varphi(u_2)u_2^*+\varphi(u_3)u_3^*=u_1^*+2u_2^*+6u_3^*\] \textit{(hai phiếm hàm tuyến tính bằng nhau khi bằng nhau trên một cơ sở)}.
+\item Thử: \((y-z)+2(-2x+2y-z)+6(x-y+z)=2x-y+3z\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\varphi=u_1^*+2u_2^*+6u_3^*\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}c) Phiếm hàm \(\psi\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(\psi=\allowbreak \psi(u_1)u_1^*+\psi(u_2)u_2^*+\psi(u_3)u_3^*=\allowbreak u_1^*-u_2^*+2u_3^*\).
+\item \(\psi(x,y,z)=(y-z)-(-2x+2y-z)+2(x-y+z)=4x-3y+2z\). Thử: \(\psi(u_1)=4-3=1\) $\checkmark$, \(\psi(u_2)=-3+2=-1\) $\checkmark$, \(\psi(u_3)=4-6+4=2\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(\psi(x,y,z)=4x-3y+2z\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Chứng minh cơ sở & 0,25\\
+Cơ sở đối ngẫu đúng & 0,5\\
+Biểu diễn \(\varphi\) & 0,25\\
+Tìm \(\psi\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 4. Ánh xạ tuyến tính):
+\begin{itemize}[nosep,leftmargin=*]
+\item §3.1 — Không gian đối ngẫu, phiếm hàm tuyến tính
+\item §3.2 — Cơ sở đối ngẫu
+\end{itemize}
+
+\bigskip
+\section*{Câu 4 (1,5 điểm) — Đường thẳng cắt hai đường thẳng chéo nhau}
+\begin{dl}{Hướng suy nghĩ}
+Chéo nhau $\Leftrightarrow$ tích hỗn hợp khác 0. Mặt phẳng chứa \(d_1\), song song \(d_2\): pháp tuyến \([\vec u_1,\vec u_2]\). Đường qua \(M\) cắt \(d_1\), \(d_2\): nằm trong mặt phẳng \((\alpha)\) qua \(M\) chứa \(d_1\) $\Rightarrow$ cắt \(d_2\) tại giao điểm \(N\) của \(d_2\) với \((\alpha)\), và \(\Delta=MN\). Câu c: lấy hai điểm trên \(d_1\), \(d_2\) theo tham số, ép vector nối chúng cùng phương \((0;0;1)\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Chéo nhau và mặt phẳng \((P)\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(d_1\) qua \(A_1(1;0;3)\), \(\vec u_1=(1;2;-1)\); \(d_2\) qua \(A_2(2;1;0)\), \(\vec u_2=(1;-1;2)\).
+\item \[[\vec u_1,\vec u_2]=\left(\begin{vmatrix}2&-1\\-1&2\end{vmatrix};\begin{vmatrix}-1&1\\2&1\end{vmatrix};\begin{vmatrix}1&2\\1&-1\end{vmatrix}\right)=(3;-3;-3);\] \(\overrightarrow{A_1A_2}=(1;1;-3)\); tích hỗn hợp \(=3-3+9=9\neq0\) $\Rightarrow$ chéo nhau (mục 3.7).
+\item \((P)\) qua \(A_1\), pháp tuyến \(\displaystyle \frac13[\vec u_1,\vec u_2]=(1;-1;-1)\): \((x-1)-y-(z-3)=0\iff x-y-z+2=0\). Vì \(A_2\): \(2-1-0+2=3\neq0\) nên \(d_2\not\subset(P)\), do đó \(d_2\parallel(P)\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Chéo nhau; \((P):\ x-y-z+2=0\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Đường thẳng \(\Delta\) qua \(M\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Mặt phẳng \((\alpha)\) qua \(M\) chứa \(d_1\): \(\overrightarrow{A_1M}=(4;0;-2)\), pháp tuyến \[[\vec u_1,\overrightarrow{A_1M}]=\left(\begin{vmatrix}2&-1\\0&-2\end{vmatrix};\begin{vmatrix}-1&1\\-2&4\end{vmatrix};\begin{vmatrix}1&2\\4&0\end{vmatrix}\right)=(-4;-2;-8)\parallel(2;1;4).\]
+\item \((\alpha):\ 2(x-1)+y+4(z-3)=0\iff2x+y+4z-14=0\) (thử \(M\): \(10+0+4-14=0\) $\checkmark$).
+\item Giao của \(d_2\) với \((\alpha)\): \(2(2+s)+(1-s)+8s-14=9s-9=0\Rightarrow s=1\) $\Rightarrow$ \(N(3;0;2)\).
+\item \(\Delta=MN\): chỉ phương \(\overrightarrow{MN}=(-2;0;1)\). \(\Delta\) không song song \(d_1\) và cùng nằm trong \((\alpha)\) nên cắt \(d_1\): tại \(k=2\) được \((1;0;3)=A_1\in d_1\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\Delta:\ x=5-2k,\ y=0,\ z=1+k\) (cắt \(d_1\) tại \((1;0;3)\), cắt \(d_2\) tại \((3;0;2)\)).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}c) Đường thẳng song song \(Oz\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Lấy \(P_1(1+t;2t;3-t)\in d_1\), \(P_2(2+s;1-s;2s)\in d_2\). \(\overrightarrow{P_1P_2}\parallel(0;0;1)\) $\Leftrightarrow$ hoành độ và tung độ bằng nhau: \(1+t=2+s\), \(2t=1-s\).
+\item Từ \(s=t-1\): \(\displaystyle 2t=2-t\Rightarrow t=\frac23\), \(\displaystyle s=-\frac13\) $\Rightarrow$ \(\displaystyle P_1\big(\frac53;\frac43;\frac73\big)\), \(\displaystyle P_2\big(\frac53;\frac43;-\frac23\big)\) (khác nhau nên xác định một đường thẳng).
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \(\displaystyle x=\dfrac53,\ y=\dfrac43,\ z=k\) (\(k\in\mathbb R\)).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Chéo nhau (tích hỗn hợp) & 0,25\\
+Mặt phẳng \((P)\) & 0,25\\
+Mặt phẳng \((\alpha)\) và điểm \(N\) & 0,5\\
+Phương trình \(\Delta\) & 0,25\\
+Câu c & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 1. Không gian vector hình học):
+\begin{itemize}[nosep,leftmargin=*]
+\item §3.6 — Tích hữu hướng (tích vector)
+\item §3.7 — Tích hỗn hợp
+\item §4.1 — Phương trình đường thẳng
+\item §4.2 — Phương trình mặt phẳng
+\item §4.3 — Một số bài toán: vị trí, góc, khoảng cách, vuông góc chung
+\end{itemize}
+
+\bigskip
+\section*{Câu 5 (1,5 điểm) — Nghiệm hữu tỉ, phân tích trên $\mathbb Q$, $\mathbb R$, $\mathbb C$ – định lý Viète}
+\begin{dl}{Hướng suy nghĩ}
+Nghiệm hữu tỉ \(\displaystyle \frac pq\) (tối giản) của đa thức hệ số nguyên phải có \(p\mid a_0=-6\), \(q\mid a_n=2\) (mục 3.8) $\Rightarrow$ thử các ứng viên bằng sơ đồ Horner. Câu b: không giải phương trình! Dùng Viète \(\sigma_1,\sigma_2,\sigma_3\) và các đẳng thức đối xứng; với \(S_3\) dùng chính phương trình: \(x_i^3=2x_i^2-3x_i+5\).
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Nghiệm hữu tỉ và phân tích}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Ứng viên: \(\displaystyle \pm1,\pm2,\pm3,\pm6,\pm\frac12,\pm\frac32\). Thử: \(P(1)=6\neq0\), \(P(-1)=-18\ne0\); \(\displaystyle P\big(\frac12\big)=\frac18-\frac18-\frac12+\frac{13}2-6=0\) $\checkmark$; \(P(-2)=32+8-8-26-6=0\) $\checkmark$.
+\item Horner chia cho \(\displaystyle x-\frac12\) (hệ số \(2,-1,-2,13,-6\)): \(2;\ 0;\ -2;\ 12;\ 0\) $\Rightarrow$ thương \(2x^3-2x+12\). Chia tiếp cho \(x+2\): \(2;\ -4;\ 6;\ 0\) $\Rightarrow$ thương \(2x^2-4x+6=2(x^2-2x+3)\).
+\item \(P=\allowbreak \big(x-\tfrac12\big)(x+2)\cdot2(x^2-2x+3)=\allowbreak (2x-1)(x+2)(x^2-2x+3)\). Tam thức \(x^2-2x+3\) có \(\Delta'=1-3=-2<0\) $\Rightarrow$ vô nghiệm thực $\Rightarrow$ \(P\) chỉ có 2 nghiệm hữu tỉ là \(\displaystyle \frac12\) và \(-2\).
+\item Trên \(\mathbb R\): \(x^2-2x+3\) bất khả quy (mục 3.7). Trên \(\mathbb C\): nghiệm \(1\pm i\sqrt2\) (mục 3.6).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Nghiệm hữu tỉ: \(\displaystyle \frac12;\ -2\). \(\ \mathbb R\): \(P=(2x-1)(x+2)(x^2-2x+3)\); \(\ \mathbb C\): \(\displaystyle P=2\big(x-\frac12\big)(x+2)(x-1-i\sqrt2)(x-1+i\sqrt2)\).
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Các tổng đối xứng}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Viète (mục 3.6): \(\sigma_1=x_1+x_2+x_3=2\); \(\sigma_2=x_1x_2+x_2x_3+x_3x_1=3\); \(\sigma_3=x_1x_2x_3=5\).
+\item \(S_2=\sigma_1^2-2\sigma_2=4-6=-2\) \textit{(âm được vì có hai nghiệm phức không thực)}.
+\item Mỗi nghiệm thỏa \(x_i^3=2x_i^2-3x_i+5\). Cộng ba đẳng thức: \(S_3=2S_2-3\sigma_1+15=-4-6+15=5\).
+\item \(\displaystyle T=\dfrac{x_2^2x_3^2+x_3^2x_1^2+x_1^2x_2^2}{(x_1x_2x_3)^2}\); tử số \(=\sigma_2^2-2\sigma_1\sigma_3=9-20=-11\) $\Rightarrow$ \(\displaystyle T=-\dfrac{11}{25}\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(S_2=-2\); \(\ S_3=5\); \(\displaystyle \ T=-\dfrac{11}{25}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Ứng viên nghiệm hữu tỉ, tìm \(\displaystyle \frac12\), \(-2\) & 0,25\\
+Phân tích trên \(\mathbb R\), \(\mathbb C\) & 0,5\\
+\(S_2\), \(S_3\) & 0,5\\
+\(T\) & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 0. Kiến thức chuẩn bị):
+\begin{itemize}[nosep,leftmargin=*]
+\item §3.5 — Nghiệm, Horner, định lý Bézout, nghiệm bội
+\item §3.6 — Đa thức trên trường phức (ĐL cơ bản, Viète)
+\item §3.7 — Đa thức trên trường thực
+\item §3.8 — Giải phương trình bằng căn thức, nghiệm hữu tỉ
+\end{itemize}
+\smallskip\textbf{\color{c3}Kiến thức ngoài giáo trình:} \textbf{Hằng đẳng thức (lớp 8):} \((a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca)\); áp dụng cho \(a=x_2x_3\), \(b=x_3x_1\), \(c=x_1x_2\): \((ab+bc+ca)=x_1x_2x_3(x_1+x_2+x_3)=\sigma_3\sigma_1\).
+
+\bigskip
+\section*{Câu 6 (2 điểm) — Ma trận giao hoán – phương trình ma trận X$^2$ = A}
+\begin{dl}{Hướng suy nghĩ}
+\(A=I+N\) với \(N\) lũy linh; \(AX=XA\iff NX=XN\). Nhân \(N\) bên trái làm \textbf{dịch các dòng lên}, nhân bên phải làm \textbf{dịch các cột sang phải} $\Rightarrow$ so sánh từng phần tử. Câu b: nếu \(X^2=A\) thì \(XA=X^3=AX\) — tức \(X\) giao hoán với \(A\), nên \(X\) có dạng ở câu a; chỉ còn giải hệ ba ẩn.
+\end{dl}
+\textbf{\color{c5}Lời giải chi tiết.}\par
+\medskip\noindent\textbf{\color{c1}a) Ma trận giao hoán với \(A\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item \(A=I+N\), \(\displaystyle N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\). Vì \(IX=XI\) nên \(AX=XA\iff NX=XN\).
+\item Với \(X=(x_{ij})\): \[NX=\begin{pmatrix}x_{21}&x_{22}&x_{23}\\x_{31}&x_{32}&x_{33}\\0&0&0\end{pmatrix},\] \[\ XN=\begin{pmatrix}0&x_{11}&x_{12}\\0&x_{21}&x_{22}\\0&x_{31}&x_{32}\end{pmatrix}\] (mục 2.3).
+\item So sánh: \(x_{21}=0\), \(x_{22}=x_{11}\), \(x_{23}=x_{12}\); \(x_{31}=0\), \(x_{32}=x_{21}=0\), \(x_{33}=x_{22}=x_{11}\); dòng 3: \(x_{31}=x_{32}=0\) (đã có).
+\item Đặt \(x_{11}=a\), \(x_{12}=b\), \(x_{13}=c\) tự do: \(\displaystyle X=\begin{pmatrix}a&b&c\\0&a&b\\0&0&a\end{pmatrix}=aI+bN+cN^2\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\displaystyle X=\begin{pmatrix}a&b&c\\0&a&b\\0&0&a\end{pmatrix}\), \(a,b,c\in\mathbb R\) tùy ý.
+\end{ct}
+\medskip\noindent\textbf{\color{c1}b) Giải \(X^2=A\)}\par\smallskip
+\begin{enumerate}[leftmargin=*,label=\arabic*.,itemsep=3pt]
+\item Nếu \(X^2=A\) thì \(XA=X\cdot X^2=X^3=X^2\cdot X=AX\) $\Rightarrow$ theo câu a, \(X=aI+bN+cN^2\).
+\item \(I,N,N^2\) giao hoán với nhau và \(N^3=0\) $\Rightarrow$ \(X^2=a^2I+2abN+(b^2+2ac)N^2\) \textit{(khai triển như bình phương một tổng, bỏ các số hạng chứa \(N^3\), \(N^4\) — mục 2.6)}.
+\item \(X^2=A=I+N\) $\Leftrightarrow$ (vì \(I,N,N^2\) ĐLTT) \(a^2=1\), \(2ab=1\), \(b^2+2ac=0\).
+\item \(a=1\): \(\displaystyle b=\frac12\), \(\displaystyle c=-\frac{b^2}{2a}=-\frac18\). \(\ a=-1\): \(\displaystyle b=-\frac12\), \(\displaystyle c=\frac18\).
+\item Thử: \(\displaystyle \big(I+\frac12N-\frac18N^2\big)^2=\allowbreak I+N+\big(\frac14-\frac14\big)N^2=\allowbreak I+N\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) Có đúng hai ma trận: \[X=\pm\begin{pmatrix}1&\frac12&-\frac18\\0&1&\frac12\\0&0&1\end{pmatrix}.\]
+\end{ct}
+\begin{meo}{ghi nhớ}
+So sánh với khai triển \(\displaystyle \sqrt{1+t}=1+\frac12t-\frac18t^2+\cdots\): thay \(t=N\) (với \(N^3=0\)) ra đúng nghiệm trên.
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c1}Thang điểm}\par\smallskip
+\begin{tabular}{@{}p{15.5cm}r@{}}\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\\midrule
+Tính \(NX\), \(XN\) đúng & 0,5\\
+Kết luận dạng \(X\) ở câu a & 0,5\\
+Lập luận \(X\) giao hoán với \(A\) & 0,25\\
+Hệ \(a^2=1\), \(2ab=1\), \(b^2+2ac=0\) & 0,5\\
+Hai nghiệm & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\\bottomrule
+\end{tabular}\end{minipage}
+
+\medskip\textbf{\color{c1}Kiến thức sử dụng} (Chương 2. Ma trận – Phương pháp khử Gauss):
+\begin{itemize}[nosep,leftmargin=*]
+\item §2.3 — Nhân ma trận
+\item §2.6 — Lũy thừa ma trận
+\end{itemize}
+\smallskip\textbf{\color{c3}Kiến thức ngoài giáo trình:} \textbf{Hằng đẳng thức (lớp 8):} \((a+b+c)^2=a^2+b^2+c^2+2ab+2bc+2ca\) — dùng được cho ma trận khi các số hạng giao hoán với nhau.
+
+\bigskip
+\end{document}

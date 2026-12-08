@@ -25,6 +25,27 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 5 | Định thức | ✅ Hoàn thành | 4 bài giảng (≈ 21 + 23 + 22 + 27 phút) + 5 ôn nhanh | 10 | 14 | 42 | 15 | 27 | 24 |
 <!-- /PROGRESS-TABLE -->
 
+## 📝 Bài tập mẫu — đề thi thử học phần
+
+Mục **Bài tập mẫu** (`#/de`, nằm cạnh Chương 5 trên thanh điều hướng) có **6 đề tự luận, mỗi đề 90 phút, 10 điểm**. Mỗi đề có 6 câu, mỗi câu kiểm tra một chương (0 → 5). Đề 1 chép nguyên văn đề mẫu của giảng viên. Đề 2–6 giữ cùng cấu trúc, nhưng mỗi câu hỏi một nội dung khác và thứ tự chương được xáo (bảng đề × câu là một hình vuông Latin).
+
+<!-- EXAM-TABLE: skill giai-de tự cập nhật bảng này -->
+| Đề | Câu 1 | Câu 2 | Câu 3 | Câu 4 | Câu 5 | Câu 6 | Video giải |
+|---|---|---|---|---|---|---|---|
+| 1 (đề mẫu) | C0 · Euclid – Bézout | C1 · Chéo nhau, vuông góc chung | C2 · Biện luận hệ theo m | C3 · Cơ sở, tọa độ | C4 · Im, Ker, Im ⊕ Ker | C5 · Định thức cấp n ba đường chéo | ≈ 45 phút |
+| 2 | C1 · Tứ diện, hình chiếu, đối xứng | C0 · De Moivre, căn bậc 4 | C3 · Tổng và giao | C2 · Gauss–Jordan, XA = B | C5 · Cấp n (1 + aᵢ) | C4 · Ma trận trong cặp cơ sở | ≈ 43 phút |
+| 3 | C2 · Hạng theo m | C5 · Hệ Cramer theo m | C0 · Nghiệm bội, số dư | C4 · p(X+1) − p(X) | C1 · Đường – mặt, hình chiếu | C3 · Hệ vector chứa tham số | ≈ 44 phút |
+| 4 | C3 · Ma trận chuyển cơ sở | C4 · f từ ảnh cơ sở, f⁻¹ | C5 · Phụ hợp có tham số | C0 · Nhóm (G, ∗) | C2 · Aⁿ, đa thức triệt tiêu | C1 · Điểm – đường thẳng | ≈ 44 phút |
+| 5 | C4 · Đổi cơ sở, fⁿ | C2 · Điều kiện có nghiệm | C1 · Hai mặt phẳng, phân giác | C5 · det(\|i − j\|) | C3 · Không gian con của ℝ₃[X] | C0 · Bậc hai phức, phân thức | ≈ 45 phút |
+| 6 | C5 · Vandermonde, cấp n (x, a, b) | C3 · Sym ⊕ Skew trong M₂ | C4 · Cơ sở đối ngẫu | C1 · Đường cắt hai đường | C0 · Nghiệm hữu tỉ, Viète | C2 · Giao hoán, X² = A | ≈ 45 phút |
+<!-- /EXAM-TABLE -->
+
+Mỗi đề gồm:
+- Đề và **lời giải chi tiết**: hướng suy nghĩ, các bước có giải thích vì sao, thử lại, **thang điểm**, mục giáo trình đã dùng (bấm để mở lý thuyết hoặc video của chương). Mọi đáp số đã kiểm bằng SymPy.
+- Chế độ **làm bài 90 phút**: đồng hồ đếm ngược, tải lại trang vẫn giữ giờ. Sau khi nộp, tự chấm theo từng ý của thang điểm và lưu điểm.
+- **Video giải** có giọng đọc: đọc đề, nhận diện dạng, dừng để em tự làm, rồi giải chậm từng bước; có mục lục nhảy tới từng câu.
+- **PDF lời giải** soạn bằng LaTeX: `de-thi/deK.pdf` (nguồn `deK.tex`).
+
 ## ✨ Tính năng mỗi chương
 
 | Mục | Nội dung |
@@ -39,6 +60,7 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | ⚡ Mini game | Thử thách 60 giây (câu hỏi sinh ngẫu nhiên), Ghép cặp, Đúng/Sai siêu tốc |
 | 📱 Điện thoại | Giao diện kiểm tra tự động ở màn hình 360 px: không tràn ngang, không cắt chữ hay công thức |
 | ⏱️ Đề kiểm tra | Đề tính giờ theo cấu trúc THPT 2025, chấm điểm tự động |
+| 📝 Bài tập mẫu | 6 đề thi thử tự luận 90 phút phủ cả 6 chương: lời giải chi tiết + thang điểm, làm bài tính giờ có tự chấm, video giải chậm, PDF LaTeX |
 | 📒 Sổ lỗi sai · 🏆 Thành tích | Câu sai được ghi lại để luyện lại; XP, cấp độ, chuỗi ngày học, huy hiệu; xuất/nhập file tiến độ |
 | 📄 Tài liệu PDF | Bài giảng tóm tắt soạn bằng LaTeX (`bai-giang/chuongN.pdf`), kèm giáo trình gốc |
 
@@ -160,6 +182,14 @@ Trong thư mục dự án có skill **`dai-so-tt`** (`.claude/skills/dai-so-tt/`
 
 Skill sẽ đọc PDF chương và phần bài tập tương ứng, soạn video, lý thuyết, dạng bài, công cụ tương tác, flashcard và bài tập 4 dạng. Sau đó nó biên dịch bài giảng LaTeX, chạy thử web, cập nhật bảng tiến độ trong README, rồi commit và push lên GitHub.
 
+Thêm đề vào mục **Bài tập mẫu** bằng skill **`giai-de`** (`.claude/skills/giai-de/`):
+
+```
+/giai-de de_moi.png   # chép nguyên văn đề trong ảnh/PDF, giải, làm video + PDF, đưa lên web
+/giai-de 2            # tự sinh thêm 2 đề cùng cấu trúc (6 câu, 6 chương, 90 phút, xáo thứ tự)
+/giai-de              # tự sinh 1 đề mới
+```
+
 ## 🗂️ Cấu trúc
 
 ```
@@ -176,7 +206,11 @@ data/cN-solutions.js       Chương N: lời giải chi tiết dạng bài / TN 
 data/cN-solutions-essay.js Chương N: lời giải chi tiết bài tự luận (hướng suy nghĩ, từng bước)
 data/cN-video-k.js         Chương N: video bài giảng dài cho mục lớn thứ k
 bai-giang/chuongN.tex/pdf  bài giảng LaTeX (biên dịch bằng XeLaTeX, chạy 2 lần)
+data/de-thi/deK.js         Bài tập mẫu: đề số K (đề, lời giải chi tiết, thang điểm)
+data/de-thi/deK-video.js   Bài tập mẫu: video giải đề số K
+de-thi/deK.tex/pdf         Bài tập mẫu: PDF đề + lời giải (XeLaTeX)
 .claude/skills/dai-so-tt/  skill Claude Code để làm tiếp các chương
+.claude/skills/giai-de/    skill Claude Code để giải / sinh thêm đề thi thử
 ```
 
 ---

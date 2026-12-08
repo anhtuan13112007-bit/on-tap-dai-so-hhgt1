@@ -1,0 +1,389 @@
+% =========================================================
+%  ĐỀ THI THỬ — Đại số và Hình học giải tích 1 (TN1105) — ĐH Đà Lạt
+%  Web AT ĐSTT. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,beginpenalty=10000}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\sloppy
+\emergencystretch=2em
+\lhead{\small AT ĐSTT — Đề thi thử số 2}\rhead{\small Đại số và Hình học giải tích 1}
+\begin{document}
+\begin{center}
+{\small Tài liệu ôn tập cá nhân — đề luyện tập, không phải đề thi chính thức}\\[4pt]
+{\LARGE\bfseries\color{c1} AT ĐSTT — ĐỀ THI THỬ HỌC PHẦN}\\[2pt]
+{\Large\bfseries ĐẠI SỐ VÀ HÌNH HỌC GIẢI TÍCH 1}\\[6pt]
+{\Large\bfseries ĐỀ SỐ 2}\\[4pt]
+{\itshape Thời gian làm bài: 90 phút — Không sử dụng tài liệu}\\[3pt]
+{\footnotesize\itshape Nguồn: Đề tự soạn theo cấu trúc đề mẫu — nội dung trong giáo trình Tạ Lê Lợi}
+\end{center}
+\vspace{2pt}\hrule\vspace{8pt}
+\noindent\textbf{\color{c1}Câu 1} \textbf{(1,5 điểm):} Trong không gian \(Oxyz\) cho bốn điểm \(A(1;0;2)\), \(B(3;1;0)\), \(C(1;2;0)\), \(D(3;5;5)\).\par\vspace{2pt}\noindent a) Chứng minh rằng \(A,B,C,D\) không đồng phẳng. Tính thể tích tứ diện \(ABCD\) và độ dài đường cao kẻ từ \(D\).\par\vspace{2pt}\noindent b) Tìm tọa độ hình chiếu vuông góc \(H\) của \(D\) lên mặt phẳng \((ABC)\) và tọa độ điểm \(D'\) đối xứng với \(D\) qua mặt phẳng \((ABC)\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 2} \textbf{(1,5 điểm):} a) Tính \(w=\left(\dfrac{1+i\sqrt3}{1-i}\right)^{24}\).\par\vspace{2pt}\noindent b) Giải phương trình \(z^4=-8+8\sqrt3\,i\) trên \(\mathbb C\) (viết các nghiệm dưới dạng đại số) và cho biết các điểm biểu diễn nghiệm tạo thành hình gì trên mặt phẳng phức.
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 3} \textbf{(2 điểm):} Trong \(\mathbb R^4\) cho \(W_1=L(a_1,a_2,a_3)\) với \(a_1=(1,-1,0,2)\), \(a_2=(3,0,3,3)\), \(a_3=(5,-2,3,7)\) và
+\[W_2=\{(x_1,x_2,x_3,x_4)\in\mathbb R^4:\ x_1+x_2-x_3=0,\ x_2-x_4=0\}.\]
+a) Tìm một cơ sở và số chiều của \(W_1\) và của \(W_2\).\par\vspace{2pt}\noindent b) Tìm một cơ sở và số chiều của \(W_1+W_2\) và của \(W_1\cap W_2\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 4} \textbf{(2 điểm):} Cho các ma trận \(\displaystyle A=\begin{pmatrix}1&1&0&2\\2&3&1&4\\1&2&2&3\\0&1&2&2\end{pmatrix}\) và \(\displaystyle B=\begin{pmatrix}1&0&1&0\\0&1&0&1\end{pmatrix}\).\par\vspace{2pt}\noindent a) Chứng minh \(A\) khả nghịch và tìm \(A^{-1}\) bằng phương pháp Gauss–Jordan.\par\vspace{2pt}\noindent b) Tìm ma trận \(X\) thỏa mãn \(XA=B\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 5} \textbf{(1,5 điểm):} Cho định thức cấp \(n\):
+\[D_n=\begin{vmatrix}1+a_1&1&1&\cdots&1\\1&1+a_2&1&\cdots&1\\1&1&1+a_3&\cdots&1\\\vdots&\vdots&\vdots&\ddots&\vdots\\1&1&1&\cdots&1+a_n\end{vmatrix}.\]
+a) Tính \(D_n\) theo \(a_1,a_2,\dots,a_n\).\par\vspace{2pt}\noindent b) Giải phương trình \(D_n=0\) (ẩn \(x\)) khi \(a_1=a_2=\cdots=a_n=x\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu 6} \textbf{(1,5 điểm):} Cho ánh xạ tuyến tính \(f:\mathbb R^3\to\mathbb R^2\), \(f(x,y,z)=(x+2y-z,\ 2x-y+z)\).\par\vspace{2pt}\noindent a) Tìm ma trận của \(f\) đối với cặp cơ sở \(\mathcal B=\{u_1=(1,1,0),\ u_2=(0,1,1),\ u_3=(1,0,1)\}\) của \(\mathbb R^3\) và \(\mathcal B'=\{v_1=(1,1),\ v_2=(1,2)\}\) của \(\mathbb R^2\).\par\vspace{2pt}\noindent b) Tìm một cơ sở của \(\operatorname{Ker}f\) và của \(\operatorname{Im}f\).\par\vspace{2pt}\noindent c) Dùng ma trận ở câu a), tìm tọa độ của \(f(v)\) trong cơ sở \(\mathcal B'\), với \(v=(2,3,1)\).
+
+\vspace{5pt}
+\vspace{6pt}\begin{center}\textbf{— HẾT —}\end{center}
+\newpage
+\begin{center}
+{\LARGE\bfseries\color{c1} LỜI GIẢI CHI TIẾT VÀ THANG ĐIỂM}\\[3pt]
+{\large\bfseries ĐỀ SỐ 2} — {\itshape Đại số và Hình học giải tích 1}
+\end{center}
+
+\section*{Câu 1 (1,5 điểm) — Tứ diện: tích hỗn hợp, thể tích, đường cao, hình chiếu, đối xứng}
+\textbf{\color{c2}Đề bài.} Trong không gian \(Oxyz\) cho bốn điểm \(A(1;0;2)\), \(B(3;1;0)\), \(C(1;2;0)\), \(D(3;5;5)\).\par\vspace{2pt}\noindent a) Chứng minh rằng \(A,B,C,D\) không đồng phẳng. Tính thể tích tứ diện \(ABCD\) và độ dài đường cao kẻ từ \(D\).\par\vspace{2pt}\noindent b) Tìm tọa độ hình chiếu vuông góc \(H\) của \(D\) lên mặt phẳng \((ABC)\) và tọa độ điểm \(D'\) đối xứng với \(D\) qua mặt phẳng \((ABC)\).
+
+\begin{meo}{Hướng suy nghĩ}
+Bốn điểm đồng phẳng $\iff$ tích hỗn hợp \([\overrightarrow{AB},\overrightarrow{AC}]\cdot\overrightarrow{AD}=0\). Thể tích tứ diện \(=\frac16\) trị tuyệt đối tích hỗn hợp; đường cao \(h=\dfrac{3V}{S_{ABC}}\). Vector \([\overrightarrow{AB},\overrightarrow{AC}]\) cũng là vector pháp tuyến của \((ABC)\) $\Rightarrow$ viết phương trình mặt phẳng, rồi tìm \(H\) trên đường thẳng qua \(D\) vuông góc \((ABC)\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Không đồng phẳng, thể tích, đường cao}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(\overrightarrow{AB}=(2;1;-2)\), \(\overrightarrow{AC}=(0;2;-2)\), \(\overrightarrow{AD}=(2;5;3)\).
+\item \(\displaystyle [\overrightarrow{AB},\overrightarrow{AC}]=\left(\begin{vmatrix}1&-2\\2&-2\end{vmatrix};\begin{vmatrix}-2&2\\-2&0\end{vmatrix};\begin{vmatrix}2&1\\0&2\end{vmatrix}\right)=(2;4;4)\) {\itshape (mục 3.6, chú ý dấu ở thành phần giữa: định thức của cột 3, cột 1)}.
+\item Tích hỗn hợp (mục 3.7): \([\overrightarrow{AB},\overrightarrow{AC}]\cdot\overrightarrow{AD}=2\cdot2+4\cdot5+4\cdot3=36\neq0\) $\Rightarrow$ \(A,B,C,D\) \textbf{không đồng phẳng}.
+\item \(V_{ABCD}=\dfrac16\cdot|36|=6\) {\itshape (thể tích hình hộp dựng trên 3 cạnh là \(|\)tích hỗn hợp\(|\), tứ diện bằng \(\frac16\) hình hộp)}.
+\item \(S_{ABC}=\dfrac12\big\|[\overrightarrow{AB},\overrightarrow{AC}]\big\|=\dfrac12\sqrt{4+16+16}=3\) $\Rightarrow$ \(h_D=\dfrac{3V}{S_{ABC}}=\dfrac{18}{3}=6\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) Không đồng phẳng; \(V=6\); đường cao từ \(D\) bằng \(6\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Hình chiếu \(H\) và điểm đối xứng \(D'\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Mặt phẳng \((ABC)\) qua \(A(1;0;2)\), pháp tuyến \(\vec n=\frac12(2;4;4)=(1;2;2)\): \((x-1)+2y+2(z-2)=0\iff x+2y+2z-5=0\) (thử \(B\): \(3+2+0-5=0\) $\checkmark$; \(C\): \(1+4+0-5=0\) $\checkmark$).
+\item Kiểm tra lại đường cao bằng công thức khoảng cách (mục 4.3): \(d(D,(ABC))=\dfrac{|3+10+10-5|}{\sqrt{1+4+4}}=\dfrac{18}{3}=6\) $\checkmark$.
+\item Đường thẳng qua \(D\) vuông góc với \((ABC)\): \(x=3+k\), \(y=5+2k\), \(z=5+2k\). Thế vào mặt phẳng: \((3+k)+2(5+2k)+2(5+2k)-5=18+9k=0\Rightarrow k=-2\).
+\item \(H(1;1;1)\). \(H\) là trung điểm \(DD'\) $\Rightarrow$ \(D'=2H-D=(2-3;\,2-5;\,2-5)=(-1;-3;-3)\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(H(1;1;1)\), \(D'(-1;-3;-3)\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Tính đúng \([\overrightarrow{AB},\overrightarrow{AC}]\) & 0,25\\
+Tích hỗn hợp \(\ne0\) $\Rightarrow$ không đồng phẳng & 0,25\\
+\(V=6\), \(h=6\) & 0,25\\
+Phương trình \((ABC)\) & 0,25\\
+Tìm \(H\) & 0,25\\
+Tìm \(D'\) & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 1 (Không gian vector hình học): §3.6 Tích hữu hướng (tích vector); §3.7 Tích hỗn hợp; §4.2 Phương trình mặt phẳng; §4.3 Một số bài toán: vị trí, góc, khoảng cách, vuông góc chung.\par
+\bigskip
+
+\section*{Câu 2 (1,5 điểm) — Số phức: dạng lượng giác, de Moivre, căn bậc n}
+\textbf{\color{c2}Đề bài.} a) Tính \(w=\left(\dfrac{1+i\sqrt3}{1-i}\right)^{24}\).\par\vspace{2pt}\noindent b) Giải phương trình \(z^4=-8+8\sqrt3\,i\) trên \(\mathbb C\) (viết các nghiệm dưới dạng đại số) và cho biết các điểm biểu diễn nghiệm tạo thành hình gì trên mặt phẳng phức.
+
+\begin{meo}{Hướng suy nghĩ}
+Lũy thừa bậc cao $\Rightarrow$ chuyển tử và mẫu sang \textbf{dạng lượng giác}, chia thì chia modul – trừ argument, rồi dùng \textbf{de Moivre}. Phương trình \(z^n=w\): viết \(w=r(\cos\varphi+i\sin\varphi)\), các nghiệm là \(\sqrt[n]r\big(\cos\frac{\varphi+k2\pi}{n}+i\sin\frac{\varphi+k2\pi}{n}\big)\), \(k=0,\dots,n-1\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Tính \(w\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(1+i\sqrt3\): modul \(\sqrt{1+3}=2\), \(\cos\varphi=\frac12\), \(\sin\varphi=\frac{\sqrt3}2\) $\Rightarrow$ \(1+i\sqrt3=2\big(\cos\frac\pi3+i\sin\frac\pi3\big)\).
+\item \(1-i\): modul \(\sqrt2\), \(\cos\varphi=\frac1{\sqrt2}\), \(\sin\varphi=-\frac1{\sqrt2}\) $\Rightarrow$ \(1-i=\sqrt2\big(\cos(-\frac\pi4)+i\sin(-\frac\pi4)\big)\).
+\item Chia (mục 2.4: chia modul, trừ argument): \(\dfrac{1+i\sqrt3}{1-i}=\sqrt2\Big(\cos\big(\tfrac\pi3+\tfrac\pi4\big)+i\sin\big(\tfrac\pi3+\tfrac\pi4\big)\Big)=\sqrt2\big(\cos\frac{7\pi}{12}+i\sin\frac{7\pi}{12}\big)\).
+\item De Moivre: \(w=(\sqrt2)^{24}\big(\cos(24\cdot\frac{7\pi}{12})+i\sin(24\cdot\frac{7\pi}{12})\big)=2^{12}(\cos14\pi+i\sin14\pi)=4096\) {\itshape (\(14\pi\) là bội của \(2\pi\) nên \(\cos14\pi=1\), \(\sin14\pi=0\))}.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(w=4096\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Giải \(z^4=-8+8\sqrt3\,i\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(|-8+8\sqrt3 i|=\sqrt{64+192}=16\); \(\cos\varphi=-\frac12\), \(\sin\varphi=\frac{\sqrt3}2\) $\Rightarrow$ \(\varphi=\frac{2\pi}3\). Vậy \(-8+8\sqrt3 i=16\big(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\big)\).
+\item Căn bậc 4 (mục 2.5): \(z_k=\sqrt[4]{16}\Big(\cos\dfrac{\frac{2\pi}3+k2\pi}{4}+i\sin\dfrac{\frac{2\pi}3+k2\pi}{4}\Big)=2\Big(\cos\big(\tfrac\pi6+\tfrac{k\pi}2\big)+i\sin\big(\tfrac\pi6+\tfrac{k\pi}2\big)\Big)\), \(k=0,1,2,3\).
+\item \(k=0\): góc \(\frac\pi6\): \(z_0=2(\frac{\sqrt3}2+\frac12i)=\sqrt3+i\).\\ \(k=1\): góc \(\frac{2\pi}3\): \(z_1=-1+\sqrt3\,i\).\\ \(k=2\): góc \(\frac{7\pi}6\): \(z_2=-\sqrt3-i\).\\ \(k=3\): góc \(\frac{5\pi}3\): \(z_3=1-\sqrt3\,i\).
+\item Thử lại \(z_0\): \((\sqrt3+i)^2=2+2\sqrt3 i\); \((2+2\sqrt3i)^2=4-12+8\sqrt3i=-8+8\sqrt3i\) $\checkmark$.
+\item Bốn nghiệm có cùng modul 2, argument cách đều nhau \(\frac{\pi}{2}\) $\Rightarrow$ là 4 đỉnh của một \textbf{hình vuông} nội tiếp đường tròn tâm \(O\) bán kính 2 (cạnh \(2\sqrt2\)).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(z\in\{\sqrt3+i;\ -1+\sqrt3 i;\ -\sqrt3-i;\ 1-\sqrt3 i\}\) — bốn đỉnh một hình vuông nội tiếp đường tròn tâm \(O\), bán kính 2.
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Dạng lượng giác của \(1+i\sqrt3\) và \(1-i\) & 0,25\\
+Áp dụng de Moivre, \(w=4096\) & 0,5\\
+Dạng lượng giác của \(-8+8\sqrt3i\), công thức căn bậc 4 & 0,25\\
+Bốn nghiệm dạng đại số đúng & 0,25\\
+Nhận xét hình vuông & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 0 (Kiến thức chuẩn bị): §2.3 Biểu diễn số phức: modul, argument; §2.4 Nhân dạng lượng giác, công thức de Moivre; §2.5 Căn bậc n của số phức.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Giá trị lượng giác của góc đặc biệt (lớp 10):} \(\cos\frac\pi6=\frac{\sqrt3}2,\ \sin\frac\pi6=\frac12\); \(\cos\frac{2\pi}3=-\frac12,\ \sin\frac{2\pi}3=\frac{\sqrt3}2\); \(\cos\), \(\sin\) tuần hoàn chu kỳ \(2\pi\).\par
+\bigskip
+
+\section*{Câu 3 (2 điểm) — Tổng và giao của hai không gian con — công thức số chiều}
+\textbf{\color{c2}Đề bài.} Trong \(\mathbb R^4\) cho \(W_1=L(a_1,a_2,a_3)\) với \(a_1=(1,-1,0,2)\), \(a_2=(3,0,3,3)\), \(a_3=(5,-2,3,7)\) và
+\[W_2=\{(x_1,x_2,x_3,x_4)\in\mathbb R^4:\ x_1+x_2-x_3=0,\ x_2-x_4=0\}.\]
+a) Tìm một cơ sở và số chiều của \(W_1\) và của \(W_2\).\par\vspace{2pt}\noindent b) Tìm một cơ sở và số chiều của \(W_1+W_2\) và của \(W_1\cap W_2\).
+
+\begin{meo}{Hướng suy nghĩ}
+\(W_1\) cho bởi \textbf{hệ sinh} $\Rightarrow$ khử Gauss các dòng để lấy hạng. \(W_2\) cho bởi \textbf{phương trình} $\Rightarrow$ giải hệ thuần nhất, ẩn tự do sinh ra cơ sở. \(W_1+W_2=L(\text{cơ sở }W_1\cup\text{cơ sở }W_2)\). Giao: lấy vector tổng quát của \(W_1\) rồi ép thỏa phương trình của \(W_2\); kiểm tra bằng \(\dim(W_1\cap W_2)=\dim W_1+\dim W_2-\dim(W_1+W_2)\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Cơ sở của \(W_1\), \(W_2\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Xếp \(a_1,a_2,a_3\) thành dòng: \(D_2-3D_1=(0,3,3,-3)\), \(D_3-5D_1=(0,3,3,-3)\); rồi \(D_3-D_2=0\). Hạng bằng 2 {\itshape (mục 2.6: biến đổi sơ cấp không đổi không gian sinh)}; ta thấy \(a_3=2a_1+a_2\).
+\item \(W_1=L(a_1,a_2)\), \(a_1,a_2\) không tỉ lệ $\Rightarrow$ ĐLTT $\Rightarrow$ cơ sở \(\{a_1,a_2\}\), \(\dim W_1=2\).
+\item \(W_2\): từ hệ, \(x_4=x_2\), \(x_3=x_1+x_2\) với \(x_1,x_2\) tự do: \((x_1,x_2,x_1+x_2,x_2)=x_1(1,0,1,0)+x_2(0,1,1,1)\).
+\item Cơ sở của \(W_2\): \(\{b_1=(1,0,1,0),\ b_2=(0,1,1,1)\}\) (ĐLTT vì nhìn hai tọa độ đầu), \(\dim W_2=2\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(W_1\): cơ sở \(\{(1,-1,0,2),(3,0,3,3)\}\), \(\dim W_1=2\); \(W_2\): cơ sở \(\{(1,0,1,0),(0,1,1,1)\}\), \(\dim W_2=2\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Tổng và giao}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(W_1+W_2=L(a_1,a_2,b_1,b_2)\) (mục 3.1). Khử Gauss các dòng \(a_1,\ \frac13(a_2-3a_1)=(0,1,1,-1),\ b_1,\ b_2\):\\ \(b_1-a_1=(0,1,1,-2)\); trừ \((0,1,1,-1)\) được \((0,0,0,-1)\); \(b_2-(0,1,1,-1)=(0,0,0,2)\), trừ tiếp $\Rightarrow$ \(0\).
+\item Hạng bằng 3 $\Rightarrow$ \(\dim(W_1+W_2)=3\), một cơ sở là \(\{a_1,a_2,b_1\}\) (hoặc \(\{(1,-1,0,2),(0,1,1,-1),(0,0,0,1)\}\)).
+\item Công thức số chiều (mục 3.2): \(\dim(W_1\cap W_2)=2+2-3=1\).
+\item Tìm cụ thể: \(x\in W_1\iff x=\alpha a_1+\beta a_2=(\alpha+3\beta,\ -\alpha,\ 3\beta,\ 2\alpha+3\beta)\). Thế vào phương trình của \(W_2\):\\ • \(x_1+x_2-x_3=(\alpha+3\beta)-\alpha-3\beta=0\) — luôn đúng;\\ • \(x_2-x_4=-\alpha-2\alpha-3\beta=-3(\alpha+\beta)=0\iff\beta=-\alpha\).
+\item Vậy \(x=\alpha(a_1-a_2)=\alpha(-2,-1,-3,-1)\) $\Rightarrow$ \(W_1\cap W_2=L\big((2,1,3,1)\big)\). Thử: \(2+1-3=0\), \(1-1=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\dim(W_1+W_2)=3\), cơ sở \(\{a_1,a_2,b_1\}\) (thực ra \(W_1+W_2=\{x:\ x_1+x_2-x_3=0\}\)); \(\dim(W_1\cap W_2)=1\), cơ sở \(\{(2,1,3,1)\}\).
+\end{ct}
+
+\begin{meo}{ghi chú}
+Mọi vector \(a_1,a_2,b_1,b_2\) đều thỏa \(x_1+x_2-x_3=0\), nên \(W_1+W_2\) nằm trong siêu phẳng này (3 chiều); số chiều bằng 3 $\Rightarrow$ trùng siêu phẳng. Đây là cách kiểm tra nhanh kết quả.
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Cơ sở, số chiều \(W_1\) & 0,5\\
+Cơ sở, số chiều \(W_2\) & 0,5\\
+Cơ sở, số chiều \(W_1+W_2\) & 0,5\\
+Cơ sở, số chiều \(W_1\cap W_2\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 3 (Không gian vector): §1.2 Không gian vector con; §1.3 Không gian con sinh bởi một tập con; §2.6 Hạng của hệ vector; §3.1 Tổng, tổng trực tiếp; §3.2 Phần bù đại số, số đối chiều, công thức số chiều.\par
+\bigskip
+
+\section*{Câu 4 (2 điểm) — Ma trận ngược bằng Gauss–Jordan – phương trình ma trận}
+\textbf{\color{c2}Đề bài.} Cho các ma trận \(\displaystyle A=\begin{pmatrix}1&1&0&2\\2&3&1&4\\1&2&2&3\\0&1&2&2\end{pmatrix}\) và \(\displaystyle B=\begin{pmatrix}1&0&1&0\\0&1&0&1\end{pmatrix}\).\par\vspace{2pt}\noindent a) Chứng minh \(A\) khả nghịch và tìm \(A^{-1}\) bằng phương pháp Gauss–Jordan.\par\vspace{2pt}\noindent b) Tìm ma trận \(X\) thỏa mãn \(XA=B\).
+
+\begin{meo}{Hướng suy nghĩ}
+Gauss–Jordan (mục 3.7): biến đổi sơ cấp \textbf{dòng} trên \((A\mid I_4)\) đến khi vế trái thành \(I_4\); vế phải là \(A^{-1}\). Nếu giữa chừng xuất hiện một dòng 0 ở vế trái thì \(A\) không khả nghịch. Phương trình \(XA=B\): nhân \textbf{bên phải} hai vế với \(A^{-1}\).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Tìm \(A^{-1}\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(\displaystyle (A\mid I)=\left(\begin{array}{cccc|cccc}1&1&0&2&1&0&0&0\\2&3&1&4&0&1&0&0\\1&2&2&3&0&0&1&0\\0&1&2&2&0&0&0&1\end{array}\right)\).
+\item Cột 1: \(D_2-2D_1\), \(D_3-D_1\): \(\displaystyle \left(\begin{array}{cccc|cccc}1&1&0&2&1&0&0&0\\0&1&1&0&-2&1&0&0\\0&1&2&1&-1&0&1&0\\0&1&2&2&0&0&0&1\end{array}\right)\).
+\item Cột 2 (trụ ở \(D_2\)): \(D_1-D_2\), \(D_3-D_2\), \(D_4-D_2\): \(\displaystyle \left(\begin{array}{cccc|cccc}1&0&-1&2&3&-1&0&0\\0&1&1&0&-2&1&0&0\\0&0&1&1&1&-1&1&0\\0&0&1&2&2&-1&0&1\end{array}\right)\).
+\item Cột 3 (trụ ở \(D_3\)): \(D_1+D_3\), \(D_2-D_3\), \(D_4-D_3\): \(\displaystyle \left(\begin{array}{cccc|cccc}1&0&0&3&4&-2&1&0\\0&1&0&-1&-3&2&-1&0\\0&0&1&1&1&-1&1&0\\0&0&0&1&1&0&-1&1\end{array}\right)\).
+\item Cột 4 (trụ ở \(D_4\)): \(D_1-3D_4\), \(D_2+D_4\), \(D_3-D_4\): \(\displaystyle \left(\begin{array}{cccc|cccc}1&0&0&0&1&-2&4&-3\\0&1&0&0&-2&2&-2&1\\0&0&1&0&0&-1&2&-1\\0&0&0&1&1&0&-1&1\end{array}\right)\).
+\item Vế trái đã thành \(I_4\) $\Rightarrow$ \(A\) khả nghịch {\itshape (mục 3.7: \(A\) đưa được về \(I\) bằng biến đổi sơ cấp dòng $\iff$ \(A\) khả nghịch)}, và vế phải là \(A^{-1}\).
+\item Kiểm tra một phần tử: dòng 1 của \(A\) nhân cột 1 của \(A^{-1}\): \(1\cdot1+1\cdot(-2)+0\cdot0+2\cdot1=1\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\displaystyle A^{-1}=\begin{pmatrix}1&-2&4&-3\\-2&2&-2&1\\0&-1&2&-1\\1&0&-1&1\end{pmatrix}\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Giải \(XA=B\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(B\) cấp \(2\times4\), \(A\) cấp \(4\times4\) $\Rightarrow$ \(X\) cấp \(2\times4\). Nhân bên phải hai vế với \(A^{-1}\): \(XAA^{-1}=BA^{-1}\Rightarrow X=BA^{-1}\) {\itshape (phép nhân ma trận không giao hoán; viết \(A^{-1}B\) là sai và thậm chí không xác định)}.
+\item Dòng 1 của \(B\) là \((1,0,1,0)\) $\Rightarrow$ dòng 1 của \(X\) = dòng 1 + dòng 3 của \(A^{-1}\) \(=(1,-3,6,-4)\).
+\item Dòng 2 của \(B\) là \((0,1,0,1)\) $\Rightarrow$ dòng 2 của \(X\) = dòng 2 + dòng 4 của \(A^{-1}\) \(=(-1,2,-3,2)\).
+\item Thử lại dòng 1 của \(XA\): \((1,-3,6,-4)\cdot\) cột 1 của \(A\) \(=1-6+6-0=1\) $\checkmark$, cột 2: \(1-9+12-4=0\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\displaystyle X=\begin{pmatrix}1&-3&6&-4\\-1&2&-3&2\end{pmatrix}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Gauss–Jordan đúng các bước, kết luận khả nghịch & 0,75\\
+\(A^{-1}\) đúng & 0,5\\
+Lập luận \(X=BA^{-1}\) (nhân bên phải) & 0,25\\
+Tính đúng \(X\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 2 (Ma trận – Phương pháp khử Gauss): §2.4 Ma trận ngược; §3.7 Phương pháp Gauss–Jordan tính ma trận ngược.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Nhân ma trận theo dòng (Chương II, mục 2.3):} dòng \(i\) của \(BC\) là tổ hợp tuyến tính các dòng của \(C\) với hệ số là các phần tử của dòng \(i\) của \(B\) — giúp tính \(BA^{-1}\) rất nhanh.\par
+\bigskip
+
+\section*{Câu 5 (1,5 điểm) — Định thức cấp n: tách cột, truy hồi}
+\textbf{\color{c2}Đề bài.} Cho định thức cấp \(n\):
+\[D_n=\begin{vmatrix}1+a_1&1&1&\cdots&1\\1&1+a_2&1&\cdots&1\\1&1&1+a_3&\cdots&1\\\vdots&\vdots&\vdots&\ddots&\vdots\\1&1&1&\cdots&1+a_n\end{vmatrix}.\]
+a) Tính \(D_n\) theo \(a_1,a_2,\dots,a_n\).\par\vspace{2pt}\noindent b) Giải phương trình \(D_n=0\) (ẩn \(x\)) khi \(a_1=a_2=\cdots=a_n=x\).
+
+\begin{meo}{Hướng suy nghĩ}
+Cột cuối \(=(1,\dots,1,1)^T+(0,\dots,0,a_n)^T\): dùng tính \textbf{đa tuyến tính} (D1) tách \(D_n\) thành tổng hai định thức. Định thức thứ hai khai triển theo cột cuối ra \(a_nD_{n-1}\); định thức thứ nhất có cột cuối toàn số 1 — trừ cột cuối khỏi các cột khác để được ma trận tam giác.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Tính \(D_n\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Tách cột \(n\): \(\displaystyle D_n=\Delta_n+\begin{vmatrix}1+a_1&\cdots&1&0\\\vdots&&\vdots&\vdots\\1&\cdots&1+a_{n-1}&0\\1&\cdots&1&a_n\end{vmatrix}\), trong đó \(\Delta_n\) có cột cuối toàn số 1 {\itshape (mục 2.2, tính chất (D1): định thức tuyến tính theo từng cột)}.
+\item Định thức thứ hai: khai triển theo cột cuối (chỉ có \(a_n\)) $\Rightarrow$ bằng \(a_nD_{n-1}\).
+\item Trong \(\Delta_n\): lấy cột \(j\) trừ cột \(n\) với mọi \(j< n\) (không đổi định thức). Cột \(j\) trở thành \((0,\dots,a_j,\dots,0)^T\) $\Rightarrow$ ma trận \textbf{tam giác trên} với đường chéo \(a_1,\dots,a_{n-1},1\) $\Rightarrow$ \(\Delta_n=a_1a_2\cdots a_{n-1}\).
+\item Công thức truy hồi: \(D_n=a_nD_{n-1}+a_1a_2\cdots a_{n-1}\), với \(D_1=1+a_1\).
+\item Quy nạp: giả sử \(D_{n-1}=a_1\cdots a_{n-1}+\sum_{i=1}^{n-1}\prod_{j\neq i,\,j\le n-1}a_j\). Khi đó \(D_n=a_1\cdots a_n+\sum_{i=1}^{n-1}\prod_{j\neq i}a_j+a_1\cdots a_{n-1}=a_1\cdots a_n+\sum_{i=1}^{n}\prod_{j\neq i}a_j\).
+\item Khi mọi \(a_i\neq0\) có thể viết gọn: \(D_n=a_1a_2\cdots a_n\Big(1+\dfrac1{a_1}+\dfrac1{a_2}+\cdots+\dfrac1{a_n}\Big)\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(D_n=a_1a_2\cdots a_n+\displaystyle\sum_{i=1}^{n}a_1\cdots a_{i-1}a_{i+1}\cdots a_n\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) Giải \(D_n=0\) khi mọi \(a_i=x\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Thay \(a_i=x\): tích \(a_1\cdots a_n=x^n\); mỗi tích bỏ đi một thừa số là \(x^{n-1}\), có \(n\) tích như vậy $\Rightarrow$ \(D_n=x^n+nx^{n-1}=x^{n-1}(x+n)\).
+\item \(D_n=0\iff x=-n\) hoặc \(x^{n-1}=0\). Với \(n\ge2\): thêm nghiệm \(x=0\); với \(n=1\): \(D_1=1+x\) chỉ có nghiệm \(x=-1\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(n=1\): \(x=-1\); \(\ n\ge2\): \(x\in\{0;\ -n\}\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Tách cột, lập được \(D_n=a_nD_{n-1}+a_1\cdots a_{n-1}\) & 0,5\\
+Quy nạp ra công thức đúng & 0,5\\
+Câu b đúng, xét đủ trường hợp & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 5 (Định thức): §2.2 Tính đa tuyến tính, thay phiên (D1)–(D4), các hệ quả; §3.1 Tính định thức bằng biến đổi sơ cấp.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Quy nạp toán học (lớp 11):} chứng minh đúng với \(n=1\), giả sử đúng với \(n-1\) rồi chứng minh đúng với \(n\).\par
+\bigskip
+
+\section*{Câu 6 (1,5 điểm) — Ma trận của ánh xạ tuyến tính trong cặp cơ sở – Ker, Im}
+\textbf{\color{c2}Đề bài.} Cho ánh xạ tuyến tính \(f:\mathbb R^3\to\mathbb R^2\), \(f(x,y,z)=(x+2y-z,\ 2x-y+z)\).\par\vspace{2pt}\noindent a) Tìm ma trận của \(f\) đối với cặp cơ sở \(\mathcal B=\{u_1=(1,1,0),\ u_2=(0,1,1),\ u_3=(1,0,1)\}\) của \(\mathbb R^3\) và \(\mathcal B'=\{v_1=(1,1),\ v_2=(1,2)\}\) của \(\mathbb R^2\).\par\vspace{2pt}\noindent b) Tìm một cơ sở của \(\operatorname{Ker}f\) và của \(\operatorname{Im}f\).\par\vspace{2pt}\noindent c) Dùng ma trận ở câu a), tìm tọa độ của \(f(v)\) trong cơ sở \(\mathcal B'\), với \(v=(2,3,1)\).
+
+\begin{meo}{Hướng suy nghĩ}
+Cột \(j\) của ma trận \(M_{\mathcal B}^{\mathcal B'}(f)\) là \textbf{tọa độ của \(f(u_j)\) trong \(\mathcal B'\)} (mục 2.2). Lập công thức tọa độ tổng quát trong \(\mathcal B'\) một lần rồi áp dụng cho cả ba ảnh. Ker: giải hệ thuần nhất 2 phương trình 3 ẩn; Im: dùng định lý số chiều. Câu c: \([f(v)]_{\mathcal B'}=M\,[v]_{\mathcal B}\) (mục 2.3).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}a) Ma trận trong cặp cơ sở}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Ảnh các vector cơ sở: \(f(u_1)=f(1,1,0)=(3,1)\); \(f(u_2)=f(0,1,1)=(1,0)\); \(f(u_3)=f(1,0,1)=(0,3)\).
+\item Tọa độ của \((a,b)\) trong \(\mathcal B'\): \((a,b)=\alpha(1,1)+\beta(1,2)\iff\alpha+\beta=a,\ \alpha+2\beta=b\iff\beta=b-a,\ \alpha=2a-b\).
+\item \(f(u_1)=(3,1)\): \(\alpha=5\), \(\beta=-2\). \(\ f(u_2)=(1,0)\): \(\alpha=2\), \(\beta=-1\). \(\ f(u_3)=(0,3)\): \(\alpha=-3\), \(\beta=3\).
+\item Xếp các tọa độ thành \textbf{cột}: \(\displaystyle M_{\mathcal B}^{\mathcal B'}(f)=\begin{pmatrix}5&2&-3\\-2&-1&3\end{pmatrix}\). Thử: \(5v_1-2v_2=(3,1)\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+a) \(\displaystyle M_{\mathcal B}^{\mathcal B'}(f)=\begin{pmatrix}5&2&-3\\-2&-1&3\end{pmatrix}\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}b) \(\operatorname{Ker}f\) và \(\operatorname{Im}f\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(\operatorname{Ker}f\): \(\displaystyle \begin{cases}x+2y-z=0\\2x-y+z=0\end{cases}\). Cộng hai phương trình: \(3x+y=0\Rightarrow y=-3x\); \(z=x+2y=-5x\).
+\item \(\operatorname{Ker}f=\{(x,-3x,-5x)\}=L\big((1,-3,-5)\big)\), \(\dim\operatorname{Ker}f=1\).
+\item Định lý số chiều (mục 1.3): \(\dim\operatorname{Im}f=3-1=2=\dim\mathbb R^2\) $\Rightarrow$ \(\operatorname{Im}f=\mathbb R^2\) (\(f\) toàn ánh), một cơ sở là \(\{(1,0),(0,1)\}\) (hoặc \(\{f(u_1),f(u_2)\}=\{(3,1),(1,0)\}\)).
+\end{enumerate}
+\begin{ct}{Đáp số}
+b) \(\operatorname{Ker}f\): cơ sở \(\{(1,-3,-5)\}\); \(\operatorname{Im}f=\mathbb R^2\), cơ sở \(\{(1,0),(0,1)\}\).
+\end{ct}
+
+\medskip\noindent\textbf{\color{c2}c) Tọa độ của \(f(v)\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Tọa độ của \(v=(2,3,1)\) trong \(\mathcal B\): \(v=au_1+bu_2+cu_3\iff a+c=2,\ a+b=3,\ b+c=1\). Cộng cả ba: \(a+b+c=3\) $\Rightarrow$ \(a=2\), \(b=1\), \(c=0\).
+\item \(\displaystyle [f(v)]_{\mathcal B'}=M\,[v]_{\mathcal B}=\begin{pmatrix}5&2&-3\\-2&-1&3\end{pmatrix}\begin{pmatrix}2\\1\\0\end{pmatrix}=\begin{pmatrix}12\\-5\end{pmatrix}\).
+\item Kiểm tra trực tiếp: \(f(v)=(2+6-1,\ 4-3+1)=(7,2)\) và \(12(1,1)-5(1,2)=(7,2)\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+c) \([f(v)]_{\mathcal B'}=(12;\,-5)\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Tính \(f(u_j)\) và công thức tọa độ trong \(\mathcal B'\) & 0,25\\
+Ma trận đúng (xếp theo cột) & 0,5\\
+Ker, Im đúng & 0,5\\
+Câu c đúng & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 4 (Ánh xạ tuyến tính): §1.3 Im – Ker – hạng, định lý số chiều; §2.2 Ma trận biểu diễn ánh xạ tuyến tính; §2.3 Quan hệ giữa ánh xạ tuyến tính và ma trận.\par
+\bigskip
+
+\end{document}

@@ -495,3 +495,26 @@ details.detail > summary { cursor: pointer; padding: 8px 12px; font-weight: 700;
   .subtitle .spk { display: none; }
 }
 .lbl .katex, .kind .katex, .stitle .katex { text-transform: none; }
+
+/* ---------- Bài tập mẫu (đề thi thử) ---------- */
+.de-ch { display: inline-block; min-width: 30px; text-align: center; padding: 1px 7px; border-radius: 7px; font-family: var(--mono); font-size: 12px; font-weight: 800; color: #06101f; background: var(--c); }
+.de-grid td, .de-grid th { text-align: center; white-space: nowrap; }
+.de-grid td a { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text); }
+.de-grid small { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.de-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.de-card ul { font-size: 13px; }
+.de-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.de-topic { color: var(--text); font-family: var(--sans, inherit); font-size: 13px; }
+.de-paper { border-style: dashed; }
+.de-paper-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.de-pq { margin: 10px 0; line-height: 1.65; }
+.de-pq, .de-q .q-text, .de-q .detail-body { overflow-x: auto; overflow-y: hidden; }
+.de-rub { margin-top: 10px; width: 100%; }
+.de-rub td:last-child, .de-rub th:last-child { text-align: right; width: 64px; }
+.de-note { width: 100%; margin-top: 6px; resize: vertical; }
+.de-grade { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.de-gi { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card2); font-size: 14px; }
+.de-gi select { padding: 3px 6px; border-radius: 6px; background: var(--card); color: var(--text); border: 1px solid var(--line); }
+/* nội dung bước trong slide video được co theo khung để công thức inline xuống dòng tại dấu =, + (không bị cắt mép phải trên điện thoại) */
+.stage .step > span, .stage .step > div { min-width: 0; flex: 1 1 auto; }
+.stage .frag .katex-display { overflow-x: auto; overflow-y: hidden; }

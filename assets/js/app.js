@@ -48,6 +48,7 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
             <a class="btn primary" href="#/c/${lastCh}/video">▶ Học Chương ${lastCh}</a>
             <a class="btn" href="#/c/0/practice">🎯 Luyện tập ngay</a>
+            <a class="btn" href="#/de">📝 Bài tập mẫu — đề thi thử</a>
             <a class="btn ghost" href="#roadmap">Lộ trình học ↓</a>
           </div>
         </div>
@@ -69,6 +70,9 @@
       </div>
       <div class="section-title"><h2>📚 Các chương</h2><span class="mono">// giáo trình Tạ Lê Lợi — ĐH Đà Lạt</span></div>
       <div class="grid g3" id="chapters"></div>
+      <div class="section-title"><h2>📝 Bài tập mẫu — đề thi thử học phần</h2><span class="mono">// 6 đề · 90 phút · mỗi câu một chương</span></div>
+      <a class="card chapter-card" href="#/de" style="--accent:#f59e0b;display:block"><div class="glow"></div><span class="code">ĐỀ THI THỬ · TỰ LUẬN 90 PHÚT</span><h3>${(D.exams || []).length} đề thi thử phủ cả 6 chương (Chương 0 → 5)</h3>
+        <p class="muted" style="margin:6px 0 0">Đề 1 là đề mẫu của giảng viên, Đề 2–6 cùng cấu trúc nhưng đổi nội dung và xáo thứ tự câu. Mỗi đề có lời giải chi tiết + thang điểm, chế độ làm bài tính giờ có tự chấm, video giải chậm từng bước và file PDF lời giải soạn bằng LaTeX.</p></a>
       <div class="section-title"><h2>🧠 Bí kíp học để nhớ lâu</h2></div>
       <div class="grid g4">
         <div class="card"><h3>🔁 Gợi nhớ chủ động</h3><p class="muted">Đừng đọc lại — hãy <b>tự hỏi</b> rồi trả lời (flashcard, trắc nghiệm). Não nhớ cái nó phải “lôi ra”.</p></div>
@@ -700,6 +704,141 @@
   }
 
   /* =========================================================
+     BÀI TẬP MẪU — đề thi thử tự luận 90 phút (data/de-thi/deK.js + deK-video.js)
+     #/de · #/de/K · #/de/K/thi · #/de/K/video[/Câu n] · #/de/K/pdf
+     ========================================================= */
+  const DE_TABS = [["de", "📝", "Đề & lời giải"], ["thi", "⏱️", "Làm bài 90 phút"], ["video", "🎬", "Video giải chi tiết"], ["pdf", "📄", "PDF lời giải"]];
+  const fmtP = (p) => String(p).replace(".", ",");
+  const chipCh = (ch) => `<span class="de-ch" style="--c:${COURSE[ch].color}" title="Chương ${ch}. ${esc(COURSE[ch].title)}">C${ch}</span>`;
+  const deHist = (id) => ((S.de = S.de || {})[id] = S.de[id] || []);
+  function deSolHTML(E, q, open) {
+    const rub = `<table class="steps-table de-rub"><tr><th>Thang điểm</th><th>Điểm</th></tr>${q.rubric.map((r) => `<tr><td>${r[0]}</td><td class="mono">${fmtP(r[1])}</td></tr>`).join("")}<tr><td><b>Tổng câu ${q.n}</b></td><td class="mono"><b>${fmtP(q.pts)}</b></td></tr></table>`;
+    const vid = E.video ? `<a class="btn sm" href="#/de/${E.id}/video/${encodeURIComponent("Câu " + q.n)}">🎬 Xem đoạn video giải câu ${q.n}</a>` : "";
+    return `<details class="detail" ${open ? "open" : ""}><summary>📖 Lời giải chi tiết &amp; thang điểm</summary><div class="detail-body">
+      <div class="idea-box"><div class="i-h">🧠 Hướng suy nghĩ</div>${q.idea}</div>${q.sol}${rub}
+      ${D.kbHTML(q.ch, { kb: q.kb, x: q.x }).replace("Kiến thức sử dụng (mục trong giáo trình)", `Kiến thức sử dụng — Chương ${q.ch}. ${esc(COURSE[q.ch].title)}`)}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${vid}<a class="btn sm ghost" href="#/c/${q.ch}/methods">🧭 Ôn dạng bài Chương ${q.ch}</a></div></div></details>`;
+  }
+  const deHead = (E, q) => `<div class="q-head"><span class="qn">Câu ${q.n}</span><span>${fmtP(q.pts)} điểm</span>${chipCh(q.ch)}<span class="de-topic">${esc(q.topic)}</span></div>`;
+
+  function pageDeList() {
+    const ex = D.exams || [];
+    const el = h(`<div>
+      <div class="ch-head"><div class="ring" style="--p:100"><span>📝</span></div>
+        <div><div class="mono muted" style="font-size:12px">BÀI TẬP MẪU · ĐỀ THI THỬ HỌC PHẦN</div><h1>Bài tập mẫu — ${ex.length} đề thi thử</h1>
+        <div class="muted">Tự luận · 90 phút · 6 câu, mỗi câu kiểm tra một chương (0 → 5) · thứ tự chương được xáo giữa các đề</div></div></div>
+      <div class="card"><h3>🧩 Cấu trúc các đề</h3>
+        <p class="muted" style="margin-top:0">Đề 1 chép nguyên văn từ đề mẫu của giảng viên; Đề 2–6 soạn cùng cấu trúc, mỗi đề hỏi một nội dung khác nhau của từng chương. Bảng cho biết <b>câu nào thuộc chương nào</b> (bấm vào ô để mở câu đó):</p>
+        <div style="overflow-x:auto"><table class="steps-table de-grid"><tr><th>Đề</th>${[1, 2, 3, 4, 5, 6].map((n) => `<th>Câu ${n}</th>`).join("")}</tr>
+        ${ex.map((E) => `<tr><td><a href="#/de/${E.id}"><b>${E.id}</b></a></td>${E.q.map((q) => `<td><a href="#/de/${E.id}" data-q="${q.n}">${chipCh(q.ch)}<small>${fmtP(q.pts)}đ</small></a></td>`).join("")}</tr>`).join("")}</table></div>
+        <div class="de-legend">${COURSE.map((c) => `<span>${chipCh(c.id)} ${esc(c.title)}</span>`).join("")}</div></div>
+      <div class="section-title"><h2>📚 Chọn đề</h2><span class="mono">// làm bài → tự chấm theo thang điểm → xem video giải</span></div>
+      <div class="grid g3">${ex.map((E) => {
+        const hs = deHist(E.id), best = hs.length ? Math.max(...hs.map((x) => x.score)) : null;
+        const st = E.video ? D.videoStats(E.video) : null;
+        return `<div class="card chapter-card de-card" style="--accent:${COURSE[E.q[0].ch].color}"><div class="glow"></div>
+          <span class="code">${E.icon} ĐỀ SỐ ${E.id} · 90 PHÚT</span><h3>${esc(E.title)}</h3>
+          <div class="muted" style="font-size:13px">${esc(E.src)}</div>
+          <ul>${E.q.map((q) => `<li>Câu ${q.n} (${fmtP(q.pts)}đ) — C${q.ch}: ${esc(q.topic)}</li>`).join("")}</ul>
+          <div class="de-btns"><a class="btn sm primary" href="#/de/${E.id}">📝 Đề & lời giải</a><a class="btn sm" href="#/de/${E.id}/thi">⏱️ Làm bài</a>${E.video ? `<a class="btn sm" href="#/de/${E.id}/video">🎬 Video · ${D.fmtMin(st.sec)}</a>` : ""}<a class="btn sm ghost" href="#/de/${E.id}/pdf">📄 PDF</a></div>
+          <div class="muted mono" style="font-size:12px;margin-top:6px">${best == null ? "Chưa làm bài" : `Điểm tự chấm cao nhất: ${best.toFixed(2)} / 10 · ${hs.length} lần`}</div></div>`;
+      }).join("")}</div></div>`);
+    $$("[data-q]", el).forEach((a) => (a.onclick = () => sessionStorage.setItem("dstt-de-q", a.dataset.q)));
+    app().innerHTML = ""; app().appendChild(el); D.math(el);
+  }
+
+  function pageDe(id, tab, sub) {
+    const E = (D.exams || []).find((e) => String(e.id) === String(id));
+    if (!E) return pageDeList();
+    tab = tab || "de";
+    const el = h(`<div>
+      <div class="ch-head"><div class="ring" style="--p:100"><span>${E.icon}</span></div>
+        <div><div class="mono muted" style="font-size:12px"><a href="#/de">BÀI TẬP MẪU</a> · ĐỀ SỐ ${E.id}</div><h1>${esc(E.title)} — Đại số &amp; HHGT 1</h1>
+        <div class="muted">Thời gian 90 phút · 6 câu tự luận · thang điểm 10 · ${esc(E.src)}</div></div></div>
+      <div class="layout"><nav class="side">${DE_TABS.map(([k, ic, nm]) => `<a href="#/de/${E.id}/${k}" class="${k === tab ? "active" : ""}">${ic} ${nm}</a>`).join("")}<div class="sep"></div>
+        ${(D.exams || []).map((x) => `<a href="#/de/${x.id}/${tab}" class="${x === E ? "active" : ""}" style="font-size:13px">${x.icon} Đề số ${x.id}</a>`).join("")}</nav>
+      <section class="content" id="tab"></section></div></div>`);
+    app().innerHTML = ""; app().appendChild(el);
+    const T = el.querySelector("#tab");
+    ({ de: deTabView, thi: deTabExam, video: deTabVideo, pdf: deTabPdf }[tab] || deTabView)(T, E, sub);
+    D.math(T);
+  }
+
+  function deTabView(T, E) {
+    T.innerHTML = `<div class="toolbar"><a class="btn primary" href="#/de/${E.id}/thi">⏱️ Làm bài 90 phút</a>${E.video ? `<a class="btn" href="#/de/${E.id}/video">🎬 Video giải</a>` : ""}<a class="btn ghost" href="#/de/${E.id}/pdf">📄 PDF lời giải</a><button class="btn ghost" id="de-all">📖 Mở / đóng mọi lời giải</button></div>
+      <div class="card de-paper"><div class="de-paper-h"><b>ĐỀ SỐ ${E.id}</b><span class="muted">Thời gian làm bài: 90 phút — Không sử dụng tài liệu</span></div>
+      ${E.q.map((q) => `<div class="de-pq"><b>Câu ${q.n} (${fmtP(q.pts)} điểm):</b> ${q.q}</div>`).join("")}<div class="muted" style="text-align:center;margin-top:8px">— HẾT —</div></div>
+      <div class="section-title"><h2>📖 Lời giải chi tiết từng câu</h2><span class="mono">// hướng suy nghĩ → từng bước → đáp số → thang điểm</span></div>
+      ${E.q.map((q) => `<div class="card q-card de-q" id="de-q${q.n}">${deHead(E, q)}<div class="q-text">${q.q}</div>${deSolHTML(E, q, false)}</div>`).join("")}`;
+    T.querySelector("#de-all").onclick = () => { const ds = $$(".de-q details", T), open = !ds.every((d) => d.open); ds.forEach((d) => (d.open = open)); };
+    const go = sessionStorage.getItem("dstt-de-q"); sessionStorage.removeItem("dstt-de-q");
+    if (go) setTimeout(() => { const c = T.querySelector("#de-q" + go); if (c) { c.querySelector("details").open = true; D.math(c); c.scrollIntoView({ behavior: "smooth" }); } }, 150);
+  }
+
+  function deTabExam(T, E) {
+    const KEY = "dstt-de-run-" + E.id, LIM = 90 * 60;
+    const hs = deHist(E.id).slice(-5).reverse();
+    const intro = () => {
+      T.innerHTML = `<div class="card"><h3>⏱️ Làm bài thi thử — Đề số ${E.id}</h3>
+        <ol class="muted" style="line-height:1.7"><li>Chuẩn bị giấy nháp, làm bài <b>ra giấy</b> như thi thật (không dùng tài liệu, không dùng máy tính).</li><li>Đồng hồ đếm ngược <b>90 phút</b>; tải lại trang vẫn giữ giờ. Khi hết giờ bài tự nộp.</li><li>Nộp bài xong, lời giải và <b>thang điểm</b> hiện ra: đánh dấu các ý em làm đúng để tự chấm.</li></ol>
+        <button class="btn primary" id="de-start">▶ Bắt đầu làm bài</button>
+        ${hs.length ? `<h4 style="margin-bottom:4px">Lịch sử gần đây</h4><table class="steps-table" style="width:auto"><tr><th>Ngày</th><th>Điểm tự chấm</th><th>Thời gian</th></tr>${hs.map((x) => `<tr><td>${x.date}</td><td><b>${x.score.toFixed(2)}</b></td><td>${Math.floor(x.sec / 60)}′${String(x.sec % 60).padStart(2, "0")}″</td></tr>`).join("")}</table>` : ""}</div>`;
+      T.querySelector("#de-start").onclick = () => { sessionStorage.setItem(KEY, Date.now()); run(); };
+    };
+    const run = () => {
+      const t0 = +sessionStorage.getItem(KEY);
+      T.innerHTML = `<div class="exam-bar"><span class="clock">90:00</span><span class="muted">Đề số ${E.id} · làm ra giấy</span><span class="spacer"></span><button class="btn violet" id="de-sub">📤 Nộp bài &amp; tự chấm</button></div>
+        ${E.q.map((q) => `<div class="card q-card">${deHead(E, q)}<div class="q-text">${q.q}</div><textarea class="inp de-note" data-n="${q.n}" rows="2" placeholder="Ghi đáp số / ý chính của em (không bắt buộc)"></textarea></div>`).join("")}`;
+      D.math(T);
+      const clock = T.querySelector(".clock");
+      const tick = () => {
+        const left = LIM - Math.floor((Date.now() - t0) / 1000);
+        clock.textContent = `${String(Math.max(0, Math.floor(left / 60))).padStart(2, "0")}:${String(Math.max(0, left % 60)).padStart(2, "0")}`;
+        if (left === 600) D.toast("⏰ Còn 10 phút — soát lại bài nhé!");
+        if (left <= 0) { clearInterval(iv); grade(true); }
+      };
+      const iv = setInterval(() => { if (!document.body.contains(clock)) return clearInterval(iv); tick(); }, 1000); tick();
+      onLeave(() => clearInterval(iv));
+      T.querySelector("#de-sub").onclick = () => { if (confirm("Nộp bài và xem lời giải để tự chấm?")) { clearInterval(iv); grade(false); } };
+    };
+    const grade = (auto) => {
+      const t0 = +sessionStorage.getItem(KEY), sec = Math.min(LIM, Math.round((Date.now() - t0) / 1000)); sessionStorage.removeItem(KEY);
+      const notes = {}; $$(".de-note", T).forEach((x) => (notes[x.dataset.n] = x.value.trim()));
+      T.innerHTML = `<div class="exam-bar"><span>${auto ? "⏰ Hết giờ — " : ""}Tự chấm:</span><span class="clock" id="de-score">0,00 / 10</span><span class="muted">${Math.floor(sec / 60)} phút ${sec % 60} giây</span><span class="spacer"></span><button class="btn primary" id="de-save">💾 Lưu điểm</button></div>
+        <p class="muted">Đọc lời giải của từng câu rồi <b>tích vào các ý em làm đúng</b> trong thang điểm (ý đúng một phần thì bỏ qua hoặc chọn nửa điểm).</p>
+        ${E.q.map((q) => `<div class="card q-card de-q">${deHead(E, q)}<div class="q-text">${q.q}</div>${notes[q.n] ? `<div class="callout">✍️ Bài làm của em: ${esc(notes[q.n])}</div>` : ""}
+          <div class="de-grade">${q.rubric.map((r, i) => `<label class="de-gi"><select data-p="${r[1]}"><option value="0">0</option><option value="0.5">½</option><option value="1">✔</option></select><span>${r[0]}</span><b class="mono">${fmtP(r[1])}đ</b></label>`).join("")}</div>${deSolHTML(E, q, true)}</div>`).join("")}`;
+      D.math(T);
+      const sum = () => $$(".de-grade select", T).reduce((a, s) => a + s.value * s.dataset.p, 0);
+      const show = () => { T.querySelector("#de-score").textContent = sum().toFixed(2).replace(".", ",") + " / 10"; };
+      $$(".de-grade select", T).forEach((s) => (s.onchange = show));
+      T.querySelector("#de-save").onclick = (e) => {
+        const score = Math.round(sum() * 100) / 100; deHist(E.id).push({ date: D.today(), score, sec }); D.save();
+        D.addXP(Math.round(score * 10)); if (score >= 8) D.confetti(); D.toast(`💾 Đã lưu ${score.toFixed(2)} điểm · +${Math.round(score * 10)} XP`);
+        e.target.disabled = true; e.target.textContent = "✔ Đã lưu";
+      };
+    };
+    if (sessionStorage.getItem(KEY)) run(); else intro();
+  }
+
+  function deTabVideo(T, E, sub) {
+    if (!E.video) { T.innerHTML = `<div class="card empty"><div style="font-size:54px">🎬</div><h3>Video giải đề đang được biên soạn</h3></div>`; return; }
+    const sec = sub ? decodeURIComponent(sub) : "";
+    T.innerHTML = `<div id="pl"></div>
+      <p class="voice-warn hidden">⚠️ Trình duyệt chưa có giọng đọc tiếng Việt nên video sẽ chạy kèm phụ đề, không có tiếng. Máy tính: dùng <b>Microsoft Edge</b> hoặc <b>Chrome</b>; điện thoại Android: cài dữ liệu giọng <b>Tiếng Việt</b> của Google; iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt.</p>
+      <p class="muted" style="font-size:13px">Video giải chậm từng câu: đọc đề → nhận diện dạng → <b>dừng để em tự làm</b> → giải từng bước → thang điểm và bẫy. Dùng <b>Mục lục</b> để nhảy tới câu cần xem. Phím tắt: <span class="mono">Space</span> phát/dừng · <span class="mono">← →</span> lùi/tiến.</p>`;
+    const pl = T.querySelector("#pl");
+    D.player(pl, "de", E.video, null, sec); onLeave(D.stopAllAudio);
+    setTimeout(() => T.querySelector(".voice-warn")?.classList.toggle("hidden", D.viVoices().length > 0), 600);
+    if (sec) setTimeout(() => pl.scrollIntoView({ behavior: "smooth" }), 200);
+  }
+
+  function deTabPdf(T, E) {
+    T.innerHTML = `<div class="toolbar"><a class="btn primary" href="${E.pdf}" target="_blank">⬇️ Đề &amp; lời giải chi tiết (PDF, soạn bằng LaTeX)</a><a class="btn" href="#/de/${E.id}">📝 Xem trên web</a></div>
+      <iframe class="pdf-frame" src="${E.pdf}#view=FitH" title="Đề số ${E.id} — lời giải"></iframe>`;
+  }
+
+  /* =========================================================
      ROUTER
      ========================================================= */
   function route() {
@@ -711,6 +850,7 @@
       $(`.nav a[href="#/c/${ch}"]`)?.classList.add("active");
     } else if (parts[0] === "mistakes") { pageMistakes(); $("#nav-mistakes").classList.add("active"); }
     else if (parts[0] === "badges") { pageBadges(); $('.nav a[href="#/badges"]').classList.add("active"); }
+    else if (parts[0] === "de") { parts[1] ? pageDe(parts[1], parts[2], parts.slice(3).join("/")) : pageDeList(); $('.nav a[href="#/de"]')?.classList.add("active"); }
     else { pageHome(); $('.nav a[href="#/"]').classList.add("active"); }
     $(".nav").classList.remove("open");
     if (!location.hash.includes("/practice/essay/")) window.scrollTo(0, 0);
