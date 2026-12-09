@@ -194,7 +194,7 @@ Thêm đề vào mục **Bài tập mẫu** bằng skill **`giai-de`** (`.claude
 
 ### Dự án là gì
 - Web tĩnh (HTML/CSS/JS thuần, **không build**, không framework) ôn tập **Đại số & Hình học giải tích 1 (TN1105), ĐH Đà Lạt**, theo giáo trình Tạ Lê Lợi. Chủ dự án là sinh viên Sư phạm Toán, toàn bộ nội dung bằng **tiếng Việt**.
-- Repo: `anhtuan13112007-bit/on-tap-dai-so-hhgt1`, nhánh `main`. Chạy ở **GitHub Pages** (`https://anhtuan13112007-bit.github.io/on-tap-dai-so-hhgt1/`) và **Vercel** (cùng mã nguồn, tự deploy mỗi lần push nếu dự án Vercel đã nối với repo; cách làm ở mục “Đưa web lên Vercel”).
+- Repo: `anhtuan13112007-bit/on-tap-dai-so-hhgt1`, nhánh `main`. Chạy ở **GitHub Pages** (`https://anhtuan13112007-bit.github.io/on-tap-dai-so-hhgt1/`) và **Vercel** (cùng mã nguồn; **chưa tạo dự án Vercel**, xem mục “Triển khai” bên dưới).
 - Trang là SPA: `index.html` + điều hướng bằng `#hash` (`#/`, `#/c/N`, `#/c/N/<tab>`, `#/de`, `#/de/K/<tab>`, `#/mistakes`, `#/badges`). Router nằm ở hàm `route()` cuối `assets/js/app.js`.
 - Dữ liệu từng chương/đề nằm trong `data/*.js` (nạp bằng thẻ `<script defer>` trong `index.html`, giữa các dấu `CHAPTER-DATA` / `EXAM-DATA`). Skill `dai-so-tt` và `giai-de` tự thêm chương/đề; **không tự ý đổi cấu trúc các khối đánh dấu đó**.
 
@@ -231,7 +231,8 @@ Yêu cầu của chủ dự án: **màu như dunglailaptrinh.com, bố cục nh�
 - **Thư mục có dấu/khoảng trắng** (`WEB ĐSTT`): trong Bash nhớ đặt dấu nháy quanh đường dẫn; heredoc/ngoặc kép lồng nhau dễ lỗi — viết script ra file rồi chạy.
 
 ### Triển khai
-- Push lên `main` → GitHub Pages tự cập nhật (file `.nojekyll` có sẵn). Vercel: dự án trỏ vào repo này, **Framework Preset = Other, không build, Output Directory để trống**; mỗi lần push `main` tự deploy.
+- Push lên `main` → GitHub Pages tự cập nhật (file `.nojekyll` có sẵn).
+- **Vercel: tính đến 2026-12-09 CHƯA có dự án nào nối với repo này** (tài khoản chỉ có `at-python`, `giai-de-toan`, `speaking-coach`; kết nối Vercel MCP của Claude bị 403 khi tạo dự án, máy chưa cài Vercel CLI). Chủ dự án cần tự tạo dự án `at-dstt` theo mục “Đưa web lên Vercel” (Framework Preset = Other, không build, Output Directory để trống). Sau khi tạo xong thì mỗi lần push `main` tự deploy — khi đó **cập nhật lại dòng này** ghi link thật.
 - Chỉ commit khi người dùng yêu cầu. Không commit các file ngoài web (ảnh `anh*.jpg`, `de_mau.png`, `LINK WEB.txt` chưa được theo dõi — để nguyên). Thông điệp commit viết tiếng Việt, ngắn, nói rõ phạm vi.
 
 ### Lịch sử thay đổi lớn
