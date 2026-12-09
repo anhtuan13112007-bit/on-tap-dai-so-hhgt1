@@ -43,8 +43,8 @@
       center: "Chương III",
       branches: [
         { name: "Không gian vector", t: "t1", color: "#fbbf24", items: ["8 tiên đề V1–V8", "Kⁿ, Mat(m,n)", "K[X], Kₙ[X]", "không gian hàm", "0x = O, (−1)x = −x"] },
-        { name: "Không gian con", t: "t2", color: "#22d3ee", items: ["αx + βy ∈ W", "luôn chứa O", "nghiệm Ax = O", "giao là KG con", "hợp: nói chung không"] },
-        { name: "Độc lập tuyến tính", t: "t4", color: "#a78bfa", items: ["tổ hợp tuyến tính", "L(A) bé nhất chứa A", "Σxᵢeᵢ = O ⇒ xᵢ = 0", "hệ thuần nhất", "rank = số vector"] },
+        { name: "Không gian con", t: "t2", color: "#fb923c", items: ["αx + βy ∈ W", "luôn chứa O", "nghiệm Ax = O", "giao là KG con", "hợp: nói chung không"] },
+        { name: "Độc lập tuyến tính", t: "t4", color: "#2dd4bf", items: ["tổ hợp tuyến tính", "L(A) bé nhất chứa A", "Σxᵢeᵢ = O ⇒ xᵢ = 0", "hệ thuần nhất", "rank = số vector"] },
         { name: "Cơ sở – Số chiều", t: "t5", color: "#34d399", items: ["hệ sinh + ĐLTT", "dim Kⁿ = n", "dim Kₙ[X] = n + 1", "n vector ĐLTT ⇒ cơ sở", "tọa độ x_B duy nhất"] },
         { name: "Tổng – Tích – Thương", t: "t8", color: "#f472b6", items: ["V₁ + V₂ = L(V₁ ∪ V₂)", "V₁ ⊕ V₂: V₁ ∩ V₂ = O", "dim(V₁+V₂) = …", "dim ΠVᵢ = Σ dim Vᵢ", "dim V/W = codim W"] }
       ]

@@ -11,7 +11,7 @@
     code: "C0",
     title: "Kiến thức chuẩn bị",
     subtitle: "Nhóm – Vành – Trường · Số phức · Đa thức · Phân thức",
-    color: "#22d3ee",
+    color: "#fb923c",
     sourcePdf: "Chương 0.pdf",
     lecturePdf: "bai-giang/chuong0.pdf",
     /* Các mục nhỏ của giáo trình: tên, id mục lý thuyết (t) và id video bài giảng (v) — dùng cho khung “Kiến thức sử dụng” */
@@ -48,8 +48,8 @@
     mindmap: {
       center: "Chương 0",
       branches: [
-        { name: "Cấu trúc đại số", t: "t1", color: "#a78bfa", items: ["Phép toán hai ngôi", "Nhóm (G1–G4)", "Vành (R1–R3)", "Trường (F1–F9)", "Đặc số char(K)"] },
-        { name: "Số phức", t: "t2", color: "#22d3ee", items: ["Dạng đại số a+ib", "Liên hợp, chia", "Modul & Argument", "De Moivre", "Căn bậc n"] },
+        { name: "Cấu trúc đại số", t: "t1", color: "#2dd4bf", items: ["Phép toán hai ngôi", "Nhóm (G1–G4)", "Vành (R1–R3)", "Trường (F1–F9)", "Đặc số char(K)"] },
+        { name: "Số phức", t: "t2", color: "#fb923c", items: ["Dạng đại số a+ib", "Liên hợp, chia", "Modul & Argument", "De Moivre", "Căn bậc n"] },
         { name: "Đa thức", t: "t5", color: "#34d399", items: ["Chia Euclid", "UCLN & Bézout", "Horner", "Nghiệm bội", "ĐL cơ bản đại số"] },
         { name: "Phương trình", t: "t9", color: "#fbbf24", items: ["Bậc 2: Δ", "Bậc 3: Cardano", "Bậc 4: Ferrari", "Nghiệm hữu tỉ p/q", "Abel–Galois (bậc ≥ 5)"] },
         { name: "Phân thức", t: "t10", color: "#f472b6", items: ["Phần nguyên A(X)", "Trên ℂ: a/(X−c)^j", "Trên ℝ: (bX+c)/(X²+pX+q)^j", "Hệ số bất định", "A = P(a)/Q'(a)"] }

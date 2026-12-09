@@ -9,8 +9,8 @@
 
   /* ---------- Thông tin toàn khóa ---------- */
   const COURSE = [
-    { id: 0, code: "C0", title: "Kiến thức chuẩn bị", color: "#22d3ee", outline: ["Nhóm – Vành – Trường", "Trường số phức", "Đa thức & phân thức"] },
-    { id: 1, code: "C1", title: "Không gian vector hình học", color: "#a78bfa", outline: ["Vector hình học", "Cơ sở Descartes – Tọa độ", "Công thức đại số các phép toán", "Đường thẳng và mặt phẳng"] },
+    { id: 0, code: "C0", title: "Kiến thức chuẩn bị", color: "#fb923c", outline: ["Nhóm – Vành – Trường", "Trường số phức", "Đa thức & phân thức"] },
+    { id: 1, code: "C1", title: "Không gian vector hình học", color: "#2dd4bf", outline: ["Vector hình học", "Cơ sở Descartes – Tọa độ", "Công thức đại số các phép toán", "Đường thẳng và mặt phẳng"] },
     { id: 2, code: "C2", title: "Ma trận – Phương pháp khử Gauss", color: "#34d399", outline: ["Ma trận", "Các phép toán trên ma trận", "Phương pháp khử Gauss"] },
     { id: 3, code: "C3", title: "Không gian vector", color: "#fbbf24", outline: ["KGVT – KGVT con", "Cơ sở – Số chiều – Tọa độ", "Tổng – Tích – Thương"] },
     { id: 4, code: "C4", title: "Ánh xạ tuyến tính", color: "#f472b6", outline: ["Ánh xạ tuyến tính", "Ánh xạ tuyến tính và ma trận", "Không gian đối ngẫu"] },
@@ -26,7 +26,7 @@
     const lv = D.level();
     $("#chip-xp").innerHTML = `⚡ ${S.xp} XP<span class="lv"> · Lv${lv.lv}</span>`;
     $("#chip-streak").innerHTML = `🔥 ${D.streak()} ngày`;
-    const m = Object.keys(S.mistakes).length; $("#nav-mistakes").innerHTML = `Sổ lỗi sai${m ? ` <span class="pill bad">${m}</span>` : ""}`;
+    const m = Object.keys(S.mistakes).length; $("#nav-mistakes .nl").innerHTML = `Sổ lỗi sai${m ? ` <span class="pill bad">${m}</span>` : ""}`;
   };
   function setTheme(t) { document.documentElement.dataset.theme = t; S.theme = t; D.save(); $("#btn-theme").textContent = t === "dark" ? "🌙" : "☀️"; }
 
@@ -844,15 +844,15 @@
   function route() {
     cleanups.forEach((f) => { try { f(); } catch (e) { } }); cleanups = []; D.stopAllAudio();
     const parts = (location.hash || "#/").slice(2).split("/");
-    $$(".nav a").forEach((a) => a.classList.remove("active"));
+    $$(".nav a, .dd-btn").forEach((a) => a.classList.remove("active"));
     if (parts[0] === "c") {
       const ch = +parts[1] || 0; pageChapter(ch, parts[2], parts.slice(3).join("/"));
-      $(`.nav a[href="#/c/${ch}"]`)?.classList.add("active");
+      $(`.nav a[href="#/c/${ch}"]`)?.classList.add("active"); $(".dd-btn")?.classList.add("active");
     } else if (parts[0] === "mistakes") { pageMistakes(); $("#nav-mistakes").classList.add("active"); }
     else if (parts[0] === "badges") { pageBadges(); $('.nav a[href="#/badges"]').classList.add("active"); }
     else if (parts[0] === "de") { parts[1] ? pageDe(parts[1], parts[2], parts.slice(3).join("/")) : pageDeList(); $('.nav a[href="#/de"]')?.classList.add("active"); }
     else { pageHome(); $('.nav a[href="#/"]').classList.add("active"); }
-    $(".nav").classList.remove("open");
+    $(".nav").classList.remove("open"); $(".nav-dd")?.classList.remove("open"); $(".dd-btn")?.setAttribute("aria-expanded", "false");
     if (!location.hash.includes("/practice/essay/")) window.scrollTo(0, 0);
     D.refreshTop();
   }
@@ -861,6 +861,10 @@
     setTheme(S.theme || "dark");
     $("#btn-theme").onclick = () => setTheme(S.theme === "dark" ? "light" : "dark");
     $(".menu-btn").onclick = () => $(".nav").classList.toggle("open");
+    const dd = $(".nav-dd"), ddb = $(".dd-btn");
+    ddb.onclick = (e) => { e.stopPropagation(); const o = dd.classList.toggle("open"); ddb.setAttribute("aria-expanded", o); };
+    document.addEventListener("click", (e) => { if (!dd.contains(e.target)) { dd.classList.remove("open"); ddb.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { dd.classList.remove("open"); ddb.setAttribute("aria-expanded", "false"); } });
     document.addEventListener("keydown", (e) => {
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
       const m = location.hash.match(/^#\/c\/(\d+)/);

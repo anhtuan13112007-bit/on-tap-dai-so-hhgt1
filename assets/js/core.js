@@ -69,7 +69,7 @@
     const t = D.h(`<div class="toast">${html}</div>`); w.appendChild(t); setTimeout(() => t.remove(), ms);
   };
   D.confetti = (n = 70) => {
-    const cols = ["#22d3ee", "#a78bfa", "#34d399", "#fbbf24", "#f472b6", "#60a5fa"];
+    const cols = ["#fb923c", "#2dd4bf", "#34d399", "#fbbf24", "#f472b6", "#60a5fa"];
     for (let i = 0; i < n; i++) {
       const c = document.createElement("div"); c.className = "confetti";
       c.style.left = Math.random() * 100 + "vw"; c.style.background = D.pick(cols);

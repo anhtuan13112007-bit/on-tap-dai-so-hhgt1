@@ -47,7 +47,7 @@
       center: "Chương V",
       branches: [
         { name: "Hoán vị – định nghĩa", t: "t1", color: "#60a5fa", items: ["|Sₙ| = n!", "nghịch thế", "ε(σ) = (−1)^số nghịch thế", "det A = Σ ε(σ)a_σ(1)1⋯a_σ(n)n", "Sarrus (cấp 3)"] },
-        { name: "Tính chất", t: "t3", color: "#22d3ee", items: ["det ᵗA = det A", "(D1)(D2) tuyến tính từng cột", "(D3) đổi chỗ ⇒ đổi dấu", "2 cột tỉ lệ ⇒ det = 0", "det AB = det A det B"] },
+        { name: "Tính chất", t: "t3", color: "#fb923c", items: ["det ᵗA = det A", "(D1)(D2) tuyến tính từng cột", "(D3) đổi chỗ ⇒ đổi dấu", "2 cột tỉ lệ ⇒ det = 0", "det AB = det A det B"] },
         { name: "Cách tính", t: "t5", color: "#34d399", items: ["Gauss về tam giác", "đếm số lần đổi chỗ", "khai triển dòng/cột", "dấu bàn cờ (−1)^(i+j)", "Vandermonde, Laplace"] },
         { name: "Ma trận ngược – Cramer", t: "t7", color: "#f472b6", items: ["ãᵢⱼ = (−1)^(i+j)det Aᵢⱼ", "adj A = ᵗ(ãᵢⱼ)", "A⁻¹ = adj A / det A", "xᵢ = det Aᵢ / det A", "nội suy Lagrange"] },
         { name: "Hạng – hình học", t: "t10", color: "#fbbf24", items: ["rank = cấp tử thức ≠ 0 lớn nhất", "dấu det = hướng", "|det| = thể tích", "Gram: V² = det ᵗAA", "Wronskian ≠ 0 ⇒ ĐLTT"] }

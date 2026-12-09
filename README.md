@@ -190,11 +190,61 @@ Thêm đề vào mục **Bài tập mẫu** bằng skill **`giai-de`** (`.claude
 /giai-de              # tự sinh 1 đề mới
 ```
 
+## 🧭 Ngữ cảnh cho các phiên làm việc sau (dành cho Claude — đọc mục này trước khi sửa)
+
+### Dự án là gì
+- Web tĩnh (HTML/CSS/JS thuần, **không build**, không framework) ôn tập **Đại số & Hình học giải tích 1 (TN1105), ĐH Đà Lạt**, theo giáo trình Tạ Lê Lợi. Chủ dự án là sinh viên Sư phạm Toán, toàn bộ nội dung bằng **tiếng Việt**.
+- Repo: `anhtuan13112007-bit/on-tap-dai-so-hhgt1`, nhánh `main`. Chạy ở **GitHub Pages** (`https://anhtuan13112007-bit.github.io/on-tap-dai-so-hhgt1/`) và **Vercel** (cùng mã nguồn, tự deploy mỗi lần push nếu dự án Vercel đã nối với repo; cách làm ở mục “Đưa web lên Vercel”).
+- Trang là SPA: `index.html` + điều hướng bằng `#hash` (`#/`, `#/c/N`, `#/c/N/<tab>`, `#/de`, `#/de/K/<tab>`, `#/mistakes`, `#/badges`). Router nằm ở hàm `route()` cuối `assets/js/app.js`.
+- Dữ liệu từng chương/đề nằm trong `data/*.js` (nạp bằng thẻ `<script defer>` trong `index.html`, giữa các dấu `CHAPTER-DATA` / `EXAM-DATA`). Skill `dai-so-tt` và `giai-de` tự thêm chương/đề; **không tự ý đổi cấu trúc các khối đánh dấu đó**.
+
+### Quy tắc nội dung (không thương lượng)
+- **Không đổi nội dung chữ, số liệu, đề bài, đáp án** khi chỉnh giao diện. Muốn sửa nội dung phải có lý do (lỗi in giáo trình thì ghi vào mục “Lỗi in trong giáo trình” bên dưới).
+- Công thức dùng KaTeX có sẵn trong `vendor/` (chạy offline). Công thức LaTeX phải đúng; không thêm gói/tuỳ chọn mới vào preamble LaTeX khi chưa hỏi. PDF bài giảng và đề biên dịch bằng **XeLaTeX, chạy 2 lần**.
+- Không chắc về công thức hoặc hình thì **hỏi lại**, đừng đoán. Đáp số mọi lời giải đã kiểm bằng SymPy.
+- Logo AT ĐSTT (`assets/img/at-dstt-*.svg`) là thương hiệu của chủ dự án — **không đổi màu/hình** nếu không được yêu cầu.
+
+### Giao diện hiện tại (đổi ngày 2026-12-09)
+Yêu cầu của chủ dự án: **màu như dunglailaptrinh.com, bố cục như tenschool.vn/phong-luyen-de**, giữ nguyên nội dung.
+
+| Thành phần | Quy ước |
+|---|---|
+| Chủ đề | Mặc định **tối**; có chế độ sáng (`html[data-theme]`, nút ở thanh trên, lưu trong `S.theme`). |
+| Màu tối | nền `--bg #06060a`, `--bg2 #0c0c12`, thẻ `--card #111119`, `--card2 #16161f`, viền `rgba(255,255,255,.09)`, chữ `#f1f5f9`, chữ phụ `#94a3b8`. |
+| Màu nhấn | **`--cyan` = CAM** (`#fb923c` tối / `#ea580c` sáng), **`--violet` = NGỌC** (`#2dd4bf` / `#0d9488`), `--orange #f97316` (nút chính, chữ trắng), `--teal #14b8a6`. Gradient `--grad` cam→ngọc cho thanh tiến độ/chip; tiêu đề nhấn `--grad-text` cam→đào. **Tên biến giữ từ bản cũ — đừng đổi lại theo tên.** Màu ngữ nghĩa: `--green #4ade80`, `--amber #fbbf24`, `--pink`, `--red`, `--blue`. |
+| Màu chương (`COURSE` trong `app.js`) | C0 cam `#fb923c`, C1 ngọc `#2dd4bf`, C2 xanh lá, C3 vàng, C4 hồng, C5 xanh dương. |
+| Font | **Inter** (WOFF2 trong `assets/fonts/`, khai báo `@font-face` ở đầu `style.css`; có sẵn tập ký tự tiếng Việt). `--mono` giờ trùng `--sans`; chỗ cần chữ đơn cách (terminal, ô nhập, `.readout`, bảng Horner) dùng `--code`. |
+| Hình tròn/bo góc | Nút, tab, chip = **pill** (`border-radius: 999px`); thẻ `--radius-lg: 22px`. |
+| Thanh trên (`.topbar`) | Logo trái · nhóm tab pill giữa (`.nav`: Trang chủ, **Chương ▾** menu thả xuống `.nav-dd`, Bài tập mẫu, Sổ lỗi sai, Thành tích) · phải: chuỗi ngày, chip XP cam (`.stat-chip.cta`), nút đổi giao diện, nút ☰ (chỉ ≤ 860 px). |
+| Tiêu đề trang | `.ch-head` căn giữa: vòng tiến độ → nhãn pill → `h1` → dòng phụ. `.section-title` căn giữa: `h2` + dòng phụ. |
+| Chương / đề | `.side` (cũ là cột bên) nay là **hàng tab pill** nằm ngang, xuống dòng khi hẹp (≥ 641 px), cuộn ngang trên điện thoại. `.layout` là một cột. |
+| Chân trang | `.footer` 3 cột (giới thiệu · Các chương · Luyện tập) + vạch gradient trên cùng. |
+| Điểm ngắt | 1100 / 1000 / 860 (menu ☰) / 640 px. Kiểm tra thật ở **360 px**, không được tràn ngang. |
+
+### Cách sửa web
+- **CSS:** `assets/css/style.css`. Phần đầu = biến màu + font; phần giữa = bản cũ; **khối “GIAO DIỆN MỚI 2026-12” ở cuối file là lớp ghi đè** quyết định giao diện hiện tại — sửa giao diện thì sửa ở đó (hoặc ở biến `:root`) để khỏi lẫn với quy tắc cũ. Dùng biến (`var(--cyan)`, `var(--card)`…) và lớp có sẵn (`.card`, `.btn.primary`, `.chapter-card`, `.section-title`…); **không gắn màu hex xanh/tím cũ** (`#22d3ee`, `#a78bfa`).
+- **Thanh trên + chân trang:** markup ở `index.html` (thẻ `<header class="topbar">` và `<footer class="footer">`). Logic menu thả xuống, đánh dấu mục đang mở, chip XP/chuỗi ngày: `D.refreshTop`, `route()` và khối `DOMContentLoaded` trong `app.js`. Nhãn “Sổ lỗi sai” nằm trong `#nav-mistakes .nl` (đừng ghi đè cả thẻ `<a>` vì sẽ mất biểu tượng).
+- **Trang:** `pageHome`, `pageChapter` (+ `tabOverview`, `tabVideo`, …), `pageDeList`, `pageDe` trong `assets/js/app.js`. Công cụ tương tác: `assets/js/widgets.js`. Trình phát video: `assets/js/video.js`. Lưu tiến độ/XP/huy hiệu: `assets/js/core.js`.
+- **Phá bộ nhớ đệm:** mọi thẻ `<script>`/`<link>` trong `index.html` có đuôi `?v=YYYYMMDDx` (hiện `20261209a`). Sửa CSS/JS/dữ liệu xong thì **đổi số này ở tất cả thẻ** (một lệnh `sed` là đủ) rồi mới push, nếu không trình duyệt giữ bản cũ.
+- **Chạy thử:** `python -m http.server 8765 --bind 127.0.0.1` trong thư mục dự án rồi mở `http://127.0.0.1:8765/`. (Mở thẳng `file://` có thể hỏng vì tên thư mục có dấu tiếng Việt.)
+- **Chụp kiểm tra giao diện:** `node tools/cdp-shot.mjs <thư-mục-ra> <jobs.json>` (Chrome + CDP; mô tả job ở đầu file). Chrome headless thường **không cho cửa sổ hẹp hơn ~500 px**, nên mobile phải dùng `mobile:true` trong job (đặt kích thước bằng CDP) chứ không dùng `--window-size`.
+- **Thư mục có dấu/khoảng trắng** (`WEB ĐSTT`): trong Bash nhớ đặt dấu nháy quanh đường dẫn; heredoc/ngoặc kép lồng nhau dễ lỗi — viết script ra file rồi chạy.
+
+### Triển khai
+- Push lên `main` → GitHub Pages tự cập nhật (file `.nojekyll` có sẵn). Vercel: dự án trỏ vào repo này, **Framework Preset = Other, không build, Output Directory để trống**; mỗi lần push `main` tự deploy.
+- Chỉ commit khi người dùng yêu cầu. Không commit các file ngoài web (ảnh `anh*.jpg`, `de_mau.png`, `LINK WEB.txt` chưa được theo dõi — để nguyên). Thông điệp commit viết tiếng Việt, ngắn, nói rõ phạm vi.
+
+### Lịch sử thay đổi lớn
+- Chương 0 → 5 (video dài, lý thuyết, dạng bài, lab, bài tập 4 dạng, PDF) — skill `dai-so-tt`.
+- Bài tập mẫu: 6 đề thi thử 90 phút — skill `giai-de`.
+- **2026-12-09: đổi giao diện** (màu + bố cục như trên, font Inter, menu thả xuống, tab pill, chân trang 3 cột, màu cứng trong JS/dữ liệu đổi cyan/tím → cam/ngọc, thêm `tools/cdp-shot.mjs`).
+
 ## 🗂️ Cấu trúc
 
 ```
 index.html                 trang chính (SPA, điều hướng bằng #hash)
-assets/css/style.css       giao diện tối/sáng
+assets/css/style.css       giao diện tối/sáng: màu theo dunglailaptrinh.com (nền #06060a, cam #f97316, ngọc #14b8a6), bố cục theo tenschool.vn/phong-luyen-de (thanh điều hướng dạng pill, tiêu đề căn giữa, tab pill, chân trang nhiều cột)
+assets/fonts/              font Inter (WOFF2: tiếng Việt, Latin, Latin mở rộng) để chạy được khi không có mạng
 assets/img/                logo AT ĐSTT (sáng/tối), favicon
 assets/js/core.js          lưu tiến độ, XP, huy hiệu, phân số BigInt, đa thức, số phức
 assets/js/widgets.js       công cụ tương tác (Phòng thí nghiệm, hình trong video)
@@ -209,6 +259,7 @@ bai-giang/chuongN.tex/pdf  bài giảng LaTeX (biên dịch bằng XeLaTeX, ch�
 data/de-thi/deK.js         Bài tập mẫu: đề số K (đề, lời giải chi tiết, thang điểm)
 data/de-thi/deK-video.js   Bài tập mẫu: video giải đề số K
 de-thi/deK.tex/pdf         Bài tập mẫu: PDF đề + lời giải (XeLaTeX)
+tools/cdp-shot.mjs         chụp ảnh màn hình kiểm tra giao diện (Chrome headless + CDP)
 .claude/skills/dai-so-tt/  skill Claude Code để làm tiếp các chương
 .claude/skills/giai-de/    skill Claude Code để giải / sinh thêm đề thi thử
 ```

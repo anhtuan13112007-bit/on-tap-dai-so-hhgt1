@@ -49,8 +49,8 @@
       center: "Chương II",
       branches: [
         { name: "Ma trận", t: "t1", color: "#34d399", items: ["A = (aᵢⱼ) cấp m×n", "Mat_K(m,n)", "vuông, đường chéo", "đơn vị Iₙ", "tam giác trên/dưới"] },
-        { name: "Phép toán", t: "t3", color: "#22d3ee", items: ["A + B, αA", "AB: dòng × cột", "AB ≠ BA", "ᵗA, ᵗ(AB) = ᵗB ᵗA", "Aᵏ"] },
-        { name: "Ma trận ngược", t: "t4", color: "#a78bfa", items: ["XA = AX = I", "(AB)⁻¹ = B⁻¹A⁻¹", "Gl_K(n)", "2×2: (1/(ad−bc))·…", "Gauss–Jordan"] },
+        { name: "Phép toán", t: "t3", color: "#fb923c", items: ["A + B, αA", "AB: dòng × cột", "AB ≠ BA", "ᵗA, ᵗ(AB) = ᵗB ᵗA", "Aᵏ"] },
+        { name: "Ma trận ngược", t: "t4", color: "#2dd4bf", items: ["XA = AX = I", "(AB)⁻¹ = B⁻¹A⁻¹", "Gl_K(n)", "2×2: (1/(ad−bc))·…", "Gauss–Jordan"] },
         { name: "Biến đổi sơ cấp & hạng", t: "t7", color: "#fbbf24", items: ["Dᵢ↔Dⱼ, αDᵢ, Dᵢ+αDⱼ", "ma trận sơ cấp", "bậc thang", "rank = số dòng ≠ 0", "PAQ = (I_r 0; 0 0)"] },
         { name: "Hệ phương trình", t: "t9", color: "#f472b6", items: ["Ax = b", "(A | b) → bậc thang", "r = m = n: duy nhất", "r < n: bậc tự do n − r", "0 = b ≠ 0: vô nghiệm"] }
       ]

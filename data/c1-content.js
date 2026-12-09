@@ -11,7 +11,7 @@
     code: "C1",
     title: "Không gian vector hình học",
     subtitle: "Vector · Tọa độ Descartes · Ba phép nhân vector · Đường thẳng & mặt phẳng",
-    color: "#a78bfa",
+    color: "#2dd4bf",
     sourcePdf: "Chương 1.pdf",
     lecturePdf: "bai-giang/chuong1.pdf",
     /* Các mục nhỏ của giáo trình → mục lý thuyết (t) + video bài giảng (v) */
@@ -45,8 +45,8 @@
     mindmap: {
       center: "Chương I",
       branches: [
-        { name: "Vector hình học", t: "t1", color: "#a78bfa", items: ["Đoạn thẳng định hướng", "Bằng nhau ⇔ hình bình hành", "Quy tắc hình bình hành / tam giác", "Chasles", "Nhân với số αv"] },
-        { name: "Tọa độ Descartes", t: "t3", color: "#22d3ee", items: ["(O; e₁, e₂, e₃)", "OM = x e₁ + y e₂ + z e₃", "Độ dài: Pythagore", "Khoảng cách AB", "Phương trình & tham số"] },
+        { name: "Vector hình học", t: "t1", color: "#2dd4bf", items: ["Đoạn thẳng định hướng", "Bằng nhau ⇔ hình bình hành", "Quy tắc hình bình hành / tam giác", "Chasles", "Nhân với số αv"] },
+        { name: "Tọa độ Descartes", t: "t3", color: "#fb923c", items: ["(O; e₁, e₂, e₃)", "OM = x e₁ + y e₂ + z e₃", "Độ dài: Pythagore", "Khoảng cách AB", "Phương trình & tham số"] },
         { name: "Ba phép nhân", t: "t6", color: "#34d399", items: ["Vô hướng ⟨u,v⟩ → góc", "Hữu hướng u×v → diện tích", "Hỗn hợp (u,v,w) → thể tích", "⊥ ⇔ ⟨u,v⟩=0", "đồng phẳng ⇔ (u,v,w)=0"] },
         { name: "Đường & mặt", t: "t8", color: "#fbbf24", items: ["Đường: M₀ + t v", "Chính tắc (x−x₀)/a = …", "Mặt: Ax+By+Cz+D=0", "Vector pháp n = u×v", "Mặt qua 3 điểm"] },
         { name: "Bài toán 1–7", t: "t9", color: "#f472b6", items: ["Vị trí tương đối", "Góc: |cos|, sin", "d(M,P), d(M,Δ)", "d(Δ₁,Δ₂) chéo nhau", "Đường vuông góc chung"] }
@@ -74,7 +74,7 @@
           { type: "def", title: "1.2 Cộng vector", html: R`$\vec u+\vec v$ xác định bởi <b>quy tắc hình bình hành</b> (đặt chung gốc, lấy đường chéo) hay <b>quy tắc tam giác</b> (nối ngọn $\vec u$ với gốc $\vec v$): $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.` },
           { type: "thm", title: "Tính chất của phép cộng", html: R`Với mọi $\vec u,\vec v,\vec w$: $\ \vec u+\vec v=\vec v+\vec u$; $\ (\vec u+\vec v)+\vec w=\vec u+(\vec v+\vec w)$; $\ \vec v+\vec O=\vec v$; $\ \vec v+(-\vec v)=\vec O$.<br>⇒ Tập các vector với phép cộng là một <b>nhóm Abel</b> (Chương 0, mục 1.2).` },
           { type: "formula", title: "Hệ thức Chasles", html: R`$$\overrightarrow{A_0A_1}+\overrightarrow{A_1A_2}+\cdots+\overrightarrow{A_{n-1}A_n}=\overrightarrow{A_0A_n}$$` },
-          { type: "tip", title: "Mẹo nhớ: Chasles = “nối đuôi”", html: R`Ngọn vector trước trùng gốc vector sau thì “xóa” điểm ở giữa: $\overrightarrow{A\color{#f472b6}B}+\overrightarrow{\color{#f472b6}B\color{#22d3ee}C}+\overrightarrow{\color{#22d3ee}CD}=\overrightarrow{AD}$. Muốn <b>chèn</b> điểm $M$ bất kỳ: $\overrightarrow{AB}=\overrightarrow{AM}+\overrightarrow{MB}$; muốn <b>trừ</b>: $\overrightarrow{AB}=\overrightarrow{MB}-\overrightarrow{MA}$.` },
+          { type: "tip", title: "Mẹo nhớ: Chasles = “nối đuôi”", html: R`Ngọn vector trước trùng gốc vector sau thì “xóa” điểm ở giữa: $\overrightarrow{A\color{#f472b6}B}+\overrightarrow{\color{#f472b6}B\color{#fb923c}C}+\overrightarrow{\color{#fb923c}CD}=\overrightarrow{AD}$. Muốn <b>chèn</b> điểm $M$ bất kỳ: $\overrightarrow{AB}=\overrightarrow{AM}+\overrightarrow{MB}$; muốn <b>trừ</b>: $\overrightarrow{AB}=\overrightarrow{MB}-\overrightarrow{MA}$.` },
           { type: "warn", title: "Bẫy hay gặp", html: R`$\overrightarrow{AB}=\overrightarrow{CD}$ ⇔ $ABDC$ (<b>không phải</b> $ABCD$) là hình bình hành — chú ý thứ tự đỉnh. Và nói chung $\|\vec u+\vec v\|\neq\|\vec u\|+\|\vec v\|$ (chỉ bằng khi $\vec u,\vec v$ cùng hướng).` }
         ]
       },

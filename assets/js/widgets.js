@@ -9,7 +9,7 @@
 
   /* ---------- nền mặt phẳng phức ---------- */
   function planeBase(svg, R, S, dark) {
-    const col = dark ? { grid: "#1b2541", axis: "#5b6b92", txt: "#7f8db0" } : { grid: "var(--line)", axis: "var(--muted)", txt: "var(--muted)" };
+    const col = dark ? { grid: "#232330", axis: "#5b6478", txt: "#7f8db0" } : { grid: "var(--line)", axis: "var(--muted)", txt: "var(--muted)" };
     const g = svgEl("g", {});
     for (let i = -R; i <= R; i++) {
       g.appendChild(svgEl("line", { x1: i * S, y1: -R * S, x2: i * S, y2: R * S, style: `stroke:${col.grid};stroke-width:1` }));
@@ -43,7 +43,7 @@
       out = h(`<div class="readout"></div>`);
       wrap.appendChild(ctrl); wrap.appendChild(out); D.math(ctrl);
     }
-    const C = dark ? { z: "#22d3ee", c: "#f472b6", p: "#fbbf24", arc: "#34d399", txt: "#e5ecff" } : { z: "var(--cyan)", c: "var(--pink)", p: "var(--amber)", arc: "var(--green)", txt: "var(--text)" };
+    const C = dark ? { z: "#fb923c", c: "#f472b6", p: "#fbbf24", arc: "#34d399", txt: "#f1f5f9" } : { z: "var(--cyan)", c: "var(--pink)", p: "var(--amber)", arc: "var(--green)", txt: "var(--text)" };
     function draw() {
       layer.innerHTML = "";
       const X = z.re * S, Y = -z.im * S, r = Cx.abs(z), t = Cx.arg(z);
@@ -139,7 +139,7 @@
       const w = Cx(a, b), r = Cx.abs(w), phi = Cx.arg(w), rho = Math.pow(r, 1 / n);
       const Rr = Math.max(1, Math.ceil(rho + 0.5)), S = Math.floor(190 / Rr);
       const svg = makeSvg(Rr, S); planeBase(svg, Rr, S, dark);
-      const col = dark ? "#22d3ee" : "var(--cyan)", col2 = dark ? "#a78bfa" : "var(--violet)";
+      const col = dark ? "#fb923c" : "var(--cyan)", col2 = dark ? "#2dd4bf" : "var(--violet)";
       svg.appendChild(svgEl("circle", { cx: 0, cy: 0, r: rho * S, style: `fill:none;stroke:${col2};stroke-dasharray:5 4` }));
       const pts = []; for (let k = 0; k < n; k++) pts.push(Cx.polar(rho, (phi + 2 * k * Math.PI) / n));
       if (r > 0 && n > 1) svg.appendChild(svgEl("polygon", { points: pts.map((p) => `${p.re * S},${-p.im * S}`).join(" "), style: `fill:${dark ? "rgba(34,211,238,.12)" : "color-mix(in srgb, var(--cyan) 14%, transparent)"};stroke:${col};stroke-width:2` }));
@@ -364,8 +364,8 @@
   /* ---------- 7. Vector 3D (xoay được) ---------- */
   W.vec3d = function (host, opt = {}) {
     const dark = !!opt.dark, mini = !!opt.mini;
-    const col = dark ? { ax: "#5b6b92", txt: "#9fb0d6", u: "#22d3ee", v: "#f472b6", w: "#fbbf24", s: "#34d399", c: "#a78bfa", p: "#fb923c", fill: "rgba(52,211,153,.16)", box: "rgba(251,191,36,.10)" }
-      : { ax: "var(--muted)", txt: "var(--muted)", u: "var(--cyan)", v: "var(--pink)", w: "var(--amber)", s: "var(--green)", c: "#a78bfa", p: "#fb923c", fill: "rgba(52,211,153,.16)", box: "rgba(251,191,36,.12)" };
+    const col = dark ? { ax: "#5b6478", txt: "#a3adc2", u: "#2dd4bf", v: "#f472b6", w: "#fbbf24", s: "#34d399", c: "#60a5fa", p: "#fb923c", fill: "rgba(52,211,153,.16)", box: "rgba(251,191,36,.10)" }
+      : { ax: "var(--muted)", txt: "var(--muted)", u: "var(--violet)", v: "var(--pink)", w: "var(--amber)", s: "var(--green)", c: "#60a5fa", p: "#fb923c", fill: "rgba(52,211,153,.16)", box: "rgba(251,191,36,.12)" };
     const wrap = h(`<div></div>`);
     const svg = svgEl("svg", { viewBox: "-150 -150 300 300", width: "100%", style: "max-width:" + (mini ? "240px" : "460px") + ";display:block;margin:0 auto;touch-action:none;cursor:grab" });
     wrap.appendChild(svg);
@@ -1098,8 +1098,8 @@
   }
   W.geomap = function (host, opt = {}) {
     const dark = !!opt.dark, mini = !!opt.mini, S = 38, R = 3.6;
-    const col = dark ? { g: "#1b2541", ax: "#5b6b92", o: "#6b7aa0", u: "#22d3ee", v: "#f472b6", f: "#34d399", l: "#fbbf24", fill: "rgba(52,211,153,.18)" }
-      : { g: "var(--line)", ax: "var(--muted)", o: "var(--muted)", u: "var(--cyan)", v: "var(--pink)", f: "var(--green)", l: "var(--amber)", fill: "rgba(52,211,153,.18)" };
+    const col = dark ? { g: "#232330", ax: "#5b6478", o: "#7b8499", u: "#2dd4bf", v: "#f472b6", f: "#34d399", l: "#fbbf24", fill: "rgba(52,211,153,.18)" }
+      : { g: "var(--line)", ax: "var(--muted)", o: "var(--muted)", u: "var(--violet)", v: "var(--pink)", f: "var(--green)", l: "var(--amber)", fill: "rgba(52,211,153,.18)" };
     const wrap = h(`<div></div>`);
     const svg = svgEl("svg", { viewBox: `${-R * S} ${-R * S} ${2 * R * S} ${2 * R * S}`, width: "100%", style: `max-width:${mini ? 220 : 380}px;display:block;margin:0 auto` });
     wrap.appendChild(svg);
@@ -1534,8 +1534,8 @@
   /* ---------- C5.6 Định thức = diện tích / thể tích có hướng, ma trận Gram (mục 4.4, 4.5) ---------- */
   W.detarea = function (host, opt = {}) {
     const dark = !!opt.dark, mini = !!opt.mini, S = 30, R = 5;
-    const col = dark ? { g: "#1b2541", ax: "#5b6b92", u: "#22d3ee", v: "#f472b6", pos: "rgba(52,211,153,.25)", neg: "rgba(248,113,113,.25)", ps: "#34d399", ns: "#f87171" }
-      : { g: "var(--line)", ax: "var(--muted)", u: "var(--cyan)", v: "var(--pink)", pos: "rgba(52,211,153,.22)", neg: "rgba(248,113,113,.22)", ps: "var(--green)", ns: "var(--red)" };
+    const col = dark ? { g: "#232330", ax: "#5b6478", u: "#2dd4bf", v: "#f472b6", pos: "rgba(52,211,153,.25)", neg: "rgba(248,113,113,.25)", ps: "#34d399", ns: "#f87171" }
+      : { g: "var(--line)", ax: "var(--muted)", u: "var(--violet)", v: "var(--pink)", pos: "rgba(52,211,153,.22)", neg: "rgba(248,113,113,.22)", ps: "var(--green)", ns: "var(--red)" };
     const wrap = h(`<div></div>`);
     const svg = svgEl("svg", { viewBox: `${-R * S} ${-R * S} ${2 * R * S} ${2 * R * S}`, width: "100%", style: `max-width:${mini ? 220 : 340}px;display:block;margin:0 auto` });
     const cap = h(`<div style="text-align:center;font-size:${mini ? 13 : 14}px${dk(dark)}"></div>`);

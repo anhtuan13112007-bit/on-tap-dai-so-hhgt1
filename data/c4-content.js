@@ -43,8 +43,8 @@
       center: "Chương IV",
       branches: [
         { name: "Ánh xạ tuyến tính", t: "t1", color: "#f472b6", items: ["f(x+y) = f(x)+f(y)", "f(αx) = αf(x)", "f(O) = O", "L_A(x) = Ax", "đạo hàm, tích phân"] },
-        { name: "Ker – Im", t: "t3", color: "#22d3ee", items: ["Ker f = f⁻¹(O)", "Im f = L(cột của A)", "rank f = dim Im f", "dim Im + dim Ker = dim V", "Ker = 0 ⇔ đơn ánh"] },
-        { name: "Hệ phương trình", t: "t4", color: "#a78bfa", items: ["Kronecker–Capelli", "rank A = rank(A b)", "S_b = x₀ + S₀", "(n − rank A)-phẳng"] },
+        { name: "Ker – Im", t: "t3", color: "#fb923c", items: ["Ker f = f⁻¹(O)", "Im f = L(cột của A)", "rank f = dim Im f", "dim Im + dim Ker = dim V", "Ker = 0 ⇔ đơn ánh"] },
+        { name: "Hệ phương trình", t: "t4", color: "#2dd4bf", items: ["Kronecker–Capelli", "rank A = rank(A b)", "S_b = x₀ + S₀", "(n − rank A)-phẳng"] },
         { name: "Ma trận biểu diễn", t: "t7", color: "#34d399", items: ["cột j = f(eⱼ)_B'", "y_B' = M x_B", "(B'|f(B)) → (I|M)", "hợp ↔ tích", "P⁻¹AP"] },
         { name: "Đối ngẫu", t: "t10", color: "#fbbf24", items: ["V* = L(V, K)", "eᵢ*(eⱼ) = δᵢⱼ", "dim V* = dim V", "ᵗf(u) = u∘f", "ma trận ᵗA"] }
       ]
