@@ -232,7 +232,7 @@ Yêu cầu của chủ dự án: **màu như dunglailaptrinh.com, bố cục nh�
 
 ### Triển khai
 - Push lên `main` → GitHub Pages tự cập nhật (file `.nojekyll` có sẵn).
-- **Vercel: tính đến 2026-12-09 CHƯA có dự án nào nối với repo này** (tài khoản chỉ có `at-python`, `giai-de-toan`, `speaking-coach`; kết nối Vercel MCP của Claude bị 403 khi tạo dự án, máy chưa cài Vercel CLI). Chủ dự án cần tự tạo dự án `at-dstt` theo mục “Đưa web lên Vercel” (Framework Preset = Other, không build, Output Directory để trống). Sau khi tạo xong thì mỗi lần push `main` tự deploy — khi đó **cập nhật lại dòng này** ghi link thật.
+- **Vercel (từ 2026-12-09):** dự án `at-dstt` (team `anhtuan13112007-5937`), link **https://at-dstt.vercel.app**. Tạo bằng Vercel CLI (`vercel link`), vì Vercel MCP bị 403 khi tạo dự án. Đã nối GitHub (`vercel git connect`, nhánh production `main`): **mỗi lần push `main` Vercel tự deploy**; nhánh khác tạo bản xem thử. Deploy tay khi cần: `vercel deploy --prod`. File `.vercelignore` loại ảnh cá nhân, `.claude/`, `tools/` khỏi bản deploy.
 - Chỉ commit khi người dùng yêu cầu. Không commit các file ngoài web (ảnh `anh*.jpg`, `de_mau.png`, `LINK WEB.txt` chưa được theo dõi — để nguyên). Thông điệp commit viết tiếng Việt, ngắn, nói rõ phạm vi.
 
 ### Lịch sử thay đổi lớn

@@ -12,3 +12,6 @@ bai-giang/build.log
 Promt.txt
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*

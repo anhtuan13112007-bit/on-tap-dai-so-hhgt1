@@ -1,0 +1,16 @@
+# Không đưa lên Vercel: file cá nhân / công cụ
+anh*.jpg
+anh 2.jpg
+de_mau.png
+LINK WEB.txt
+Promt.txt
+.claude/
+tools/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
