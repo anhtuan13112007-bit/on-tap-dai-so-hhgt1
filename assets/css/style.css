@@ -475,7 +475,8 @@ details.detail > summary { cursor: pointer; padding: 8px 12px; font-weight: 700;
 .vtime { font-family: var(--mono); font-size: 12.5px; color: #a3adc2; white-space: nowrap; }
 .vtoc { margin-top: 12px; }
 .vtoc > summary { cursor: pointer; font-weight: 800; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
-.vtoc .toc-body { display: grid; gap: 8px; margin-top: 8px; }
+.vtoc .toc-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.vtoc .tp, .vtoc .tp h4, .vtoc .ts { min-width: 0; overflow-wrap: anywhere; }
 .vtoc .tp { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 8px 12px; }
 .vtoc .tp h4 { margin: 2px 0 6px; font-size: 15px; display: flex; gap: 8px; align-items: center; cursor: pointer; }
 .vtoc .tp h4 .t { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 600; }
