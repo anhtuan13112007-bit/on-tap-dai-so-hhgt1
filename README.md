@@ -25,9 +25,11 @@ Tóm tắt theo giáo trình của Tạ Lê Lợi · Video bài giảng · Lý t
 | 5 | Định thức | ✅ Hoàn thành | 4 bài giảng (≈ 21 + 23 + 22 + 27 phút) + 5 ôn nhanh | 10 | 14 | 42 | 15 | 27 | 24 |
 <!-- /PROGRESS-TABLE -->
 
-## 📝 Bài tập mẫu — đề thi thử học phần
+## 📝 Bài tập mẫu — đề thi thử & đề thi các năm
 
-Mục **Bài tập mẫu** (`#/de`, nằm cạnh Chương 5 trên thanh điều hướng) có **6 đề tự luận, mỗi đề 90 phút, 10 điểm**. Mỗi đề có 6 câu, mỗi câu kiểm tra một chương (0 → 5). Đề 1 chép nguyên văn đề mẫu của giảng viên. Đề 2–6 giữ cùng cấu trúc, nhưng mỗi câu hỏi một nội dung khác và thứ tự chương được xáo (bảng đề × câu là một hình vuông Latin).
+Mục **Bài tập mẫu** (`#/de`, nằm cạnh Chương 5 trên thanh điều hướng) có **10 đề tự luận, thang điểm 10**:
+- **Đề 1–6 (đề thi thử, 90 phút):** mỗi đề 6 câu, mỗi câu kiểm tra một chương (0 → 5). Đề 1 chép nguyên văn đề mẫu của giảng viên. Đề 2–6 giữ cùng cấu trúc, nhưng mỗi câu hỏi một nội dung khác và thứ tự chương được xáo (bảng đề × câu là một hình vuông Latin).
+- **Đề 7–10 (đề thi thật các năm):** chép nguyên văn từ `Đề ĐSTT I.pdf`, giữ số câu, cách đánh số (I, II, …) và thời gian của bản gốc (dữ liệu có `goc: true`). Đề nào bản gốc không ghi điểm thì thang điểm là gợi ý.
 
 <!-- EXAM-TABLE: skill giai-de tự cập nhật bảng này -->
 | Đề | Câu 1 | Câu 2 | Câu 3 | Câu 4 | Câu 5 | Câu 6 | Video giải |
@@ -40,9 +42,20 @@ Mục **Bài tập mẫu** (`#/de`, nằm cạnh Chương 5 trên thanh điều 
 | 6 | C5 · Vandermonde, cấp n (x, a, b) | C3 · Sym ⊕ Skew trong M₂ | C4 · Cơ sở đối ngẫu | C1 · Đường cắt hai đường | C0 · Nghiệm hữu tỉ, Viète | C2 · Giao hoán, X² = A | ≈ 45 phút |
 <!-- /EXAM-TABLE -->
 
+<!-- EXAM-GOC-TABLE: đề thi thật các năm (goc: true) -->
+| Đề | Nguồn · thời gian | Các câu (chương · chủ đề · điểm) | Video giải |
+|---|---|---|---|
+| 7 | HK1 2026–2027 · 120 phút · 5 câu | I. C5 · Đa thức nội suy (1,5) — II. C5 · det cấp 4 chứa x, x khả nghịch trên ℝ/ℂ (2) — III. C4 · Chứng minh định lý số chiều, Ker/Im ℝ⁴→ℝ³ (2,5) — IV. C4 · Cơ sở ℝ₂[x], ma trận của xP′, g từ ảnh cơ sở (2,5) — V. C3 · ℝₙ[x] = U + V (1,5) | ≈ 45 phút |
+| 8 | Lớp TNK49SP · 90 phút · 5 câu × 2đ | 1. C2 · B khả nghịch, BA bậc thang — 2. C2 · Biện luận hệ 4 ẩn — 3. C2 · AX − 2X = A — 4. C4 · Ma trận chính tắc, Im T, Im T² — 5. C2 · AB = BA ⇒ A²B² = B²A² | ≈ 40 phút |
+| 9 | HK1 2024–2025 · 120 phút · 4 câu | I. C5 · Đa thức nội suy (1,5) — II. C4 · Định lý số chiều, Ker/Im (3) — III. C4 · Ma trận của (x−1)P′, rank, W ⊕ V (3,5) — IV. C5 · Ma trận vòng cấp 3 khả nghịch (2) | ≈ 39 phút |
+| 10 | HK1 2025–2026 · 120 phút · 5 câu | I. C5 · Đa thức nội suy (1,5) — II. C5 · det cấp 4 chứa x² (2) — III. C4 · Định lý số chiều, Ker/Im, W = {x₂ = x₄} (2,5) — IV. C4 · Ma trận của P + P′, song ánh (2,5) — V. C3 · L(sin) ⊕ L(cos), cơ sở sin(x+1), sin(x+2) (1,5) | ≈ 45 phút |
+<!-- /EXAM-GOC-TABLE -->
+
+Lưu ý về đề gốc (ghi trong lời giải): Đề 7 câu V chỉ đúng với n ≥ 1 (n = 0 thì U = V = {0}); Đề 10 câu III.1 thiếu giả thiết V hữu hạn chiều.
+
 Mỗi đề gồm:
 - Đề và **lời giải chi tiết**: hướng suy nghĩ, các bước có giải thích vì sao, thử lại, **thang điểm**, mục giáo trình đã dùng (bấm để mở lý thuyết hoặc video của chương). Mọi đáp số đã kiểm bằng SymPy.
-- Chế độ **làm bài 90 phút**: đồng hồ đếm ngược, tải lại trang vẫn giữ giờ. Sau khi nộp, tự chấm theo từng ý của thang điểm và lưu điểm.
+- Chế độ **làm bài tính giờ** (90 phút, hoặc đúng thời gian của đề gốc): đồng hồ đếm ngược, tải lại trang vẫn giữ giờ. Sau khi nộp, tự chấm theo từng ý của thang điểm và lưu điểm.
 - **Video giải** có giọng đọc: đọc đề, nhận diện dạng, dừng để em tự làm, rồi giải chậm từng bước; có mục lục nhảy tới từng câu.
 - **PDF lời giải** soạn bằng LaTeX: `de-thi/deK.pdf` (nguồn `deK.tex`).
 
@@ -60,7 +73,7 @@ Mỗi đề gồm:
 | ⚡ Mini game | Thử thách 60 giây (câu hỏi sinh ngẫu nhiên), Ghép cặp, Đúng/Sai siêu tốc |
 | 📱 Điện thoại | Giao diện kiểm tra tự động ở màn hình 360 px: không tràn ngang, không cắt chữ hay công thức |
 | ⏱️ Đề kiểm tra | Đề tính giờ theo cấu trúc THPT 2025, chấm điểm tự động |
-| 📝 Bài tập mẫu | 6 đề thi thử tự luận 90 phút phủ cả 6 chương: lời giải chi tiết + thang điểm, làm bài tính giờ có tự chấm, video giải chậm, PDF LaTeX |
+| 📝 Bài tập mẫu | 6 đề thi thử tự luận 90 phút phủ cả 6 chương + 4 đề thi thật các năm: lời giải chi tiết + thang điểm, làm bài tính giờ có tự chấm, video giải chậm, PDF LaTeX |
 | 📒 Sổ lỗi sai · 🏆 Thành tích | Câu sai được ghi lại để luyện lại; XP, cấp độ, chuỗi ngày học, huy hiệu; xuất/nhập file tiến độ |
 | 📄 Tài liệu PDF | Bài giảng tóm tắt soạn bằng LaTeX (`bai-giang/chuongN.pdf`), kèm giáo trình gốc |
 
@@ -237,7 +250,7 @@ Yêu cầu của chủ dự án: **màu như dunglailaptrinh.com, bố cục nh�
 
 ### Lịch sử thay đổi lớn
 - Chương 0 → 5 (video dài, lý thuyết, dạng bài, lab, bài tập 4 dạng, PDF) — skill `dai-so-tt`.
-- Bài tập mẫu: 6 đề thi thử 90 phút — skill `giai-de`.
+- Bài tập mẫu: 6 đề thi thử 90 phút + 4 đề thi thật các năm (Đề 7–10) — skill `giai-de`.
 - **2026-12-09: đổi giao diện** (màu + bố cục như trên, font Inter, menu thả xuống, tab pill, chân trang 3 cột, màu cứng trong JS/dữ liệu đổi cyan/tím → cam/ngọc, thêm `tools/cdp-shot.mjs`).
 
 ## 🗂️ Cấu trúc

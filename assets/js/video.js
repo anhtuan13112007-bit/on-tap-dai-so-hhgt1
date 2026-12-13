@@ -104,6 +104,8 @@
         }
       });
       D.math(frags);
+      // Công thức hiển thị rộng hơn khung (điện thoại hẹp): thu nhỏ chữ cho vừa, tối thiểu 60%; vẫn còn cuộn ngang dự phòng
+      frags.querySelectorAll(".katex-display").forEach((k) => { const r = k.clientWidth / k.scrollWidth; if (r > 0 && r < 1) k.style.fontSize = Math.max(0.6, r * 0.97) + "em"; });
       requestAnimationFrame(() => { frags.scrollTop = frags.scrollHeight; });
       sub.textContent = cur.st.say;
       fill.style.width = (cur.t0 / total) * 100 + "%";

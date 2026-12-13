@@ -1,0 +1,284 @@
+% =========================================================
+%  ĐỀ SỐ 9 — Đề thi thật (đề các năm) — Đại số và Hình học giải tích 1
+%  Web AT ĐSTT. Biên dịch: xelatex (2 lần)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,booktabs,multicol,fancyhdr,titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{c1}{HTML}{0E7490}  % định nghĩa
+\definecolor{c2}{HTML}{6D28D9}  % định lý
+\definecolor{c3}{HTML}{B45309}  % mẹo
+\definecolor{c4}{HTML}{B91C1C}  % bẫy
+\definecolor{c5}{HTML}{047857}  % ví dụ
+\definecolor{c6}{HTML}{1D4ED8}  % công thức
+
+\newtcolorbox{dn}[1]{enhanced,breakable,colback=c1!5,colframe=c1,fonttitle=\bfseries,title={Định nghĩa — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dl}[1]{enhanced,breakable,colback=c2!5,colframe=c2,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{meo}[1]{enhanced,breakable,colback=c3!7,colframe=c3,fonttitle=\bfseries,title={Mẹo nhớ — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{bay}[1]{enhanced,breakable,colback=c4!5,colframe=c4,fonttitle=\bfseries,title={Bẫy / Lưu ý — #1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{ct}[1]{enhanced,breakable,colback=c6!5,colframe=c6,fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{dang}[2]{enhanced,breakable,colback=white,colframe=c5,fonttitle=\bfseries,title={Dạng #1. #2},left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\vd}{\par\smallskip\noindent\textbf{\color{c5}Ví dụ.}~}
+\newcommand{\loigiai}{\par\noindent\textbf{\color{c5}Lời giải.}~}
+
+\titleformat{\section}{\Large\bfseries\color{c1}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{c2}}{\thesubsection.}{0.5em}{}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,beginpenalty=10000}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tp}[1]{{}^t\!#1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\sloppy
+\emergencystretch=2em
+\lhead{\small AT ĐSTT — Đề số 9 (đề các năm)}\rhead{\small Đại số và Hình học giải tích 1}
+\begin{document}
+\begin{center}
+{\small Tài liệu ôn tập cá nhân — đề thi các năm, chép nguyên văn; đề gốc không ghi điểm, điểm trong ngoặc là thang điểm gợi ý}\\[4pt]
+{\LARGE\bfseries\color{c1} AT ĐSTT — ĐỀ THI HỌC PHẦN}\\[2pt]
+{\Large\bfseries ĐẠI SỐ VÀ HÌNH HỌC GIẢI TÍCH 1 (ĐỀ CÁC NĂM)}\\[6pt]
+{\Large\bfseries ĐỀ SỐ 9}\\[4pt]
+{\itshape Thời gian làm bài: 120 phút — Không sử dụng tài liệu}\\[3pt]
+{\footnotesize\itshape Nguồn: Đề thi kết thúc học phần HK1 năm học 2024–2025, ngành Toán học — chép nguyên văn (đề gốc 120 phút, 4 câu, không ghi điểm; thang điểm ở đây là gợi ý)}\\[3pt]
+{\footnotesize\itshape Đề gốc không ghi điểm; điểm trong ngoặc là thang điểm gợi ý.}
+\end{center}
+\vspace{2pt}\hrule\vspace{8pt}
+\noindent\textbf{\color{c1}Câu I} \textbf{(1,5 điểm):} Tìm đa thức nội suy \(P(x)\in\mathbb R_2[x]\) với các mốc nội suy cho bởi bảng dữ liệu sau
+\[\begin{array}{c|c|c|c}x&1&2&3\\\hline P(x)&0&3&10\end{array}\]
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu II} \textbf{(3 điểm):} Cho \(V,V'\) các không gian vector hữu hạn chiều trên trường \(\mathbb K\) và \(f\in L_{\mathbb K}(V,V')\).\par\vspace{2pt}\noindent 1. Chứng minh \(\dim_{\mathbb K}V=\dim_{\mathbb K}\operatorname{Im}f+\dim_{\mathbb K}\operatorname{Ker}f\).\par\vspace{2pt}\noindent 2. Tìm cơ sở và số chiều của \(\operatorname{Ker}f\) và \(\operatorname{Im}f\) đối với ánh xạ tuyến tính
+\[f:\mathbb R^4\to\mathbb R^3,\quad f(x_1,x_2,x_3,x_4)=(x_1+x_2+x_3+x_4,\ 2x_1+x_2+3x_3+x_4,\ x_1+2x_3).\]
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu III} \textbf{(3,5 điểm):} Cho \(\mathbb R_2[x]\) là không gian các đa thức có bậc \(\le2\) và ánh xạ tuyến tính
+\[f:\mathbb R_2[x]\to\mathbb R_2[x],\quad f(P)=(x-1)P'(x),\]
+trong đó \(P'(x)\) là đạo hàm của \(P\) tại \(x\).\par\vspace{2pt}\noindent 1. Chứng minh \(\mathcal B=(P_1=1+x,\ P_2=2+x,\ P_3=1+x+x^2)\) là cơ sở của \(\mathbb R_2[x]\).\par\vspace{2pt}\noindent 2. Xác định \(M_{\mathcal B}^{\mathcal B}(f)\), ma trận biểu diễn ánh xạ \(f\) trong cơ sở \(\mathcal B\), và tính \(\operatorname{rank}f\).\par\vspace{2pt}\noindent 3. Chứng minh \(W=\{P(x)=a+bx+ax^2,\ a,b\in\mathbb R\}\) là không gian con của \(\mathbb R_2[x]\). Hãy xác định một cơ sở của \(W\) và tìm không gian con \(V\) sao cho \(\mathbb R_2[x]=W\oplus V\).
+
+\vspace{5pt}
+\noindent\textbf{\color{c1}Câu IV} \textbf{(2 điểm):} Tìm các giá trị thực và phức của \(x\) để ma trận sau đây khả nghịch
+\[A=\begin{pmatrix}1&x&x^2\\x^2&1&x\\x&x^2&1\end{pmatrix}.\]
+
+\vspace{5pt}
+\vspace{6pt}\begin{center}\textbf{— HẾT —}\end{center}
+\newpage
+\begin{center}
+{\LARGE\bfseries\color{c1} LỜI GIẢI CHI TIẾT VÀ THANG ĐIỂM}\\[3pt]
+{\large\bfseries ĐỀ SỐ 9} — {\itshape Đại số và Hình học giải tích 1 (đề các năm)}
+\end{center}
+
+% ---------------- CÂU I ----------------
+\section*{Câu I (1,5 điểm) — Đa thức nội suy bậc \(\le2\) qua 3 mốc}
+\textbf{\color{c2}Đề bài.} Tìm đa thức nội suy \(P(x)\in\mathbb R_2[x]\) với các mốc nội suy cho bởi bảng dữ liệu sau
+\[\begin{array}{c|c|c|c}x&1&2&3\\\hline P(x)&0&3&10\end{array}\]
+
+\begin{meo}{Hướng suy nghĩ}
+Đặt \(P(x)=a+bx+cx^2\); ba điều kiện cho hệ Vandermonde, định thức \((2-1)(3-1)(3-2)=2\ne0\) $\Rightarrow$ nghiệm duy nhất (mục 4.2). Nhận xét nhanh: \(P(1)=0\) nên \(P\) chia hết cho \(x-1\) — có thể đặt \(P=(x-1)(\alpha x+\beta)\) cho gọn.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}Cách 1 — Hệ Vandermonde}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(P(1)=a+b+c=0\); \(\;P(2)=a+2b+4c=3\); \(\;P(3)=a+3b+9c=10\). Định thức Vandermonde \(=2\ne0\) $\Rightarrow$ nghiệm duy nhất {\itshape (mục 4.2)}.
+\item Trừ liên tiếp: \(b+3c=3\), \(\;b+5c=7\) $\Rightarrow$ \(2c=4\), \(c=2\); \(b=3-6=-3\); \(a=0-b-c=1\).
+\item \textbf{Thử lại:} \(P(1)=2-3+1=0\) $\checkmark$; \(P(2)=8-6+1=3\) $\checkmark$; \(P(3)=18-9+1=10\) $\checkmark$.
+\end{enumerate}
+\medskip\noindent\textbf{\color{c2}Cách 2 — Dùng nghiệm \(x=1\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(P(1)=0\) $\Rightarrow$ \(P=(x-1)(\alpha x+\beta)\) {\itshape (định lý Bézout, Chương 0 mục 3.5)}. \(P(2)=2\alpha+\beta=3\), \(P(3)=2(3\alpha+\beta)=10\Rightarrow3\alpha+\beta=5\).
+\item Suy ra \(\alpha=2\), \(\beta=-1\): \(P=(x-1)(2x-1)=2x^2-3x+1\) — trùng cách 1 $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+\(P(x)=2x^2-3x+1=(x-1)(2x-1)\).
+\end{ct}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Lập đúng hệ điều kiện nội suy & 0,5\\
+Nêu lý do nghiệm duy nhất & 0,25\\
+Giải đúng \(a=1,\ b=-3,\ c=2\) & 0,5\\
+Kết luận, thử lại & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{1,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 5 (Định thức): §4.2 Công thức Cramer, đa thức nội suy.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Định lý Bézout (Chương 0, lớp 9–10):} \(P(a)=0\iff(x-a)\mid P\).\par
+\bigskip
+
+% ---------------- CÂU II ----------------
+\section*{Câu II (3 điểm) — Chứng minh định lý số chiều; cơ sở của \(\operatorname{Ker}f\), \(\operatorname{Im}f\) (\(\mathbb R^4\to\mathbb R^3\))}
+\textbf{\color{c2}Đề bài.} Cho \(V,V'\) các không gian vector hữu hạn chiều trên trường \(\mathbb K\) và \(f\in L_{\mathbb K}(V,V')\).\par\vspace{2pt}\noindent 1. Chứng minh \(\dim_{\mathbb K}V=\dim_{\mathbb K}\operatorname{Im}f+\dim_{\mathbb K}\operatorname{Ker}f\).\par\vspace{2pt}\noindent 2. Tìm cơ sở và số chiều của \(\operatorname{Ker}f\) và \(\operatorname{Im}f\) đối với ánh xạ tuyến tính
+\[f:\mathbb R^4\to\mathbb R^3,\quad f(x_1,x_2,x_3,x_4)=(x_1+x_2+x_3+x_4,\ 2x_1+x_2+3x_3+x_4,\ x_1+2x_3).\]
+
+\begin{meo}{Hướng suy nghĩ}
+\textbf{Ý 1}: lấy cơ sở của \(\operatorname{Ker}f\), bổ sung thành cơ sở của \(V\), chứng minh ảnh các vector bổ sung là cơ sở của \(\operatorname{Im}f\) (mục 1.3). \textbf{Ý 2}: ma trận \(A\) của \(f\), khử Gauss; Ker = nghiệm của \(Ax=0\), Im = không gian cột, cơ sở là các cột trụ của \(A\) \textbf{gốc}.
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}1) Chứng minh định lý số chiều}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Đặt \(n=\dim V\), \(k=\dim\operatorname{Ker}f\) (\(\operatorname{Ker}f\) là không gian con của \(V\)). Lấy cơ sở \((e_1,\dots,e_k)\) của \(\operatorname{Ker}f\) và bổ sung thành cơ sở \((e_1,\dots,e_n)\) của \(V\) {\itshape (Chương 3, mục 2.3)}.
+\item \textbf{Sinh:} mọi \(y\in\operatorname{Im}f\) có dạng \(y=f\big(\sum_{i=1}^na_ie_i\big)=\sum_{i=1}^na_if(e_i)=\sum_{i=k+1}^na_if(e_i)\) vì \(f(e_i)=0\) khi \(i\le k\).
+\item \textbf{Độc lập:} nếu \(\sum_{i>k}b_if(e_i)=0\) thì \(f\big(\sum_{i>k}b_ie_i\big)=0\), nên \(\sum_{i>k}b_ie_i\in\operatorname{Ker}f\), tức \(\sum_{i>k}b_ie_i=\sum_{i\le k}c_ie_i\).
+\item Chuyển vế: \(\sum_{i\le k}c_ie_i-\sum_{i>k}b_ie_i=0\), mà \((e_1,\dots,e_n)\) độc lập tuyến tính nên mọi \(b_i=0\) (và \(c_i=0\)).
+\item Vậy \(\big(f(e_{k+1}),\dots,f(e_n)\big)\) là cơ sở của \(\operatorname{Im}f\): \(\dim\operatorname{Im}f=n-k\), tức \(\dim V=\dim\operatorname{Im}f+\dim\operatorname{Ker}f\). $\blacksquare$
+\end{enumerate}
+\medskip\noindent\textbf{\color{c2}2) \(\operatorname{Ker}f\) và \(\operatorname{Im}f\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(A=\begin{pmatrix}1&1&1&1\\2&1&3&1\\1&0&2&0\end{pmatrix}\) (cột \(j\) là \(f(e_j)\)), \(f(x)=Ax\).
+\item \(D_2-2D_1\), \(D_3-D_1\): \(\begin{pmatrix}1&1&1&1\\0&-1&1&-1\\0&-1&1&-1\end{pmatrix}\); \(D_3-D_2\): \(\begin{pmatrix}1&1&1&1\\0&-1&1&-1\\0&0&0&0\end{pmatrix}\) $\Rightarrow$ \(\operatorname{rank}A=2\), cột trụ 1 và 2.
+\item \textbf{\(\operatorname{Ker}f\):} \(x_1+x_2+x_3+x_4=0\), \(-x_2+x_3-x_4=0\); ẩn tự do \(x_3=s\), \(x_4=t\) $\Rightarrow$ \(x_2=s-t\), \(x_1=-x_2-x_3-x_4=-2s\).
+\item \(\operatorname{Ker}f=\{(-2s,\ s-t,\ s,\ t)\}=\{s(-2,1,1,0)+t(0,-1,0,1)\}\); hai vector độc lập (hai tọa độ cuối) $\Rightarrow$ cơ sở \(\{(-2,1,1,0),(0,-1,0,1)\}\), \(\dim\operatorname{Ker}f=2\).
+\item \textbf{Thử lại:} \(f(-2,1,1,0)=(0,\ -4+1+3,\ -2+2)=(0,0,0)\) $\checkmark$; \(f(0,-1,0,1)=(-1+1,\ -1+1,\ 0)=(0,0,0)\) $\checkmark$.
+\item \textbf{\(\operatorname{Im}f\)}: cơ sở là hai cột trụ của \(A\): \(f(e_1)=(1,2,1)\), \(f(e_2)=(1,1,0)\); \(\dim\operatorname{Im}f=2\) {\itshape (mục 2.4)}. Phương trình: \(\operatorname{Im}f=\{(y_1,y_2,y_3):\ y_2=y_1+y_3\}\) — kiểm tra cả bốn cột \((1,2,1),(1,1,0),(1,3,2),(1,1,0)\) đều thỏa $\checkmark$.
+\item Kiểm tra định lý số chiều: \(\dim\operatorname{Im}f+\dim\operatorname{Ker}f=2+2=4=\dim\mathbb R^4\) $\checkmark$.
+\end{enumerate}
+\begin{ct}{Đáp số}
+\(\operatorname{Ker}f\): cơ sở \(\{(-2,1,1,0),\ (0,-1,0,1)\}\), \(\dim=2\).\\ \(\operatorname{Im}f\): cơ sở \(\{(1,2,1),\ (1,1,0)\}\), \(\dim=2\); \(\operatorname{Im}f=\{y:\ y_2=y_1+y_3\}\).
+\end{ct}
+
+\begin{bay}{cần tránh}
+Cơ sở của \(\operatorname{Im}f\) lấy từ \textbf{cột của ma trận gốc} (trong \(\mathbb R^3\)), không lấy dòng của ma trận bậc thang. Câu hỏi “tìm cơ sở” cần cả chứng minh độc lập (ở đây: hai vector không tỉ lệ).
+\end{bay}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Ý 1: chọn cơ sở \(\operatorname{Ker}f\), bổ sung thành cơ sở \(V\) & 0,5\\
+Ý 1: hệ ảnh sinh \(\operatorname{Im}f\) & 0,25\\
+Ý 1: hệ ảnh độc lập, kết luận & 0,5\\
+Ý 2: ma trận, khử Gauss, \(\operatorname{rank}=2\) & 0,5\\
+Ý 2: cơ sở, số chiều \(\operatorname{Ker}f\) & 0,75\\
+Ý 2: cơ sở, số chiều \(\operatorname{Im}f\) & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{3}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 4 (Ánh xạ tuyến tính): §1.3 Im – Ker – hạng, định lý số chiều; §2.4 Hạng của ma trận, hệ vector, ánh xạ. Liên quan (Chương 3): §2.3 Định lý cơ sở, số chiều.\par
+\bigskip
+
+% ---------------- CÂU III ----------------
+\section*{Câu III (3,5 điểm) — Ma trận của \(f(P)=(x-1)P'\) trong cơ sở \(\mathcal B\), \(\operatorname{rank}f\); không gian con \(W\) và phần bù}
+\textbf{\color{c2}Đề bài.} Cho \(\mathbb R_2[x]\) là không gian các đa thức có bậc \(\le2\) và ánh xạ tuyến tính
+\[f:\mathbb R_2[x]\to\mathbb R_2[x],\quad f(P)=(x-1)P'(x),\]
+trong đó \(P'(x)\) là đạo hàm của \(P\) tại \(x\).\par\vspace{2pt}\noindent 1. Chứng minh \(\mathcal B=(P_1=1+x,\ P_2=2+x,\ P_3=1+x+x^2)\) là cơ sở của \(\mathbb R_2[x]\).\par\vspace{2pt}\noindent 2. Xác định \(M_{\mathcal B}^{\mathcal B}(f)\), ma trận biểu diễn ánh xạ \(f\) trong cơ sở \(\mathcal B\), và tính \(\operatorname{rank}f\).\par\vspace{2pt}\noindent 3. Chứng minh \(W=\{P(x)=a+bx+ax^2,\ a,b\in\mathbb R\}\) là không gian con của \(\mathbb R_2[x]\). Hãy xác định một cơ sở của \(W\) và tìm không gian con \(V\) sao cho \(\mathbb R_2[x]=W\oplus V\).
+
+\begin{meo}{Hướng suy nghĩ}
+\textbf{1.} Ma trận tọa độ theo \((1,x,x^2)\) có định thức \(\ne0\). \textbf{2.} Cột \(j\) = tọa độ của \(f(P_j)\) trong \(\mathcal B\) (mục 2.2); \(\operatorname{rank}f=\operatorname{rank}\) của ma trận (mục 2.4). \textbf{3.} \(W=\mathcal L(1+x^2,\ x)\) nên là không gian con; bổ sung cơ sở của \(W\) thành cơ sở của \(\mathbb R_2[x]\), phần bổ sung sinh ra \(V\) (Chương 3, mục 3.2).
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\medskip\noindent\textbf{\color{c2}1) \(\mathcal B\) là cơ sở}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item Tọa độ theo \((1,x,x^2)\): \(P_1=(1,1,0)\), \(P_2=(2,1,0)\), \(P_3=(1,1,1)\). \(T=\begin{pmatrix}1&2&1\\1&1&1\\0&0&1\end{pmatrix}\), khai triển theo dòng 3: \(\det T=1\cdot(1\cdot1-2\cdot1)=-1\ne0\).
+\item Ba vector độc lập tuyến tính trong không gian 3 chiều $\Rightarrow$ \(\mathcal B\) là cơ sở {\itshape (Chương 3, mục 2.4)}.
+\end{enumerate}
+\medskip\noindent\textbf{\color{c2}2) \(M_{\mathcal B}^{\mathcal B}(f)\) và \(\operatorname{rank}f\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(f(P_1)=(x-1)\cdot1=x-1\); \(\;f(P_2)=(x-1)\cdot1=x-1\); \(\;f(P_3)=(x-1)(1+2x)=2x^2-x-1\).
+\item Tọa độ của \(Q\) trong \(\mathcal B\): \(\alpha P_1+\beta P_2+\gamma P_3=(\alpha+2\beta+\gamma)+(\alpha+\beta+\gamma)x+\gamma x^2\).
+\item \(x-1\): \(\gamma=0\), \(\alpha+\beta=1\), \(\alpha+2\beta=-1\) $\Rightarrow$ \(\beta=-2\), \(\alpha=3\). Thử: \(3(1+x)-2(2+x)=-1+x\) $\checkmark$.
+\item \(2x^2-x-1\): \(\gamma=2\); \(\alpha+\beta=-3\); \(\alpha+2\beta=-3\) $\Rightarrow$ \(\beta=0\), \(\alpha=-3\). Thử: \(-3(1+x)+2(1+x+x^2)=-1-x+2x^2\) $\checkmark$.
+\item \(M_{\mathcal B}^{\mathcal B}(f)=\begin{pmatrix}3&3&-3\\-2&-2&0\\0&0&2\end{pmatrix}\). Cột 1 = cột 2, cột 3 không tỉ lệ với cột 1 $\Rightarrow$ hạng bằng 2 (định thức bằng 0 vì có hai cột bằng nhau). Vậy \(\operatorname{rank}f=2\) {\itshape (mục 2.4: hạng của ánh xạ = hạng ma trận biểu diễn)}.
+\item \textbf{Kiểm tra bằng ý nghĩa:} \(\operatorname{Ker}f=\{P:\ P'=0\}\) = các hằng số, \(\dim=1\) $\Rightarrow$ \(\operatorname{rank}f=3-1=2\) $\checkmark$ (định lý số chiều); \(\operatorname{Im}f=\{(x-1)Q:\ \deg Q\le1\}\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+2) \(M_{\mathcal B}^{\mathcal B}(f)=\begin{pmatrix}3&3&-3\\-2&-2&0\\0&0&2\end{pmatrix}\), \(\;\operatorname{rank}f=2\).
+\end{ct}
+\medskip\noindent\textbf{\color{c2}3) Không gian con \(W\) và phần bù \(V\)}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(a+bx+ax^2=a(1+x^2)+b\,x\), nên \(W=\mathcal L(1+x^2,\ x)\) — tập các tổ hợp tuyến tính của hai đa thức — là không gian con của \(\mathbb R_2[x]\) {\itshape (Chương 3, mục 1.3)}. (Kiểm tra trực tiếp: \(0\in W\); tổng hai phần tử dạng \(a+bx+ax^2\) và tích với số vẫn có hệ số tự do bằng hệ số \(x^2\).)
+\item \(1+x^2\) và \(x\) độc lập tuyến tính (không tỉ lệ) $\Rightarrow$ cơ sở của \(W\) là \((1+x^2,\ x)\), \(\dim W=2\).
+\item Bổ sung: chọn \(V=\mathcal L(1)\) (các đa thức hằng). Hệ \((1+x^2,\ x,\ 1)\) có ma trận tọa độ \(\begin{pmatrix}1&0&1\\0&1&0\\1&0&0\end{pmatrix}\), định thức \(=-1\ne0\) $\Rightarrow$ là cơ sở của \(\mathbb R_2[x]\).
+\item Do đó \(W+V=\mathbb R_2[x]\) và \(\dim W+\dim V=3\) $\Rightarrow$ \(W\cap V=\{0\}\) (công thức số chiều), tức \(\mathbb R_2[x]=W\oplus V\) {\itshape (Chương 3, mục 3.1–3.2)}. Trực tiếp: hằng \(c\in W\) $\Rightarrow$ \(c=a\) và \(a=0\) (hệ số \(x^2\)) $\Rightarrow$ \(c=0\).
+\end{enumerate}
+\begin{ct}{Đáp số}
+3) \(W=\mathcal L(1+x^2,x)\) là không gian con, cơ sở \((1+x^2,\ x)\), \(\dim W=2\); một phần bù: \(V=\mathcal L(1)=\mathbb R\) (đa thức hằng), \(\mathbb R_2[x]=W\oplus V\).
+\end{ct}
+
+\begin{meo}{ghi chú}
+Phần bù \textbf{không duy nhất}: \(V=\mathcal L(x^2)\) hay \(V=\mathcal L(1-x^2)\) cũng được. Chỉ cần một vector ngoài \(W\) (hệ số tự do \(\ne\) hệ số \(x^2\)).
+\end{meo}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Ý 1: định thức ma trận tọa độ \(\ne0\), kết luận cơ sở & 0,5\\
+Ý 2: tính đúng \(f(P_1),f(P_2),f(P_3)\) & 0,5\\
+Ý 2: tọa độ trong \(\mathcal B\), ma trận đúng & 0,75\\
+Ý 2: \(\operatorname{rank}f=2\) có giải thích & 0,25\\
+Ý 3: chứng minh \(W\) là không gian con & 0,5\\
+Ý 3: cơ sở của \(W\) & 0,5\\
+Ý 3: chỉ ra \(V\) và chứng minh tổng trực tiếp & 0,5\\
+\midrule
+\textbf{Tổng} & \textbf{3,5}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 4 (Ánh xạ tuyến tính): §2.2 Ma trận biểu diễn ánh xạ tuyến tính; §2.4 Hạng của ma trận, hệ vector, ánh xạ; §1.2 Ví dụ: \(L_A\), phép biến đổi hình học, đạo hàm – tích phân. Liên quan (Chương 3): §1.3 Không gian con sinh bởi một tập con; §2.4 Mệnh đề về hệ vector trong không gian \(n\) chiều; §3.1–3.2 Tổng trực tiếp, phần bù đại số.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Đạo hàm (lớp 11):} \((1+x+x^2)'=1+2x\); \((x-1)(1+2x)=2x^2-x-1\).\par
+\bigskip
+
+% ---------------- CÂU IV ----------------
+\section*{Câu IV (2 điểm) — Ma trận vòng cấp 3 theo \(x\) — điều kiện khả nghịch (thực, phức)}
+\textbf{\color{c2}Đề bài.} Tìm các giá trị thực và phức của \(x\) để ma trận sau đây khả nghịch
+\[A=\begin{pmatrix}1&x&x^2\\x^2&1&x\\x&x^2&1\end{pmatrix}.\]
+
+\begin{meo}{Hướng suy nghĩ}
+\(A\) khả nghịch $\iff\det A\ne0$. Mỗi dòng là một hoán vị vòng của \((1,x,x^2)\) nên \textbf{tổng mỗi dòng bằng \(1+x+x^2\)}: cộng mọi cột vào cột 1 rồi đặt thừa số chung. (Hoặc dùng Sarrus.)
+\end{meo}
+
+\medskip\noindent\textbf{\Large\color{c5}Lời giải}\par\nopagebreak\smallskip\nopagebreak
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\item \(C_1\to C_1+C_2+C_3\) (định thức không đổi, mục 3.1): cột 1 thành \((1+x+x^2)\) ở cả ba dòng. Đặt \(s=1+x+x^2\) ra ngoài (mục 2.2):
+\[\det A=s\begin{vmatrix}1&x&x^2\\1&1&x\\1&x^2&1\end{vmatrix}.\]
+\item \(D_2-D_1\), \(D_3-D_1\): \(\det A=s\begin{vmatrix}1&x&x^2\\0&1-x&x-x^2\\0&x^2-x&1-x^2\end{vmatrix}=s\big[(1-x)(1-x^2)-(x-x^2)(x^2-x)\big]\).
+\item \((1-x)(1-x^2)=(1-x)^2(1+x)\); \(\;(x-x^2)(x^2-x)=-x^2(1-x)^2\). Vậy ngoặc vuông \(=(1-x)^2(1+x+x^2)\).
+\item \(\det A=(1-x)^2(1+x+x^2)^2=(1-x^3)^2\).
+\item \textbf{Thử lại bằng Sarrus:} \(1+x^3+x^6-x^3-x^3-x^3=x^6-2x^3+1=(x^3-1)^2\) $\checkmark$. Với \(x=0\): \(A=I\), \(\det=1\) $\checkmark$.
+\item \(\det A=0\iff x^3=1\iff x=1\) hoặc \(x=\dfrac{-1\pm i\sqrt3}{2}\) (ba căn bậc ba của đơn vị, Chương 0 mục 2.5).
+\end{enumerate}
+\begin{ct}{Đáp số}
+\textbf{Trên \(\mathbb R\):} \(A\) khả nghịch \(\iff x\neq1\).\\ \textbf{Trên \(\mathbb C\):} \(A\) khả nghịch \(\iff x^3\ne1\iff x\notin\left\{1,\ \dfrac{-1+i\sqrt3}{2},\ \dfrac{-1-i\sqrt3}{2}\right\}\).
+\end{ct}
+
+\begin{bay}{cần tránh}
+Trên \(\mathbb R\), \(1+x+x^2>0\) nên nhân tử này không cho nghiệm thực — nhưng trên \(\mathbb C\) nó cho hai nghiệm \(\omega,\bar\omega\). Đề hỏi cả thực và phức nên phải nêu đủ.
+\end{bay}
+
+\medskip\noindent\begin{minipage}{\linewidth}\textbf{\color{c2}Thang điểm}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{}p{14cm}r@{}}
+\toprule
+\textbf{Nội dung} & \textbf{Điểm}\\
+\midrule
+Nêu khả nghịch \(\iff\det\ne0\) & 0,25\\
+Biến đổi, tính đúng \(\det A=(1-x^3)^2\) & 1\\
+Giải \(x^3=1\) trên \(\mathbb C\) & 0,5\\
+Kết luận riêng trên \(\mathbb R\) và \(\mathbb C\) & 0,25\\
+\midrule
+\textbf{Tổng} & \textbf{2}\\
+\bottomrule
+\end{tabular}}\end{minipage}\par
+\medskip\noindent\textbf{\color{c2}Kiến thức sử dụng.} Chương 5 (Định thức): §2.2 Tính đa tuyến tính, thay phiên (D1)–(D4), các hệ quả; §2.3 Định thức của tích, của ma trận ngược; §3.1 Tính định thức bằng biến đổi sơ cấp.\par
+\smallskip\noindent\textbf{\color{c2}Kiến thức ngoài giáo trình.} \textbf{Căn bậc ba của 1 (Chương 0):} \(x^3-1=(x-1)(x^2+x+1)\); \(x^2+x+1=0\) có \(\Delta=-3\), nghiệm \(\frac{-1\pm i\sqrt3}{2}\).\par
+\bigskip
+
+\end{document}

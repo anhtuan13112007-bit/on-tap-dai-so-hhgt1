@@ -38,6 +38,7 @@ Prompt giao việc phải **tự đủ** — dùng nguyên mẫu ở [prompts.md
 ## 1. Chép / ra đề và giải
 
 1. Đề đầu vào: đọc ảnh bằng Read; chép **nguyên văn** (giữ số liệu, ký hiệu, cách đánh số, điểm). Chỗ mờ / nghi in sai → hỏi người dùng (AskUserQuestion), không tự sửa. Nếu đề không đủ 6 chương thì vẫn giữ nguyên đề, ghi chú trong `src`.
+   - **Đề thi thật** (số câu ≠ 6, thời gian ≠ 90 phút, hoặc một file chứa nhiều đề): mỗi đề thành một `deK.js` riêng với `goc: true`, `time` = số phút của bản gốc, `lbl: "I"`… nếu bản gốc đánh số La Mã (`n` vẫn là 1, 2, … và video dùng `sec: "Câu n"`). Đề gốc không ghi điểm → tự đặt thang điểm cộng 10 và ghi “thang điểm gợi ý” trong `src`. `ch` = chương chính của câu (nội suy đa thức → C5 §4.2). check-exams bỏ qua yêu cầu 6 câu/6 chương và bảng Latin cho đề `goc`; app.js đọc `time`, `lbl`, số câu từ dữ liệu. Không ghi tên trường trong `src`/PDF.
 2. Giải **mọi** ý; kiểm chứng bằng SymPy (script trong scratchpad, không để trong dự án): định thức, hạng, nghiệm hệ, nghịch đảo, Ker/Im, khoảng cách, phân tích đa thức, phân thức…
 3. Nếu đề gốc có lỗi (vô nghiệm bất thường, dữ kiện thừa/mâu thuẫn): giữ đề, thêm `<div class="callout">⚠️ Lưu ý về đề…</div>` trong lời giải và báo người dùng.
 

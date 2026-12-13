@@ -40,11 +40,14 @@ function walk(o, where) {
 const grid = [];
 exams.forEach((E) => {
   const W = `Đề ${E.id}`;
-  if (!E.q || E.q.length !== 6) err.push(`${W}: cần đúng 6 câu (có ${E.q && E.q.length})`);
+  // E.goc = đề thi thật chép nguyên văn: giữ số câu / chương / thời gian của bản gốc, không xếp vào bảng Latin
+  if (!E.q || (E.goc ? E.q.length < 1 : E.q.length !== 6)) err.push(`${W}: cần đúng 6 câu (có ${E.q && E.q.length})`);
+  if (E.goc && !E.time) err.push(`${W}: đề gốc cần ghi time (phút)`);
   const pts = E.q.reduce((a, q) => a + q.pts, 0);
   if (Math.abs(pts - 10) > 1e-9) err.push(`${W}: tổng điểm ${pts} ≠ 10`);
-  const chs = E.q.map((q) => q.ch); grid.push(chs);
-  if ([...new Set(chs)].sort().join() !== "0,1,2,3,4,5") err.push(`${W}: các câu phải phủ đủ Chương 0..5 (đang có ${chs})`);
+  const chs = E.q.map((q) => q.ch); if (!E.goc) grid.push([E.id, chs]);
+  if (E.goc) chs.forEach((c) => { if (!D.chapters[c]) err.push(`${W}: chương ${c} không tồn tại`); });
+  else if ([...new Set(chs)].sort().join() !== "0,1,2,3,4,5") err.push(`${W}: các câu phải phủ đủ Chương 0..5 (đang có ${chs})`);
   E.q.forEach((q, i) => {
     const w = `${W} câu ${i + 1}`, C = D.chapters[q.ch];
     if (q.n !== i + 1) err.push(`${w}: n=${q.n}`);
@@ -76,8 +79,8 @@ exams.forEach((E) => {
 });
 if (grid.length > 1) {
   console.log("Bảng chương theo vị trí câu (dòng = đề, cột = câu 1..6):");
-  grid.forEach((r, i) => console.log(`  Đề ${exams[i].id}: ${r.join(" ")}`));
-  for (let c = 0; c < 6; c++) { const col = grid.map((r) => r[c]); if (new Set(col).size < col.length) warn.push(`Câu ${c + 1}: có chương lặp lại cùng vị trí giữa các đề (${col.join(",")})`); }
+  grid.forEach(([id, r]) => console.log(`  Đề ${id}: ${r.join(" ")}`));
+  for (let c = 0; c < 6; c++) { const col = grid.map((r) => r[1][c]); if (new Set(col).size < col.length) warn.push(`Câu ${c + 1}: có chương lặp lại cùng vị trí giữa các đề (${col.join(",")})`); }
 }
 console.log(`Đã kiểm ${exams.length} đề, biên dịch ${nTex} công thức.`);
 if (warn.length) console.log("Cảnh báo:\n- " + warn.join("\n- "));
