@@ -59,6 +59,31 @@ Mỗi đề gồm:
 - **Video giải** có giọng đọc: đọc đề, nhận diện dạng, dừng để em tự làm, rồi giải chậm từng bước; có mục lục nhảy tới từng câu.
 - **PDF lời giải** soạn bằng LaTeX: `de-thi/deK.pdf` (nguồn `deK.tex`).
 
+## 🎥 Video giải bài — nhiều cách, chọn cách nhanh nhất khi thi
+
+Tab **🎥 Video giải bài** của mỗi chương (`#/c/N/giai`) có **một video riêng cho mỗi bài tự luận** trong *Luyện tập 4 dạng* và **mỗi ví dụ mẫu** trong *Dạng bài & cách giải*. Video giải thật chậm theo thứ tự sau:
+
+1. **Đọc đề** và nhận diện dạng bài.
+2. **Lý thuyết của từng cách**, kể cả ở chương khác. Ví dụ, tìm $P^{-1}$ có thể dùng Gauss–Jordan (Ch. II) hoặc phụ hợp (Ch. V); tìm Ker có thể dùng tích có hướng (Ch. I).
+3. **Giải lần lượt bằng mọi cách.** Video tự dừng ⏸ để em làm trước.
+4. **Chọn cách nào?** So sánh thời gian các cách và chỉ ra cách tối ưu khi thi.
+5. **Mẹo nhìn nhanh, cách thử lại 10 giây, bẫy hay gặp.**
+
+Dưới lời giải chữ của mỗi bài và mỗi ví dụ có thêm hộp **🔀 Các cách giải · Nên chọn cách nào khi thi · Mẹo** (ghi ⏱ ước thời gian từng cách).
+
+<!-- LUYEN-TAP-TABLE: skill luyen-tap tự cập nhật bảng này -->
+| Chương | Video giải bài | Ví dụ dạng | Bài tự luận | Tổng thời lượng |
+|---|---|---|---|---|
+| 4 | ✅ 44 video (13–25 phút / video) | 14 | 30 (17 giáo trình + 5 lý thuyết + 8 bổ sung) | ≈ 866 phút (14,4 giờ) |
+| 0, 1, 2, 3, 5 | ⏳ chưa làm — gõ `/luyen-tap N` | | | |
+<!-- /LUYEN-TAP-TABLE -->
+
+Một vài quy tắc chọn cách được nhắc lại nhiều lần trong các video Chương 4:
+- **Nghịch đảo:** chéo thì nghịch đảo từng phần tử; $2\times2$ dùng công thức phụ hợp; $3\times3$ trở lên dùng Gauss–Jordan. Nếu chỉ cần $P^{-1}B$, khử thẳng $(P\mid B)\to(I\mid P^{-1}B)$ mà không cần tìm $P^{-1}$.
+- **Ker của ma trận 3 cột hạng 2:** lấy tích có hướng của hai dòng độc lập. Thử lại bằng $Av=0$.
+- **Toàn ánh / Ker:** đếm số chiều trước (định lý số chiều), rồi tìm *một* phần tử hiển nhiên. Đa thức có bậc đôi một khác nhau thì độc lập tuyến tính.
+- **$M_{\mathcal C}^{\mathcal C}(f)$:** tính $f(c_j)$ trước. Nếu $f(c_j)$ là bội của $c_j$ thì đọc ngay ra ma trận chéo.
+
 ## ✨ Tính năng mỗi chương
 
 | Mục | Nội dung |
@@ -69,6 +94,7 @@ Mỗi đề gồm:
 | 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp; Chương 3: độc lập tuyến tính và hệ thức liên hệ (cả vector lẫn đa thức), cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con; Chương 4: phép biến đổi hình học trong mặt phẳng, xác định ánh xạ từ giá trị trên cơ sở, Ker – Im – hạng và định lý số chiều, ma trận biểu diễn trong cặp cơ sở (cả đa thức), đổi cơ sở $P^{-1}AP$, cơ sở đối ngẫu; Chương 5: hoán vị – nghịch thế – ký số, định thức bằng biến đổi sơ cấp (theo dõi dấu), khai triển theo dòng / cột và quy tắc Sarrus, quy tắc Cramer và đa thức nội suy, ma trận phụ hợp và ma trận ngược, định thức = diện tích, thể tích có hướng) |
 | 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
 | 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước |
+| 🎥 Video giải bài | Mỗi bài tự luận và mỗi ví dụ dạng bài có một video 10–25 phút giải bằng nhiều cách (kể cả lý thuyết chương khác) và chỉ ra cách nhanh nhất khi thi; kèm hộp chữ “Các cách giải · Nên chọn · Mẹo”. Hiện có ở Chương 4 |
 | 📖 Lời giải chi tiết | **Mọi câu** đều có: 🧠 hướng suy nghĩ → lời giải đánh số từng bước kèm *vì sao* → đáp số; khung **“Kiến thức sử dụng”** ghi rõ mục giáo trình (bấm để mở lý thuyết hoặc nhảy tới đúng đoạn video); khung **“Kiến thức ngoài giáo trình”** giải thích kỹ phần dùng từ THPT (hằng đẳng thức, nhị thức Newton, cấp số nhân, đạo hàm, Viète…) |
 | ⚡ Mini game | Thử thách 60 giây (câu hỏi sinh ngẫu nhiên), Ghép cặp, Đúng/Sai siêu tốc |
 | 📱 Điện thoại | Giao diện kiểm tra tự động ở màn hình 360 px: không tràn ngang, không cắt chữ hay công thức |
@@ -203,13 +229,22 @@ Thêm đề vào mục **Bài tập mẫu** bằng skill **`giai-de`** (`.claude
 /giai-de              # tự sinh 1 đề mới
 ```
 
+Làm **video giải bài** cho một chương bằng skill **`luyen-tap`** (`.claude/skills/luyen-tap/`):
+
+```
+/luyen-tap 0          # video giải mọi bài tự luận + mọi ví dụ dạng bài của Chương 0 (nhiều cách, cách tối ưu, mẹo)
+```
+
+Skill lập bảng “các cách giải” cho từng bài và kiểm chứng bằng SymPy. Sau đó nó giao các agent Sonnet viết video, mỗi agent 4 video. Cuối cùng nó chạy kiểm tra từng bước của mọi video trên máy tính và điện thoại, cập nhật README rồi push.
+
 ## 🧭 Ngữ cảnh cho các phiên làm việc sau (dành cho Claude — đọc mục này trước khi sửa)
 
 ### Dự án là gì
 - Web tĩnh (HTML/CSS/JS thuần, **không build**, không framework) ôn tập **Đại số & Hình học giải tích 1 (TN1105), ĐH Đà Lạt**, theo giáo trình Tạ Lê Lợi. Chủ dự án là sinh viên Sư phạm Toán, toàn bộ nội dung bằng **tiếng Việt**.
-- Repo: `anhtuan13112007-bit/on-tap-dai-so-hhgt1`, nhánh `main`. Chạy ở **GitHub Pages** (`https://anhtuan13112007-bit.github.io/on-tap-dai-so-hhgt1/`) và **Vercel** (cùng mã nguồn; **chưa tạo dự án Vercel**, xem mục “Triển khai” bên dưới).
-- Trang là SPA: `index.html` + điều hướng bằng `#hash` (`#/`, `#/c/N`, `#/c/N/<tab>`, `#/de`, `#/de/K/<tab>`, `#/mistakes`, `#/badges`). Router nằm ở hàm `route()` cuối `assets/js/app.js`.
-- Dữ liệu từng chương/đề nằm trong `data/*.js` (nạp bằng thẻ `<script defer>` trong `index.html`, giữa các dấu `CHAPTER-DATA` / `EXAM-DATA`). Skill `dai-so-tt` và `giai-de` tự thêm chương/đề; **không tự ý đổi cấu trúc các khối đánh dấu đó**.
+- Repo: `anhtuan13112007-bit/on-tap-dai-so-hhgt1`, nhánh `main`. Chạy ở **GitHub Pages** (`https://anhtuan13112007-bit.github.io/on-tap-dai-so-hhgt1/`) và **Vercel** (`https://at-dstt.vercel.app`, cùng mã nguồn, tự deploy khi push `main` — xem mục “Triển khai”).
+- Trang là SPA: `index.html` + điều hướng bằng `#hash` (`#/`, `#/c/N`, `#/c/N/<tab>`, `#/c/N/giai/<id>`, `#/de`, `#/de/K/<tab>`, `#/mistakes`, `#/badges`). Router nằm ở hàm `route()` cuối `assets/js/app.js`.
+- Dữ liệu từng chương/đề nằm trong `data/*.js` (nạp bằng thẻ `<script defer>` trong `index.html`, giữa các dấu `CHAPTER-DATA` / `EXAM-DATA` / `LUYEN-TAP`). Skill `dai-so-tt`, `giai-de`, `luyen-tap` tự thêm chương/đề/video giải; **không tự ý đổi cấu trúc các khối đánh dấu đó**.
+- Video giải bài (skill `luyen-tap`): `data/luyen-tap/cN-cach.js` (hộp “các cách giải”, nạp sẵn), `cN-index.js` (mục lục, **sinh tự động** bằng `check-luyen-tap.js N --index`), `cN/<id>.js` (mỗi video một file, **tải khi mở** qua `D.loadGiai`). Tab `giai` chỉ hiện khi chương có `giaiIdx`.
 
 ### Quy tắc nội dung (không thương lượng)
 - **Không đổi nội dung chữ, số liệu, đề bài, đáp án** khi chỉnh giao diện. Muốn sửa nội dung phải có lý do (lỗi in giáo trình thì ghi vào mục “Lỗi in trong giáo trình” bên dưới).
@@ -238,7 +273,7 @@ Yêu cầu của chủ dự án: **màu như dunglailaptrinh.com, bố cục nh�
 - **CSS:** `assets/css/style.css`. Phần đầu = biến màu + font; phần giữa = bản cũ; **khối “GIAO DIỆN MỚI 2026-12” ở cuối file là lớp ghi đè** quyết định giao diện hiện tại — sửa giao diện thì sửa ở đó (hoặc ở biến `:root`) để khỏi lẫn với quy tắc cũ. Dùng biến (`var(--cyan)`, `var(--card)`…) và lớp có sẵn (`.card`, `.btn.primary`, `.chapter-card`, `.section-title`…); **không gắn màu hex xanh/tím cũ** (`#22d3ee`, `#a78bfa`).
 - **Thanh trên + chân trang:** markup ở `index.html` (thẻ `<header class="topbar">` và `<footer class="footer">`). Logic menu thả xuống, đánh dấu mục đang mở, chip XP/chuỗi ngày: `D.refreshTop`, `route()` và khối `DOMContentLoaded` trong `app.js`. Nhãn “Sổ lỗi sai” nằm trong `#nav-mistakes .nl` (đừng ghi đè cả thẻ `<a>` vì sẽ mất biểu tượng).
 - **Trang:** `pageHome`, `pageChapter` (+ `tabOverview`, `tabVideo`, …), `pageDeList`, `pageDe` trong `assets/js/app.js`. Công cụ tương tác: `assets/js/widgets.js`. Trình phát video: `assets/js/video.js`. Lưu tiến độ/XP/huy hiệu: `assets/js/core.js`.
-- **Phá bộ nhớ đệm:** mọi thẻ `<script>`/`<link>` trong `index.html` có đuôi `?v=YYYYMMDDx` (hiện `20261209a`). Sửa CSS/JS/dữ liệu xong thì **đổi số này ở tất cả thẻ** (một lệnh `sed` là đủ) rồi mới push, nếu không trình duyệt giữ bản cũ.
+- **Phá bộ nhớ đệm:** mọi thẻ `<script>`/`<link>` trong `index.html` có đuôi `?v=YYYYMMDDx` (hiện `20261213b`). Sửa CSS/JS/dữ liệu xong thì **đổi số này ở tất cả thẻ** (một lệnh `sed` là đủ) rồi mới push, nếu không trình duyệt giữ bản cũ.
 - **Chạy thử:** `python -m http.server 8765 --bind 127.0.0.1` trong thư mục dự án rồi mở `http://127.0.0.1:8765/`. (Mở thẳng `file://` có thể hỏng vì tên thư mục có dấu tiếng Việt.)
 - **Chụp kiểm tra giao diện:** `node tools/cdp-shot.mjs <thư-mục-ra> <jobs.json>` (Chrome + CDP; mô tả job ở đầu file). Chrome headless thường **không cho cửa sổ hẹp hơn ~500 px**, nên mobile phải dùng `mobile:true` trong job (đặt kích thước bằng CDP) chứ không dùng `--window-size`.
 - **Thư mục có dấu/khoảng trắng** (`WEB ĐSTT`): trong Bash nhớ đặt dấu nháy quanh đường dẫn; heredoc/ngoặc kép lồng nhau dễ lỗi — viết script ra file rồi chạy.
@@ -252,6 +287,7 @@ Yêu cầu của chủ dự án: **màu như dunglailaptrinh.com, bố cục nh�
 - Chương 0 → 5 (video dài, lý thuyết, dạng bài, lab, bài tập 4 dạng, PDF) — skill `dai-so-tt`.
 - Bài tập mẫu: 6 đề thi thử 90 phút + 4 đề thi thật các năm (Đề 7–10) — skill `giai-de`.
 - **2026-12-09: đổi giao diện** (màu + bố cục như trên, font Inter, menu thả xuống, tab pill, chân trang 3 cột, màu cứng trong JS/dữ liệu đổi cyan/tím → cam/ngọc, thêm `tools/cdp-shot.mjs`).
+- **2026-12-13: Video giải bài Chương 4** — 44 video (14 ví dụ dạng + 30 bài tự luận), hộp “Các cách giải”, tab 🎥 mới — skill `luyen-tap`.
 
 ## 🗂️ Cấu trúc
 
@@ -273,9 +309,13 @@ bai-giang/chuongN.tex/pdf  bài giảng LaTeX (biên dịch bằng XeLaTeX, ch�
 data/de-thi/deK.js         Bài tập mẫu: đề số K (đề, lời giải chi tiết, thang điểm)
 data/de-thi/deK-video.js   Bài tập mẫu: video giải đề số K
 de-thi/deK.tex/pdf         Bài tập mẫu: PDF đề + lời giải (XeLaTeX)
+data/luyen-tap/cN-cach.js  Video giải bài: các cách giải · nên chọn · mẹo cho từng bài tự luận và ví dụ dạng bài
+data/luyen-tap/cN-index.js Video giải bài: mục lục (sinh tự động)
+data/luyen-tap/cN/<id>.js  Video giải bài: một video / một bài (tải khi mở)
 tools/cdp-shot.mjs         chụp ảnh màn hình kiểm tra giao diện (Chrome headless + CDP)
 .claude/skills/dai-so-tt/  skill Claude Code để làm tiếp các chương
 .claude/skills/giai-de/    skill Claude Code để giải / sinh thêm đề thi thử
+.claude/skills/luyen-tap/  skill Claude Code làm video giải bài cho một chương (/luyen-tap N)
 ```
 
 ---

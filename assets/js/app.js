@@ -18,8 +18,10 @@
   ];
   const TABS = [
     ["overview", "🗺️", "Tổng quan"], ["video", "🎬", "Video bài giảng"], ["theory", "📘", "Lý thuyết tóm tắt"], ["methods", "🧭", "Dạng bài & cách giải"],
-    ["lab", "🧪", "Phòng thí nghiệm"], ["flash", "🃏", "Flashcard"], ["practice", "🎯", "Luyện tập 4 dạng"], ["games", "⚡", "Mini game"], ["exam", "⏱️", "Đề kiểm tra"], ["pdf", "📄", "Tài liệu PDF"]
+    ["lab", "🧪", "Phòng thí nghiệm"], ["flash", "🃏", "Flashcard"], ["practice", "🎯", "Luyện tập 4 dạng"], ["giai", "🎥", "Video giải bài"], ["games", "⚡", "Mini game"], ["exam", "⏱️", "Đề kiểm tra"], ["pdf", "📄", "Tài liệu PDF"]
   ];
+  // tab "Video giải bài" chỉ hiện ở chương đã có mục lục video giải (data/luyen-tap/cN-index.js — skill luyen-tap)
+  const tabsOf = (C) => TABS.filter(([k]) => k !== "giai" || (C && C.giaiIdx));
 
   /* ---------- Top bar ---------- */
   D.refreshTop = function () {
@@ -131,11 +133,11 @@
       <div class="ch-head"><div class="ring" style="--p:${p}"><span>${p}%</span></div>
         <div><div class="mono muted" style="font-size:12px">${C.code} · CHƯƠNG ${ch}</div><h1>${esc(C.title)}</h1><div class="muted">${esc(C.subtitle)}</div></div>
       </div>
-      <div class="layout"><nav class="side">${TABS.map(([k, ic, nm], i) => `${k === "lab" || k === "exam" ? '<div class="sep"></div>' : ""}<a href="#/c/${ch}/${k}" class="${k === tab ? "active" : ""}">${ic} ${nm}<span class="kbd">${i < 9 ? i + 1 : 0}</span></a>`).join("")}</nav>
+      <div class="layout"><nav class="side">${tabsOf(C).map(([k, ic, nm], i) => `${k === "lab" || k === "exam" ? '<div class="sep"></div>' : ""}<a href="#/c/${ch}/${k}" class="${k === tab ? "active" : ""}">${ic} ${nm}${i < 10 ? `<span class="kbd">${i < 9 ? i + 1 : 0}</span>` : ""}</a>`).join("")}</nav>
       <section class="content" id="tab"></section></div></div>`);
     app().innerHTML = ""; app().appendChild(el);
     const T = el.querySelector("#tab");
-    const fn = { overview: tabOverview, video: tabVideo, theory: tabTheory, methods: tabMethods, lab: tabLab, flash: tabFlash, practice: tabPractice, games: tabGames, exam: tabExam, pdf: tabPdf }[tab] || tabOverview;
+    const fn = { overview: tabOverview, video: tabVideo, theory: tabTheory, methods: tabMethods, lab: tabLab, flash: tabFlash, practice: tabPractice, giai: tabGiai, games: tabGames, exam: tabExam, pdf: tabPdf }[tab] || tabOverview;
     fn(T, ch, C, sub);
     D.math(T);
   }
@@ -147,7 +149,7 @@
       <div class="mindmap"><div class="mm-center">${esc(C.mindmap.center)}</div>${C.mindmap.branches.map((b, i) => `<div class="mm-branch" style="--c:${b.color}"><h4>${b.name}</h4><ul>${b.items.map((it) => `<li data-br="${i}">${it}</li>`).join("")}</ul></div>`).join("")}</div>
       <div class="section-title"><h2>⚡ Bắt đầu nhanh</h2></div>
       <div class="grid g3">
-        ${TABS.slice(1).map(([k, ic, nm]) => `<a class="card chapter-card" href="#/c/${ch}/${k}" style="--accent:var(--cyan)"><h3>${ic} ${nm}</h3><span class="muted" style="font-size:13.5px">${{ video: C.videos.length + " video có giọng đọc", theory: C.theory.length + " mục — mẹo nhớ & bẫy", methods: C.methods.length + " dạng bài có ví dụ", lab: (C.lab || []).map((l) => l.title).slice(0, 4).join(", ") + "…", flash: C.flashcards.length + " thẻ — hộp Leitner", practice: `${C.mcq.length} TN · ${C.tf.length} Đ/S · ${C.short.length} TLN · ${C.essay.length} TL`, games: "Thử thách 60s · Ghép cặp · Đúng/Sai siêu tốc", exam: "Đề tính giờ kiểu THPT 2025", pdf: "Bài giảng PDF & giáo trình gốc" }[k]}</span></a>`).join("")}
+        ${tabsOf(C).slice(1).map(([k, ic, nm]) => `<a class="card chapter-card" href="#/c/${ch}/${k}" style="--accent:var(--cyan)"><h3>${ic} ${nm}</h3><span class="muted" style="font-size:13.5px">${{ video: C.videos.length + " video có giọng đọc", theory: C.theory.length + " mục — mẹo nhớ & bẫy", methods: C.methods.length + " dạng bài có ví dụ", lab: (C.lab || []).map((l) => l.title).slice(0, 4).join(", ") + "…", flash: C.flashcards.length + " thẻ — hộp Leitner", practice: `${C.mcq.length} TN · ${C.tf.length} Đ/S · ${C.short.length} TLN · ${C.essay.length} TL`, giai: `${Object.keys(C.giaiIdx || {}).length} video giải chậm — nhiều cách, chỉ ra cách nhanh nhất khi thi`, games: "Thử thách 60s · Ghép cặp · Đúng/Sai siêu tốc", exam: "Đề tính giờ kiểu THPT 2025", pdf: "Bài giảng PDF & giáo trình gốc" }[k]}</span></a>`).join("")}
       </div>`;
     // mỗi nhánh có thể khai báo `t` = id mục lý thuyết tương ứng; nếu không có thì chia đều theo thứ tự
     const nb = C.mindmap.branches.length;
@@ -182,6 +184,45 @@
     if (sec) setTimeout(() => pl.scrollIntoView({ behavior: "smooth" }), 200);
   }
 
+  /* ---------- Video giải bài (skill luyen-tap) ----------
+     C.cach[id]   = HTML "Các cách giải · nên chọn · mẹo" (data/luyen-tap/cN-cach.js, tải sẵn)
+     C.giaiIdx[id] = { title, steps, min } (data/luyen-tap/cN-index.js, sinh tự động)
+     video: data/luyen-tap/cN/<id>.js → DSTT.giaiVideos["N/<id>"], chỉ tải khi mở */
+  D.cachHTML = (ch, id) => { const c = ((D.chapters[ch] || {}).cach || {})[id]; return c ? `<div class="cg-box"><div class="cg-h">🔀 Các cách giải · Nên chọn cách nào khi thi · Mẹo</div>${c}</div>` : ""; };
+  D.giaiBtn = (ch, id, label) => { const g = ((D.chapters[ch] || {}).giaiIdx || {})[id]; return g ? `<a class="btn sm" href="#/c/${ch}/giai/${id}">🎥 ${label || "Video giải"} · ${g.min} phút</a>` : ""; };
+  const VER = (document.querySelector('script[src*="assets/js/app.js"]')?.src.split("?v=")[1]) || "";
+  D.loadGiai = (ch, id) => new Promise((ok, no) => {
+    const key = ch + "/" + id, G = (D.giaiVideos = D.giaiVideos || {});
+    if (G[key]) return ok(G[key]);
+    const s = document.createElement("script"); s.src = `data/luyen-tap/c${ch}/${id}.js?v=${VER}`;
+    s.onload = () => (G[key] ? ok(G[key]) : no(new Error("thiếu dữ liệu"))); s.onerror = no; document.head.appendChild(s);
+  });
+  function tabGiai(T, ch, C, sub) {
+    const idx = C.giaiIdx || {}, id = (sub || "").split("/")[0];
+    const groups = [
+      [`🧭 Ví dụ mẫu của ${C.methods.length} dạng bài`, C.methods.map((m, i) => ({ id: m.id, ico: "🧭", name: `Dạng ${i + 1} — ${m.tag}`, sub: m.title, q: m.example.q, back: `#/c/${ch}/methods`, goto: m.id }))],
+      [`✍️ Bài tập tự luận (${C.essay.length} bài)`, C.essay.map((e) => ({ id: e.id, ico: "✍️", name: e.src, sub: (C.methods.find((m) => m.id === e.t) || {}).title || "", q: e.q, back: `#/c/${ch}/practice/essay/${e.id}` }))]
+    ];
+    const cur = groups.flatMap((g) => g[1]).find((x) => x.id === id);
+    T.innerHTML = `<p class="muted">Mỗi video giải <b>một</b> bài thật chậm: đọc đề → nhận diện dạng → lý thuyết của <b>từng cách</b> (kể cả chương khác) → giải lần lượt từng cách → <b>chọn cách nhanh nhất khi thi</b> → mẹo &amp; bẫy. Video tự dừng ở các bước ⏸ để em làm trước.</p><div id="gplay"></div>` +
+      groups.map(([name, list]) => `<div class="video-group">${name}</div><div class="video-list">${list.map((x) => {
+        const g = idx[x.id];
+        return `<a class="card vitem g-item ${x === cur ? "active" : ""}" href="#/c/${ch}/giai/${x.id}"><div class="vi">${x.ico}</div><div style="min-width:0"><div style="font-weight:700">${esc(x.name)}</div><div class="muted" style="font-size:12.5px">${x.sub}</div><div class="muted" style="font-size:12.5px">${g ? `${g.steps} bước · <span class="dur">≈ ${g.min} phút</span>` : "đang soạn"}</div>${S.videos[ch + ":g-" + x.id] ? '<div class="seen">✔ đã xem</div>' : ""}</div></a>`;
+      }).join("")}</div>`).join("");
+    if (!cur) return;
+    const host = T.querySelector("#gplay");
+    host.innerHTML = `<div class="card"><div class="q-head"><span class="qn">${esc(cur.name)}</span></div><div class="q-text">${cur.q}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn sm" href="${cur.back}" ${cur.goto ? `data-goto="${cur.goto}"` : ""}>📖 Lời giải bằng chữ</a>${C.cach && C.cach[cur.id] ? '<button class="btn sm" id="g-cach">🔀 Xem bảng các cách giải</button>' : ""}</div>
+      <div class="hidden" id="g-cbox">${D.cachHTML(ch, cur.id)}</div></div><div id="gpl"><div class="card empty">⏳ Đang tải video…</div></div>`;
+    const cb = host.querySelector("#g-cach");
+    if (cb) cb.onclick = () => { const b = host.querySelector("#g-cbox"); b.classList.toggle("hidden"); D.math(b); cb.textContent = b.classList.contains("hidden") ? "🔀 Xem bảng các cách giải" : "🙈 Ẩn bảng các cách giải"; };
+    const pl = host.querySelector("#gpl");
+    D.loadGiai(ch, cur.id).then((v) => { if (!pl.isConnected) return; pl.innerHTML = ""; D.player(pl, ch, v, null); })
+      .catch(() => { pl.innerHTML = `<div class="card empty">Video bài này chưa có.</div>`; });
+    onLeave(D.stopAllAudio);
+    setTimeout(() => host.scrollIntoView({ behavior: "smooth" }), 150);
+  }
+
   /* ---------- Lý thuyết ---------- */
   const blkTitle = (b) => { const L = BT[b.type], ico = L.split(" ")[0], word = L.slice(ico.length + 1); if (!b.title) return L; return word.split(" / ").some((w) => b.title.toLowerCase().startsWith(w.toLowerCase())) ? ico + " " + b.title : L + " — " + b.title; };
   const BT = { def: "📌 Định nghĩa", thm: "⭐ Định lý / Mệnh đề", formula: "🧮 Công thức", ex: "✏️ Ví dụ", tip: "💡 Mẹo nhớ", warn: "⚠️ Bẫy / Lưu ý", note: "📝 Nhận xét" };
@@ -213,9 +254,9 @@
       C.methods.map((m, i) => `<div class="card method" id="${m.id}"><div class="q-head"><span class="qn">DẠNG ${i + 1}</span><span class="tag">${m.tag}</span></div>
         <h3>${m.title}</h3><div class="muted" style="font-size:14.5px">🔎 <b>Nhận diện:</b> ${m.when}</div>
         <ol>${m.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
-        <div class="example"><b>Ví dụ:</b> ${m.example.q}<div class="hidden ans" style="margin-top:6px">${m.example.d ? `<div class="detail-body" style="padding:0">${m.example.d}</div>` : "✅ " + m.example.a}${D.kbHTML(ch, { t: m.id })}</div>
+        <div class="example"><b>Ví dụ:</b> ${m.example.q}<div class="hidden ans" style="margin-top:6px">${m.example.d ? `<div class="detail-body" style="padding:0">${m.example.d}</div>` : "✅ " + m.example.a}${D.cachHTML(ch, m.id)}${D.kbHTML(ch, { t: m.id })}</div>
         <button class="btn sm reveal-btn">👀 Xem lời giải ví dụ</button></div>
-        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm primary" href="#/c/${ch}/practice/all/${m.id}">🎯 Luyện dạng này</a>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm primary" href="#/c/${ch}/practice/all/${m.id}">🎯 Luyện dạng này</a>${D.giaiBtn(ch, m.id, "Video giải ví dụ")}
         ${m.related.map((r) => { const e = C.essay.find((x) => x.id === r); return e ? `<a class="btn sm" href="#/c/${ch}/practice/essay/${r}">${esc(e.src)}</a>` : ""; }).join("")}</div></div>`).join("");
     $$(".reveal-btn", T).forEach((b) => (b.onclick = () => { b.previousElementSibling.classList.remove("hidden"); D.math(b.previousElementSibling); b.remove(); }));
     const g = sessionStorage.getItem("dstt-goto"); sessionStorage.removeItem("dstt-goto");
@@ -406,8 +447,8 @@
       ${S.essays[k] ? `<span class="pill ${S.essays[k] === "ok" ? "ok" : "bad"}">${S.essays[k] === "ok" ? "làm được" : "cần ôn lại"}</span>` : ""}</div>
       <div class="q-text">${q.q}</div>
       <details><summary class="muted" style="cursor:pointer;font-size:14px">📝 Nháp bài làm (tự lưu trên máy)</summary><textarea class="wfull" rows="5" style="width:100%;margin-top:6px" placeholder="Viết các bước giải của bạn ở đây...">${esc(localStorage.getItem(notesKey) || "")}</textarea></details>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm hint">💡 Gợi ý (${q.hints.length})</button><button class="btn sm violet showsol">📖 Xem lời giải</button></div>
-      <ul class="hint-list"></ul><div class="sol hidden">${q.idea ? `<div class="idea-box"><div class="i-h">🧠 Hướng suy nghĩ</div>${q.idea}</div>` : ""}${q.sol}${D.kbHTML(ch, q)}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm hint">💡 Gợi ý (${q.hints.length})</button><button class="btn sm violet showsol">📖 Xem lời giải</button>${D.giaiBtn(ch, q.id)}</div>
+      <ul class="hint-list"></ul><div class="sol hidden">${q.idea ? `<div class="idea-box"><div class="i-h">🧠 Hướng suy nghĩ</div>${q.idea}</div>` : ""}${q.sol}${D.cachHTML(ch, q.id)}${D.kbHTML(ch, q)}</div>
       <div class="self-grade hidden"><span class="muted" style="font-size:13.5px">Tự đánh giá:</span><button class="btn sm green" data-g="ok">✅ Mình làm được</button><button class="btn sm" data-g="review">🔁 Cần ôn lại</button></div></div>`);
     let hi = 0;
     el.querySelector("textarea").addEventListener("input", (e) => localStorage.setItem(notesKey, e.target.value));
@@ -876,7 +917,7 @@
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
       const m = location.hash.match(/^#\/c\/(\d+)/);
       if (m && /^[0-9]$/.test(e.key) && !/\/(flash|games|exam)/.test(location.hash)) {
-        const i = e.key === "0" ? 9 : +e.key - 1; if (TABS[i]) location.hash = `#/c/${m[1]}/${TABS[i][0]}`;
+        const i = e.key === "0" ? 9 : +e.key - 1; const tb = tabsOf(D.chapters[m[1]]); if (tb[i]) location.hash = `#/c/${m[1]}/${tb[i][0]}`;
       }
     });
     window.addEventListener("hashchange", route);
