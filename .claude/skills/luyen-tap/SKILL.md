@@ -44,6 +44,7 @@ Sonnet (`model: "sonnet"`, `subagent_type: "general-purpose"`, `effort: "high"`,
 
 - `index.html`: thêm 2 dòng **giữa** chú thích `LUYEN-TAP`: `data/luyen-tap/cN-cach.js?v=…` rồi `data/luyen-tap/cN-index.js?v=…`; tăng `?v=` trên **mọi** thẻ `link`/`script`.
 - `cN-index.js` **sinh tự động**: `node .claude/skills/luyen-tap/scripts/check-luyen-tap.js N --index` (chạy lại sau khi mọi video xong).
+- **Làm một phần chương** (ví dụ "một nửa", Ch. V đợt 1 ngày 14/12/2026 = e1–e12 + d2, d3, d5, d6, d7, d9): `cN-cach.js` chỉ cần các id của đợt; chạy checker **kèm danh sách id** (`check-luyen-tap.js N id1,id2,… --index`) — id ngoài danh sách được bỏ qua, còn `--index` luôn gom **mọi** video đã có trong `data/luyen-tap/cN/`. Đợt sau: **thêm** mục vào `C.cach` (không ghi đè), sửa dòng "Đợt …" ở đầu file.
 - `app.js` (không cần sửa): tab **🎥 Video giải bài** `#/c/N/giai[/id]` chỉ hiện khi chương có `giaiIdx`; nút "🎥 Video giải · x phút" ở mỗi bài tự luận và mỗi dạng bài; hộp `D.cachHTML` dưới lời giải. Video tải lười khi mở (`D.loadGiai`).
 
 ## 4. Kiểm tra

@@ -75,7 +75,9 @@ Dưới lời giải chữ của mỗi bài và mỗi ví dụ có thêm hộp *
 | Chương | Video giải bài | Ví dụ dạng | Bài tự luận | Tổng thời lượng |
 |---|---|---|---|---|
 | 4 | ✅ 44 video (13–25 phút / video) | 14 | 30 (17 giáo trình + 5 lý thuyết + 8 bổ sung) | ≈ 866 phút (14,4 giờ) |
-| 0, 1, 2, 3, 5 | ⏳ chưa làm — gõ `/luyen-tap N` | | | |
+| 5 | 🟡 18 video — đợt 1 (17–25 phút / video) | 6 (Dạng 2, 3, 5, 6, 7, 9) | 12 (Bài 1–12 giáo trình) | ≈ 390 phút (6,5 giờ) |
+| 5 — đợt 2 | ⏳ còn 20 video: Bài 13, 14, lt1, lt2, x1–x8 + Dạng 1, 4, 8, 10–14 | | | |
+| 0, 1, 2, 3 | ⏳ chưa làm — gõ `/luyen-tap N` | | | |
 <!-- /LUYEN-TAP-TABLE -->
 
 Một vài quy tắc chọn cách được nhắc lại nhiều lần trong các video Chương 4:
@@ -94,7 +96,7 @@ Một vài quy tắc chọn cách được nhắc lại nhiều lần trong các
 | 🧪 Phòng thí nghiệm | Công cụ tương tác (Chương 0: mặt phẳng phức, căn bậc n, Horner, Euclid–Bézout, nghiệm hữu tỉ, Cardano; Chương 1: vector 3D xoay được, máy tính ba phép nhân vector, lập phương trình đường/mặt, vị trí tương đối, khoảng cách và đường vuông góc chung; Chương 2: máy tính ma trận, khử Gauss từng bước và tính hạng, giải và biện luận hệ, Gauss–Jordan tìm ma trận ngược, ma trận sơ cấp; Chương 3: độc lập tuyến tính và hệ thức liên hệ (cả vector lẫn đa thức), cơ sở và số chiều của không gian sinh, tọa độ theo cơ sở, ma trận chuyển cơ sở, tổng và giao hai không gian con; Chương 4: phép biến đổi hình học trong mặt phẳng, xác định ánh xạ từ giá trị trên cơ sở, Ker – Im – hạng và định lý số chiều, ma trận biểu diễn trong cặp cơ sở (cả đa thức), đổi cơ sở $P^{-1}AP$, cơ sở đối ngẫu; Chương 5: hoán vị – nghịch thế – ký số, định thức bằng biến đổi sơ cấp (theo dõi dấu), khai triển theo dòng / cột và quy tắc Sarrus, quy tắc Cramer và đa thức nội suy, ma trận phụ hợp và ma trận ngược, định thức = diện tích, thể tích có hướng) |
 | 🃏 Flashcard | Hộp Leitner, lặp lại ngắt quãng |
 | 🎯 Luyện tập 4 dạng | Trắc nghiệm (thứ tự đáp án được xáo), đúng/sai 4 ý, trả lời ngắn, tự luận có gợi ý từng bước |
-| 🎥 Video giải bài | Mỗi bài tự luận và mỗi ví dụ dạng bài có một video 10–25 phút giải bằng nhiều cách (kể cả lý thuyết chương khác) và chỉ ra cách nhanh nhất khi thi; kèm hộp chữ “Các cách giải · Nên chọn · Mẹo”. Hiện có ở Chương 4 |
+| 🎥 Video giải bài | Mỗi bài tự luận và mỗi ví dụ dạng bài có một video 10–25 phút giải bằng nhiều cách (kể cả lý thuyết chương khác) và chỉ ra cách nhanh nhất khi thi; kèm hộp chữ “Các cách giải · Nên chọn · Mẹo”. Hiện có ở Chương 4 (đủ) và Chương 5 (18/38, đợt 1) |
 | 📖 Lời giải chi tiết | **Mọi câu** đều có: 🧠 hướng suy nghĩ → lời giải đánh số từng bước kèm *vì sao* → đáp số; khung **“Kiến thức sử dụng”** ghi rõ mục giáo trình (bấm để mở lý thuyết hoặc nhảy tới đúng đoạn video); khung **“Kiến thức ngoài giáo trình”** giải thích kỹ phần dùng từ THPT (hằng đẳng thức, nhị thức Newton, cấp số nhân, đạo hàm, Viète…) |
 | ⚡ Mini game | Thử thách 60 giây (câu hỏi sinh ngẫu nhiên), Ghép cặp, Đúng/Sai siêu tốc |
 | 📱 Điện thoại | Giao diện kiểm tra tự động ở màn hình 360 px: không tràn ngang, không cắt chữ hay công thức |
@@ -288,6 +290,7 @@ Yêu cầu của chủ dự án: **màu như dunglailaptrinh.com, bố cục nh�
 - Bài tập mẫu: 6 đề thi thử 90 phút + 4 đề thi thật các năm (Đề 7–10) — skill `giai-de`.
 - **2026-12-09: đổi giao diện** (màu + bố cục như trên, font Inter, menu thả xuống, tab pill, chân trang 3 cột, màu cứng trong JS/dữ liệu đổi cyan/tím → cam/ngọc, thêm `tools/cdp-shot.mjs`).
 - **2026-12-13: Video giải bài Chương 4** — 44 video (14 ví dụ dạng + 30 bài tự luận), hộp “Các cách giải”, tab 🎥 mới — skill `luyen-tap`.
+- **2026-12-14: Video giải bài Chương 5 (đợt 1)** — 18 video (Bài 1–12 + ví dụ Dạng 2, 3, 5, 6, 7, 9), hộp “Các cách giải” cho các bài này; sửa mục lục video tràn ngang trên điện thoại (Chương 4).
 
 ## 🗂️ Cấu trúc
 

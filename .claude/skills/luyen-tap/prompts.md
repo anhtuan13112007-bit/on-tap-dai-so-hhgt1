@@ -53,7 +53,7 @@ YÊU CẦU NỘI DUNG:
 YÊU CẦU KỸ THUẬT:
 - `say`: tiếng Việt tự nhiên, đọc toán bằng chữ ("ma trận A chuyển vị", "e một sao"), KHÔNG chứa `$` hay `\`, 150–600 ký tự, xưng "thầy"/"em" hoặc "mình"/"các bạn" nhất quán trong một video.
 - `html`: LaTeX trong `$...$` / `$$...$$`. Lớp có sẵn: `h3`, `.big`, `.callout`, `.chips > .chip.c1..c5`, `.box.def|thm|pf|ex|warn|sum|q` (+ `<span class="lbl">Nhãn</span>` đầu box), `.step > b.n`, `.hl` `.ok` `.bad`, `.two` (2 cột), `table.mini`. KHÔNG dùng `data-widget`. Xem mẫu giọng văn và lớp HTML ở `data/de-thi/de1-video.js` và `data/c{N}-video-2.js`.
-- Màn hình điện thoại 360 px: slide ngắn (html ≤ 1000 ký tự); mỗi `$$` chỉ một công thức (không ghép `$$a,\qquad b$$`); ma trận ≥ 5 cột thì chỉ hiện các dòng thay đổi hoặc chia 2 bước; bảng ≤ 4 cột.
+- Màn hình điện thoại 360 px: slide ngắn (html ≤ 1000 ký tự); mỗi `$$` chỉ một công thức (không ghép `$$a,\qquad b$$`); ma trận ≥ 5 cột thì chỉ hiện các dòng thay đổi hoặc chia 2 bước; bảng ≤ 4 cột, ô bảng ngắn (công thức dài trong ô thì xuống dòng bằng `<br>`); công thức inline không quá ~30 ký tự liền (tách thành nhiều `$..$` cách nhau dấu phẩy).
 - Mọi chuỗi chứa `\` phải là R`...` (chuỗi "..." làm mất `\f`, `\v`, `\t`). KHÔNG viết `${` ở bất cứ đâu (chuyển vị đầu công thức viết `$\,{}^tA$`). Không backtick trong nội dung. Dấu `<` trong công thức viết `\lt`.
 - Quy ước giáo trình: $M_{\mathcal B}^{\mathcal B'}(f)$ — chỉ số dưới là cơ sở NGUỒN, chỉ số trên là cơ sở ĐÍCH.
 

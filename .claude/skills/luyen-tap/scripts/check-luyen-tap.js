@@ -45,9 +45,9 @@ function tex(str, where) {
 const index = {};
 items.forEach((it) => {
   const W = `${it.id} (${it.name})`;
+  if (only.length && !only.includes(it.id)) return;
   if (!C.cach || !C.cach[it.id]) err.push(`${W}: thiếu hộp "Các cách giải" trong c${N}-cach.js`);
   else { tex(C.cach[it.id], `${W}.cach`); if (!/cg-best/.test(C.cach[it.id])) warn.push(`${W}: hộp cách giải thiếu "Nên chọn khi thi"`); }
-  if (only.length && !only.includes(it.id)) return;
   const f = path.join(vdir, it.id + ".js");
   if (!fs.existsSync(f)) { (only.length ? err : warn).push(`${W}: chưa có video data/luyen-tap/c${N}/${it.id}.js`); return; }
   const src = fs.readFileSync(f, "utf8");
