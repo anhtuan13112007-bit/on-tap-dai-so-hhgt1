@@ -2,6 +2,7 @@
    CHƯƠNG 2 — CÁC CÁCH GIẢI · CÁCH NÊN CHỌN KHI THI · MẸO NHÌN NHANH
    Một mục cho mỗi bài tự luận (e*, lt*, x*) và mỗi ví dụ mẫu của dạng bài (d*).
    Đợt 1 (14/12/2026): e1–e21, lt1, lt2 và các ví dụ dạng d2, d3, d5, d7.
+   Đợt 2 (14/12/2026): e22–e36, lt3, x1–x7 và các ví dụ dạng d1, d4, d6, d8–d14 — đủ chương.
    Hiển thị dưới lời giải (Luyện tập → Tự luận, Dạng bài → ví dụ) và là nguồn cho video giải bài
    (data/luyen-tap/c2/<id>.js). Mọi phép tính của các cách thay thế đã kiểm tra bằng SymPy.
    ========================================================= */
@@ -204,6 +205,243 @@
       K(2, "Tính thẳng cột đầu: $E\\cdot$(cột 1 của $A$)", "Ch. II §2.3", R`Phần tử $i\ge2$: $-\frac{a_{i1}}{a_{11}}\cdot a_{11}+1\cdot a_{i1}=0$; phần tử 1: $a_{11}$.`, "≈ 2 phút") +
       K(3, "Viết $E=I-\\frac1{a_{11}}w\\,{}^te_1$", "Ch. II §2.3 (kết hợp)", R`$w={}^t(0,a_{21},\dots,a_{m1})$. Cột đầu của $EA$ $=Ae_1-\frac1{a_{11}}w\,({}^te_1Ae_1)=Ae_1-w$ $={}^t(a_{11},0,\dots,0)$.`, "≈ 2 phút") +
       BEST(R`Cách 1 trả lời câu “biểu diễn phép gì”, Cách 2 cho cột đầu — tổng 4 phút.`) +
-      MEO(R`Đây chính là <b>bước khử cột 1</b> của thuật toán Gauss viết dưới dạng nhân ma trận.`, R`Các phép $D_i-\frac{a_{i1}}{a_{11}}D_1$ chỉ dùng dòng 1 (không đổi) nên thực hiện theo thứ tự nào cũng được.`)
+      MEO(R`Đây chính là <b>bước khử cột 1</b> của thuật toán Gauss viết dưới dạng nhân ma trận.`, R`Các phép $D_i-\frac{a_{i1}}{a_{11}}D_1$ chỉ dùng dòng 1 (không đổi) nên thực hiện theo thứ tự nào cũng được.`),
+
+    /* ===================== ĐỢT 2 — VÍ DỤ MẪU CÒN LẠI ===================== */
+    d1: K(1, "So sánh từng vị trí rồi giải hệ nhỏ", "Ch. II §1.1, §2.1", R`Hai ma trận cùng cấp $2\times2$ ⇒ bằng nhau ⇔ 4 vị trí bằng nhau. Vị trí $(1,2)$, $(2,1)$: $1=1$, $2=2$ (luôn đúng). Vị trí $(1,1)$: $x+y=5$; $(2,2)$: $x-y=1$. Cộng hai phương trình: $2x=6$ ⇒ $x=3$, $y=2$.`, "≈ 1 phút") +
+      K(2, "Viết thành hệ $2\\times2$, giải bằng Cramer", "Ch. II §3 · Ch. V (Cramer)", R`$\begin{pmatrix}1&1\\1&-1\end{pmatrix}\binom xy=\binom51$, $\det=-2$. $x=\frac{1}{-2}\begin{vmatrix}5&1\\1&-1\end{vmatrix}=\frac{-6}{-2}=3$, $y=\frac{1}{-2}\begin{vmatrix}1&5\\1&1\end{vmatrix}=\frac{-4}{-2}=2$.`, "≈ 2 phút") +
+      BEST(R`Cách 1 — cộng/trừ hai phương trình là xong. Cramer chỉ đáng dùng khi hệ các ẩn có hệ số “xấu”. Luôn <b>kiểm tra cả các vị trí không chứa ẩn</b>: nếu chúng khác nhau thì đẳng thức vô nghiệm ngay.`) +
+      MEO(R`Đẳng thức có phép tính (như Bài x7): <b>tính vế trái từng vị trí trước</b>, rồi mới so sánh.`, R`Bẫy: nhân số $\alpha A$ nhân <b>mọi</b> phần tử, kể cả các hằng số ($2\cdot1=2$).`, R`Thử lại: thay $x=3$, $y=2$ vào ma trận trái ⇒ $\begin{pmatrix}5&1\\2&1\end{pmatrix}$ ✔.`),
+
+    d4: K(1, "Tính $A^2,A^3$, đoán, quy nạp", R`Ch. II §2.6 · quy nạp (lớp 11)`, R`$A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, $A^3=\begin{pmatrix}1&3\\0&1\end{pmatrix}$ ⇒ đoán $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$; bước quy nạp $A^{n+1}=A^nA=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}$.`, "≈ 4 phút") +
+      K(2, R`Tách $A=I+N$, $N^2=O$ (nhị thức Newton)`, "Ch. II §2.3 ($I$ giao hoán với mọi ma trận)", R`$N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $N^2=O$; $IN=NI$ ⇒ $(I+N)^n=I+nN+\binom n2N^2+\dots=I+nN=\begin{pmatrix}1&n\\0&1\end{pmatrix}$.`, "≈ 2 phút") +
+      K(3, R`Đa thức triệt tiêu $A^2-2A+I=O$`, "Ch. II Bài 18 (vết 2, định thức 1)", R`$A^2=2A-I$ ⇒ quy nạp $A^n=nA-(n-1)I$ (vì $A^{n+1}=nA^2-(n-1)A=(n+1)A-nI$) ⇒ $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$. Dùng được cho <b>mọi</b> ma trận $2\times2$.`, "≈ 4 phút") +
+      K(4, "Nhìn hình học: phép trượt", "Ch. IV (ma trận của ánh xạ tuyến tính)", R`$A\binom xy=\binom{x+y}{y}$: mỗi lần cộng thêm $y$ vào tọa độ đầu ⇒ $n$ lần: $\binom{x+ny}{y}$ ⇒ $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$. Dùng để <b>đoán</b>, trình bày vẫn cần Cách 1 hoặc 2.`, "≈ 1 phút") +
+      BEST(R`Ma trận dạng $\lambda I+N$ với $N$ lũy linh ($N^2=O$ hoặc $N^3=O$) ⇒ <b>Cách 2</b> (một dòng, nhớ ghi “vì $\lambda I$ giao hoán với $N$”). Quy tắc chung: tính $A^2$ trước — nếu $A^2=cA$ thì $A^n=c^{n-1}A$; nếu $A^k=\pm I$ thì tuần hoàn; nếu không thì đoán + quy nạp.`) +
+      MEO(R`Kiểm công thức với $n=0$ (phải ra $I$) và $n=1$ (phải ra $A$) — 10 giây.`, R`Bẫy: Newton $(A+B)^n$ chỉ đúng khi $AB=BA$.`, R`Ma trận tam giác: đường chéo của $A^n$ là lũy thừa các phần tử chéo — kiểm nhanh được.`),
+
+    d6: K(1, "Tính trực tiếp hai vế", "Ch. II §2.3, §2.5", R`$AB=\begin{pmatrix}7&2\\3&1\end{pmatrix}$ ⇒ $\,{}^t(AB)=\begin{pmatrix}7&3\\2&1\end{pmatrix}$. $\,{}^tB\,{}^tA=\begin{pmatrix}1&3\\0&1\end{pmatrix}\begin{pmatrix}1&0\\2&1\end{pmatrix}=\begin{pmatrix}7&3\\2&1\end{pmatrix}$ ✔.`, "≈ 3 phút") +
+      K(2, "Chứng minh tổng quát bằng chỉ số", "Ch. II §2.5 (iii)", R`Phần tử $(i,j)$ của $\,{}^t(AB)$ là $(AB)_{ji}=\sum_k a_{jk}b_{ki}$ $=\sum_k({}^tB)_{ik}({}^tA)_{kj}$ = phần tử $(i,j)$ của $\,{}^tB\,{}^tA$. Đúng với mọi $A,B$ nhân được.`, "≈ 3 phút") +
+      BEST(R`Đề cho số cụ thể ⇒ Cách 1. Đề “chứng minh” ⇒ Cách 2 hoặc dùng thẳng tính chất (iii) mục 2.5. Quy tắc nhớ: <b>chuyển vị một tích thì đảo thứ tự</b>.`) +
+      MEO(R`Bẫy kinh điển: $\,{}^tA\,{}^tB=\begin{pmatrix}1&3\\2&7\end{pmatrix}\neq{}^t(AB)$ — sai thứ tự là sai đáp số.`, R`Mẹo tính: dòng $i$ của $AB$ viết thành cột $i$ — không cần tính lại tích.`, R`Mở rộng: $\,{}^t(ABC)={}^tC\,{}^tB\,{}^tA$; $\,{}^t(A^{-1})=({}^tA)^{-1}$.`),
+
+    d8: K(1, "Khử Gauss về bậc thang", "Ch. II §2.8–2.9", R`$D_2-D_1$, $D_3-2D_1$: cả hai dòng dưới thành $(0,-1,1,-4)$; $D_3-D_2$: dòng 0 ⇒ 2 dòng khác 0 ⇒ $\operatorname{rank}A=2$. (Giáo trình tr. 34 in sai dấu một dòng trung gian.)`, "≈ 3 phút") +
+      K(2, "Nhìn quan hệ giữa các dòng", "Ch. III (hạng = số dòng độc lập tuyến tính tối đa)", R`$D_1+D_2=(2,-1,5,0)=D_3$ ⇒ hạng $\le2$; $D_1$, $D_2$ không tỉ lệ ⇒ hạng $=2$.`, "≈ 1 phút") +
+      K(3, "Định thức con", "Ch. V (hạng = cấp lớn nhất của định thức con khác 0)", R`$\begin{vmatrix}1&0\\1&-1\end{vmatrix}=-1\neq0$ ⇒ hạng $\ge2$; mọi định thức con cấp 3 bằng 0 (vì $D_3=D_1+D_2$) ⇒ hạng $=2$. Không thấy quan hệ dòng: chỉ cần 2 định thức cấp 3 <b>bao quanh</b> định thức con trên (Ch. V §4.3), nếu không thì phải tính cả 4 — chậm.`, "≈ 2–6 phút") +
+      BEST(R`Dành 20 giây thử Cách 2 (cộng/trừ các dòng bằng mắt). Không thấy ⇒ Cách 1 — luôn chắc chắn và đúng định nghĩa hạng của Ch. II. Định thức chỉ tiện khi ma trận vuông hoặc có tham số.`) +
+      MEO(R`$\operatorname{rank}A\le\min(\text{số dòng},\text{số cột})$ — ở đây $\le3$.`, R`Chọn trụ $\pm1$ (đổi dòng nếu cần) để tránh phân số.`, R`Bẫy: đếm cột trụ thay vì đếm dòng khác 0 — hai số bằng nhau, nhưng phải chắc ma trận đã là bậc thang thật.`),
+
+    d9: K(1, R`Đổi cột để $\lambda$ dồn về cuối, rồi khử Gauss`, "Ch. II §2.9, Định lý 2.10 (đổi cột không đổi hạng)", R`Thứ tự cột $(1,4,3,2)$: $\begin{pmatrix}1&2&-1&\lambda\\2&5&\lambda&-1\\1&1&-6&10\end{pmatrix}$. $D_2-2D_1$, $D_3-D_1$, $D_3+D_2$ ⇒ dòng 3 $=(\lambda-3)(0,0,1,-3)$. $\lambda=3$: hạng 2; $\lambda\neq3$: hạng 3.`, "≈ 5 phút") +
+      K(2, "Giữ nguyên cột, dùng cột 4 (có số ±1) làm trụ", "Ch. II §2.9", R`$D_2-2D_1=(0,-1-2\lambda,\lambda+2,1)$; $D_3-D_1=(0,10-\lambda,-5,-1)$. Cộng: $(0,9-3\lambda,\lambda-3,0)=(\lambda-3)(0,-3,1,0)$ — cùng kết luận, không phải chia cho biểu thức chứa $\lambda$.`, "≈ 5 phút") +
+      K(3, "Định thức con cấp 3", "Ch. V", R`Chọn cột ít $\lambda$ nhất (1, 3, 4): $\begin{vmatrix}1&-1&2\\2&\lambda&5\\1&-6&1\end{vmatrix}=3-\lambda$ ⇒ $\lambda\neq3$: hạng 3. $\lambda=3$: bốn định thức con cấp 3 $(\lambda-3)(\lambda+5)$, $3(\lambda-3)$, $3-\lambda$, $(\lambda-3)(\lambda+13)$ đều bằng 0, còn $\begin{vmatrix}1&2\\2&5\end{vmatrix}=1\neq0$ ⇒ hạng 2.`, "≈ 4 phút") +
+      BEST(R`Trình bày bằng Gauss (Cách 1 hoặc 2) vì Ch. II định nghĩa hạng qua bậc thang. Dùng Cách 3 để <b>dò nhanh</b> giá trị đặc biệt ($\lambda=3$) trước khi khử — biết đích rồi thì khử ít sai.`) +
+      MEO(R`Kiểm $\lambda=3$ trong 15 giây: $3D_1-D_2=(1,10,-6,1)=D_3$ ✔ ⇒ hạng 2.`, R`Bẫy: chia cho $-1-2\lambda$ (hay $\lambda+2$) mà quên xét trường hợp biểu thức bằng 0.`, R`Đổi cột được dùng khi tính <b>hạng</b>; khi giải hệ thì đổi cột là đổi tên ẩn — phải ghi lại.`),
+
+    d10: K(1, "Khử Gauss trên ma trận mở rộng", "Ch. II §3.5", R`$D_2+D_1$: $(0,0,2\mid12)$; $D_3+D_1$: $(0,2,0\mid8)$; đổi $D_2\leftrightarrow D_3$ ⇒ bậc thang ⇒ $x_3=6$, $x_2=4$, $x_1=x_2+x_3-8=2$.`, "≈ 4 phút") +
+      K(2, "Cộng từng cặp phương trình", "Ch. II §3.3 (biến đổi tương đương)", R`(1)+(2): $2x_3=12$; (1)+(3): $2x_2=8$; (2)+(3): $2x_1=4$ ⇒ $(2,4,6)$.`, "≈ 1 phút") +
+      K(3, "Quy tắc Cramer", "Ch. V", R`$\det A=4$; $\det A_1=8$, $\det A_2=16$, $\det A_3=24$ ⇒ $x=(2,4,6)$.`, "≈ 5 phút") +
+      K(4, "Ma trận ngược nhờ $A=J-2I$", R`Ch. II §2.4 ($J$ = ma trận toàn số 1, $J^2=3J$)`, R`$(J-2I)(J-I)=J^2-3J+2I=2I$ ⇒ $A^{-1}=\frac12(J-I)=\frac12\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$ ⇒ $x=A^{-1}b$: $x_1=\frac12(4+0)=2$, $x_2=\frac12(8+0)=4$, $x_3=\frac12(8+4)=6$.`, "≈ 3 phút") +
+      BEST(R`Hệ số $\pm1$ đối xứng ⇒ Cách 2 (1 phút). Đề ghi “dùng phương pháp khử Gauss” (Bài 24) ⇒ phải trình bày Cách 1; Cách 2 để kiểm. Quy tắc chung: Gauss cho mọi hệ; Cramer chỉ cho hệ $2\times2$, $3\times3$ hoặc có tham số.`) +
+      MEO(R`Hệ “đối xứng vòng” hay hệ số $\pm1$ ⇒ thử cộng các phương trình trước.`, R`Thử lại vào cả 3 phương trình: $-2+4+6=8$, $2-4+6=4$, $2+4-6=0$ ✔.`, R`Bẫy: thế ngược sai dấu ở $x_1=x_2+x_3-8$.`),
+
+    d11: K(1, "Khử Gauss, xét hệ số trụ", "Ch. II §3.5–3.6", R`$D_2-aD_1$: $a(2-a)x_2=2(2-a)$. $a=0$: $0=4$ ⇒ vô nghiệm. $a=2$: $0=0$ ⇒ vô số nghiệm. $a\neq0,2$: duy nhất.`, "≈ 3 phút") +
+      K(2, "Định thức trước, rồi thay từng giá trị", "Ch. V (Cramer) · Ch. II §3.6 (Kronecker–Capelli)", R`$\det\begin{pmatrix}1&a\\a&2a\end{pmatrix}=2a-a^2=a(2-a)$. Khác 0 ⇒ duy nhất. $a=0$: phương trình 2 là $0=4$ ⇒ vô nghiệm. $a=2$: phương trình 2 $=2\times$ phương trình 1 ⇒ vô số nghiệm.`, "≈ 2 phút") +
+      K(3, "Hình học: hai đường thẳng trong mặt phẳng", "Ch. I", R`Vô nghiệm ⇔ hai đường song song, không trùng: pháp vectơ $(1,a)\parallel(a,2a)$ ⇔ $a(2-a)=0$; $a=2$ thì trùng, $a=0$ thì phương trình 2 “rỗng” ($0=4$).`, "≈ 2 phút") +
+      BEST(R`Hệ <b>vuông</b> có tham số ⇒ Cách 2: định thức cho ngay các giá trị cần xét, mỗi giá trị thay số kiểm. Hệ không vuông ⇒ Cách 1.`) +
+      MEO(R`Bẫy: chia cho $a$ hay $2-a$ mà không xét bằng 0.`, R`$a=0$ không làm “mất” phương trình 2: nó thành $0x_1+0x_2=4$ — vô nghiệm.`, R`Theo hạng: vô nghiệm ⇔ $\operatorname{rank}A\lt\operatorname{rank}(A\mid b)$.`),
+
+    d12: K(1, R`Gauss–Jordan $(A\mid I)\to(I\mid A^{-1})$`, "Ch. II §3.7", R`$D_3-D_1$, $D_3+D_2$ (trụ 2), $\frac12D_3$, $D_2-D_3$, $D_1-D_2$ ⇒ $A^{-1}=\frac12\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix}$.`, "≈ 5 phút") +
+      K(2, R`Phụ hợp $A^{-1}=\frac1{\det A}\widetilde A$`, "Ch. V §4", R`$\det A=1+1=2$ (Sarrus). $\widetilde A=\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix}$ (9 định thức con cấp 2, nhớ dấu và chuyển vị) ⇒ $A^{-1}=\frac12\widetilde A$.`, "≈ 5 phút") +
+      K(3, "Giải hệ $Ax=y$ bằng mẹo “cộng tất cả”", "Ch. II §3", R`$x_1+x_2=y_1$, $x_2+x_3=y_2$, $x_1+x_3=y_3$. Cộng: $x_1+x_2+x_3=\frac12(y_1+y_2+y_3)$ ⇒ $x_3=\frac12(-y_1+y_2+y_3)$, $x_1=\frac12(y_1-y_2+y_3)$, $x_2=\frac12(y_1+y_2-y_3)$ — hệ số là các dòng của $A^{-1}$.`, "≈ 2 phút") +
+      BEST(R`Quy tắc chung: cấp 2 → công thức; cấp 3 số nhỏ → Gauss–Jordan hoặc phụ hợp (chọn cách tay quen, phụ hợp không phải chọn trụ); cấp $\ge4$ → Gauss–Jordan. Ma trận có cấu trúc (hoán vị vòng, đối xứng) → Cách 3 nhanh nhất. Đề ghi “bằng Gauss–Jordan” thì trình bày Cách 1.`) +
+      MEO(R`Kiểm 20 giây: dòng 1 của $A$ × cột 1 của $A^{-1}$ $=\frac12(1+1)=1$, × cột 2 $=\frac12(-1+1)=0$.`, R`$\det A=2$ ⇒ mẫu số 2 xuất hiện là hợp lý.`, R`Bẫy: lẫn biến đổi cột vào $(A\mid I)$ — chỉ được biến đổi <b>dòng</b>.`),
+
+    d13: K(1, R`$X=A^{-1}C$ với công thức cấp 2`, "Ch. II §2.4 · Bài 18", R`$\det A=-1$ ⇒ $A^{-1}=\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$ ⇒ $X=A^{-1}C=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}$.`, "≈ 2 phút") +
+      K(2, R`Gauss–Jordan $(A\mid C)\to(I\mid X)$, không cần $A^{-1}$`, "Ch. II §3.5, §3.7", R`$D_2-3D_1$: $(0,-1\mid-1,1)$; $-D_2$: $(0,1\mid1,-1)$; $D_1-2D_2$: $(1,0\mid-1,2)$ ⇒ $X=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}$.`, "≈ 2 phút") +
+      K(3, "Đặt 4 ẩn, tách theo cột", "Ch. II §2.3", R`$X=\begin{pmatrix}p&q\\r&s\end{pmatrix}$: $p+2r=1$, $3p+5r=2$ ⇒ $r=1$, $p=-1$; $q+2s=0$, $3q+5s=1$ ⇒ $s=-1$, $q=2$.`, "≈ 4 phút") +
+      BEST(R`$A$ cấp 2 khả nghịch ⇒ Cách 1. $A$ cấp $\ge3$, không vuông hoặc suy biến ⇒ Cách 2 (một lần khử cho mọi cột của $C$). $XA=C$ ⇒ $X=CA^{-1}$ (nhân <b>phải</b>), hoặc chuyển vị: $\,{}^tA\,{}^tX={}^tC$.`) +
+      MEO(R`Bẫy nhân sai phía: $CA^{-1}=\begin{pmatrix}-5&2\\-7&3\end{pmatrix}$ — đó là nghiệm của $XA=C$ (Bài x4), không phải của $AX=C$.`, R`Thử lại $AX$: dòng 1 $(1,2)$ × cột 1 $(-1,1)$ $=1$ ✔.`),
+
+    d14: K(1, "Lập hệ theo các hệ số", "Ch. II §3.1, §3.5", R`$P=a+bX+cX^2$: $a=1$; $a+b+c=3$; $a+2b+4c=7$ ⇒ $b+c=2$, $2b+4c=6$ ⇒ $c=1$, $b=1$ ⇒ $P=X^2+X+1$.`, "≈ 3 phút") +
+      K(2, "Đa thức nội suy Lagrange", "Ch. V §4.2 (xem Bài 31)", R`$P=1\cdot\frac{(X-1)(X-2)}{2}+3\cdot\frac{X(X-2)}{-1}+7\cdot\frac{X(X-1)}{2}$ $=X^2+X+1$.`, "≈ 4 phút") +
+      K(3, "Sai phân (điểm cách đều)", "ngoài giáo trình (Newton)", R`Giá trị $1,3,7$; sai phân bậc 1: $2,4$; bậc 2: $2$ ⇒ $P=1+2X+\frac22X(X-1)=X^2+X+1$.`, "≈ 2 phút") +
+      BEST(R`Có điểm $x=0$ (cho ngay hệ số tự do) ⇒ Cách 1. Điểm cách đều ⇒ Cách 3 rất nhanh để tìm/kiểm. Đề hỏi tồn tại–duy nhất ⇒ Lagrange/Vandermonde (Bài 31).`) +
+      MEO(R`Thử lại tại cả ba điểm: $P(1)=3$, $P(2)=7$ ✔.`, R`Điều kiện đạo hàm ($p'(1)=\dots$) vẫn là phương trình <b>tuyến tính</b> theo hệ số; $e^{kx}$ tại $x=0$ bằng 1.`),
+
+    /* ===================== ĐỢT 2 — BÀI TỰ LUẬN ===================== */
+    e22: H("Ma trận 1 (cấp 3)") +
+      K(1, "Khử Gauss", "Ch. II §2.9", R`$D_2+D_1=(0,0,2)$, $D_3+D_1=(0,2,0)$, đổi dòng ⇒ 3 trụ ⇒ hạng 3.`, "≈ 2 phút") +
+      K(2, "Định thức", "Ch. V", R`$\det=4\neq0$ ⇒ hạng 3.`, "≈ 1 phút") +
+      H("Ma trận 2 ($4\\times5$)") +
+      K(1, "Khử Gauss (đổi $D_1\\leftrightarrow D_2$ để có trụ 1)", "Ch. II §2.9", R`… dòng cuối $(0,0,0,-42,\frac{19}2)$ ⇒ 4 trụ ⇒ hạng 4.`, "≈ 6 phút") +
+      K(2, "Một định thức con cấp 4 khác 0", "Ch. V", R`Cột 1–4: $\det=-168\neq0$ ⇒ hạng 4. Phải tính định thức cấp 4 — không nhanh hơn Gauss.`, "≈ 6 phút") +
+      H("Ma trận 3") +
+      K(1, "Khử Gauss — chỉ 1 phép", "Ch. II §2.9", R`$D_2+D_1=(0,0,0,1,4)$, đổi $D_2\leftrightarrow D_3$ ⇒ bậc thang, trụ ở cột 1, 3, 4 ⇒ hạng 3.`, "≈ 1 phút") +
+      K(2, "Định thức con cấp 3", "Ch. V", R`Cột 1, 3, 4: $\begin{vmatrix}1&3&-1\\-1&-3&2\\0&1&-1\end{vmatrix}=-1\neq0$ ⇒ hạng 3.`, "≈ 2 phút") +
+      H("Ma trận 4 (có $\\lambda$) — xem thêm video Dạng 9") +
+      K(1, R`Đổi cột để $\lambda$ về cuối, khử Gauss`, "Ch. II Định lý 2.10", R`Dòng cuối $(\lambda-3)(0,0,1,-3)$ ⇒ $\lambda=3$: hạng 2; $\lambda\neq3$: hạng 3.`, "≈ 5 phút") +
+      K(2, "Định thức con dò giá trị đặc biệt", "Ch. V", R`Cột 1, 3, 4 cho $3-\lambda$; với $\lambda=3$ thì $3D_1-D_2=D_3$ ⇒ hạng 2.`, "≈ 3 phút") +
+      H("Ma trận 5 (tổng quát $m\\times n$)") +
+      K(1, "Trừ hai dòng liên tiếp", "Ch. II §2.9", R`$D_i-D_{i-1}=n(1,1,\dots,1)$ ⇒ sau khi khử, mọi dòng từ thứ 3 thành 0; còn $D_1$ và $n(1,\dots,1)$ không tỉ lệ ⇒ hạng 2 ($m,n\ge2$).`, "≈ 4 phút") +
+      K(2, "Nhìn theo không gian dòng", "Ch. III (hạng = số chiều không gian sinh bởi các dòng)", R`$D_i=D_1+(i-1)n\,u$ với $u=(1,\dots,1)$ ⇒ mọi dòng thuộc $\langle D_1,u\rangle$ ⇒ hạng $\le2$; $D_1\not\parallel u$ ⇒ hạng 2. Trường hợp $m=1$ hoặc $n=1$: hạng 1.`, "≈ 2 phút") +
+      BEST(R`Đề ghi “bằng cách đưa về dạng bậc thang” ⇒ trình bày Gauss cho cả 5 ma trận. Định thức chỉ để <b>kiểm</b> (ma trận 1, 3) hoặc <b>dò tham số</b> (ma trận 4). Ma trận tổng quát: luôn thử trừ hai dòng liên tiếp.`) +
+      MEO(R`Trụ $0$ ở góc (ma trận 2) ⇒ đổi dòng ngay, đừng chia.`, R`Hạng $\le\min(m,n)$: ma trận 2 tối đa 4, ma trận 3 tối đa 3 — đủ trụ là dừng.`, R`Bẫy ma trận 5: quên trường hợp $m=1$ hoặc $n=1$.`),
+
+    e23: K(1, R`Khử Gauss, xét riêng $a_{11}=0$`, "Ch. II §3.3–3.4", R`$D\!=\!a_{11}a_{22}-a_{12}a_{21}\neq0$ ⇒ $a_{11},a_{21}$ không cùng bằng 0; nếu $a_{11}=0$ thì đổi chỗ hai phương trình ($D$ chỉ đổi dấu). Với $a_{11}\neq0$: $D_2-\frac{a_{21}}{a_{11}}D_1$ ⇒ $c_{22}=\frac{D}{a_{11}}\neq0$.`, "≈ 4 phút") +
+      K(2, "Trình bày qua hạng", "Ch. II §2.9 · Ch. V (định thức con cấp 2)", R`$D\neq0$ ⇒ $\operatorname{rank}A=2$ ⇒ dạng bậc thang của $A$ có trụ ở cột 1 và cột 2 ⇒ hệ tương đương có dạng tam giác với $c_{11},c_{22}\neq0$. (Bài chứng minh chỉ có một hướng — đây là cách trình bày thứ hai.)`, "≈ 3 phút") +
+      BEST(R`Cách 1 — đúng mục 3.3–3.4, ghi rõ <b>chỗ dùng giả thiết</b> (để $c_{22}\neq0$ và để có trụ ở cột 1).`) +
+      MEO(R`Nhớ công thức: hệ số còn lại $c_{22}=\dfrac{\det}{\text{trụ}}$.`, R`Bẫy: quên trường hợp $a_{11}=0$ (không chia được).`),
+
+    e24: H("a) — trùng ví dụ Dạng 10") +
+      K(1, "Khử Gauss", "Ch. II §3.5", R`$(2,4,6)$.`, "≈ 4 phút") +
+      K(2, "Cộng từng cặp phương trình (để kiểm)", "Ch. II §3.3", R`$2x_3=12$, $2x_2=8$, $2x_1=4$.`, "≈ 1 phút") +
+      H("b) 3 phương trình, 4 ẩn") +
+      K(1, R`Khử Gauss, biến tự do $x_4=t$`, "Ch. II §3.5–3.6", R`$D_3-3D_1$, $3D_3+7D_2$ ⇒ $(0,0,-16,22\mid6)$; thế ngược ⇒ $\left(\frac{21-5t}8,\frac{7+t}8,\frac{11t-3}8,t\right)$.`, "≈ 7 phút") +
+      K(2, "Nghiệm riêng + nghiệm hệ thuần nhất (tham số nguyên)", "Ch. II §3.6 · Ch. IV (Ker)", R`Nghiệm riêng $(2,1,1,1)$ (ứng $t=1$), vectơ chỉ phương $(-5,1,11,8)$ (nghiệm của hệ thuần nhất) ⇒ $x=(2,1,1,1)+s(-5,1,11,8)$ — cùng tập nghiệm, không phân số.`, "≈ 3 phút") +
+      H("c) 3 phương trình, 5 ẩn") +
+      K(1, "Khử Gauss — chỉ 1 phép $D_2+D_1$", "Ch. II §3.5–3.6", R`Bậc thang, trụ ở cột 1, 2, 3; $x_4=t$, $x_5=s$ ⇒ $(21+t-10s,\ 13+t-6s,\ 2+t-s,\ t,\ s)$.`, "≈ 5 phút") +
+      K(2, "Viết dạng vectơ để kiểm", "Ch. III–IV", R`$(21,13,2,0,0)+t(1,1,1,1,0)+s(-10,-6,-1,0,1)$; thay từng vectơ chỉ phương vào hệ thuần nhất ra 0 ⇒ đúng.`, "≈ 2 phút") +
+      BEST(R`Đề bắt “khử Gauss” ⇒ trình bày Cách 1 cả ba ý. Chọn biến tự do là các ẩn <b>không ứng với trụ</b>. Kiểm bằng dạng vectơ (Cách 2): nghiệm riêng thỏa hệ, các vectơ chỉ phương thỏa hệ thuần nhất.`) +
+      MEO(R`Số tham số $=n-\operatorname{rank}A$: b) $4-3=1$, c) $5-3=2$.`, R`Thử nhanh b) với $t=1$: $(2,1,1,1)$ ⇒ $4$, $3$, $7$ ✔.`, R`Bẫy: chọn $x_3$ làm biến tự do ở b) vẫn đúng nhưng ra phân số khó kiểm — đáp án khác hình thức vẫn được điểm nếu đúng.`),
+
+    e25: K(1, R`Giải đồng thời trên $(A\mid C)$`, "Ch. II §3.5 (ví dụ tr. 37)", R`$D_2-2D_1$, $D_1+D_2$ ⇒ $\left(\begin{array}{rrr|rr}1&0&1&2&-1\\0&1&-2&1&-3\end{array}\right)$ ⇒ $X=\begin{pmatrix}2-s&-1-t\\1+2s&-3+2t\\s&t\end{pmatrix}$.`, "≈ 4 phút") +
+      K(2, "Giải riêng từng cột của $X$", "Ch. II §3.5", R`Hai hệ $AX_1=C_1$, $AX_2=C_2$ — cùng các phép biến đổi, làm hai lần ⇒ chậm gấp đôi, cùng đáp số.`, "≈ 7 phút") +
+      K(3, "Nghiệm riêng + Ker; Ker = tích có hướng hai dòng", "Ch. I (tích có hướng) · Ch. IV (Ker)", R`$(1,-1,3)\times(2,-1,4)=(-1,2,1)$ sinh Ker $A$. Nghiệm riêng với $x_3=0$: cột 1 $(2,1,0)$, cột 2 $(-1,-3,0)$ ⇒ $X=\begin{pmatrix}2&-1\\1&-3\\0&0\end{pmatrix}+\begin{pmatrix}-1\\2\\1\end{pmatrix}(s\ \ t)$.`, "≈ 4 phút") +
+      BEST(R`Cách 1 (đúng yêu cầu “giải đồng thời”). Cách 3 để kiểm vectơ chỉ phương trong 30 giây.`) +
+      MEO(R`Ghi cấp trước: $A$ là $2\times3$, $C$ là $2\times2$ ⇒ $X$ là $3\times2$.`, R`Bẫy: viết $X=A^{-1}C$ — $A$ không vuông, không có nghịch đảo.`, R`Hai cột có hai tham số <b>độc lập</b> $s,t$.`),
+
+    e26: H("a)") +
+      K(1, "Khử Gauss", "Ch. II §3.5", R`$D_2-2D_1$: $(a-2)x_2=-6$ ⇒ vô nghiệm ⇔ $a=2$.`, "≈ 2 phút") +
+      K(2, "Định thức + thay giá trị", "Ch. V · Ch. II §3.6", R`$\det=a-2$; $a=2$: $x_1+x_2=5$ và $x_1+x_2=2$ mâu thuẫn ⇒ vô nghiệm.`, "≈ 1 phút") +
+      K(3, "Hai đường thẳng song song", "Ch. I", R`$(1,1)\parallel(2,a)$ ⇔ $a=2$; khi đó phương trình 2 chia 2 thành $x_1+x_2=2\neq5$ ⇒ song song, không trùng.`, "≈ 1 phút") +
+      H("b) — trùng ví dụ Dạng 11") +
+      K(1, "Khử Gauss", "Ch. II §3.5", R`$a(2-a)x_2=2(2-a)$ ⇒ $a=0$ vô nghiệm; $a=2$ vô số nghiệm.`, "≈ 3 phút") +
+      K(2, "Định thức $a(2-a)$ + thay từng giá trị", "Ch. V", R`$a=0$: $0=4$ ⇒ vô nghiệm; $a=2$: hai phương trình tỉ lệ ⇒ vô số. Đáp số $a=0$.`, "≈ 2 phút") +
+      BEST(R`Hệ $2\times2$ có tham số ⇒ Cách 2: định thức cho giá trị nghi ngờ, rồi thay vào để phân biệt <b>vô nghiệm</b> với <b>vô số nghiệm</b>.`) +
+      MEO(R`Định thức $=0$ chưa chắc vô nghiệm (ý b, $a=2$ là vô số nghiệm) — luôn thay lại.`, R`Hệ $2\times2$: vô nghiệm ⇔ hệ số tỉ lệ nhưng vế phải không cùng tỉ lệ.`),
+
+    e27: K(1, "Qua dạng bậc thang của $(A\\mid b)$", "Ch. II §3.2, §3.5–3.6", R`Dòng $i$ của $Ax$ là vế trái phương trình $i$ ⇒ hệ ⇔ $Ax=b$. Khử Gauss: nếu có $b'_i\neq0$ ở dòng $i\gt r$ thì $\operatorname{rank}(A\mid b)=r+1$ và có phương trình $0=b'_i$ ⇒ vô nghiệm; ngược lại hạng bằng nhau và thế ngược giải $r$ ẩn trụ theo $n-r$ ẩn tự do.`, "≈ 8 phút") +
+      K(2, "Qua không gian cột và định lý số chiều", "Ch. III (hạng = số chiều không gian cột) · Ch. IV (dim Ker)", R`$Ax=x_1A_1+\dots+x_nA_n$ ⇒ có nghiệm ⇔ $b\in\langle A_1,\dots,A_n\rangle$ ⇔ thêm cột $b$ không tăng hạng. Tập nghiệm $=x_0+\operatorname{Ker}A$, $\dim\operatorname{Ker}A=n-r$. (Bài lý thuyết: chỉ một ý chính, đây là cách trình bày thứ hai — cần kiến thức Ch. III–IV.)`, "≈ 4 phút") +
+      BEST(R`Thi Ch. II: Cách 1 (dùng đúng công cụ của chương). Nếu đề thi cuối kỳ cho phép dùng Ch. III–IV thì Cách 2 ngắn và đẹp.`) +
+      MEO(R`$\operatorname{rank}(A\mid b)$ chỉ có thể là $r$ hoặc $r+1$.`, R`Bẫy: số tham số là $n-r$ (số <b>ẩn</b> trừ hạng), không phải $m-r$.`),
+
+    e28: K(1, R`Lập luận theo hạng $r\le\min(m,n)$`, "Ch. II §3.6", R`Có nghiệm thì bậc tự do $n-r$. $m\lt n$ (ý a, b) ⇒ $n-r\ge1$ ⇒ <b>không bao giờ duy nhất</b>. Ý c): $r=3$ duy nhất; $r\lt3$ vô nghiệm hoặc vô số (bậc tự do $3-r$). Thuần nhất: luôn có nghiệm 0.`, "≈ 6 phút") +
+      K(2, "Chỉ ra ví dụ cho từng khả năng", "Ch. II §3", R`Ví dụ a) vô nghiệm: $x_1=0$, $x_1=1$, $x_2=0$; bậc tự do 1: $x_1=x_2=x_3=0$ (ẩn $x_4$ tự do); bậc tự do 4: $A=O$, $b=0$. Mỗi khả năng nêu ra đều nên có một ví dụ để chứng tỏ <b>xảy ra được</b>.`, "≈ 6 phút") +
+      BEST(R`Cách 1 để liệt kê khả năng + Cách 2 một ví dụ cho mỗi khả năng (“xét mọi khả năng” gồm cả chứng tỏ khả năng đó có thật).`) +
+      MEO(R`Ít phương trình hơn ẩn ⇒ không bao giờ duy nhất; nếu thuần nhất ⇒ luôn có nghiệm khác 0.`, R`Hệ vuông: duy nhất ⇔ $\operatorname{rank}A=n$ ⇔ $\det A\neq0$ (Ch. V).`),
+
+    e29: H("a)") +
+      K(1, "Quy tắc Cramer (đề yêu cầu)", "Ch. V", R`$\det A=49$; $\det A_1=70$, $\det A_2=21$, $\det A_3=-28$ ⇒ $\left(\frac{10}7,\frac37,-\frac47\right)$.`, "≈ 7 phút") +
+      K(2, "Khử Gauss (để kiểm)", "Ch. II §3.5", R`Đưa phương trình 3 (hệ số 1) lên đầu, khử ⇒ cùng nghiệm.`, "≈ 5 phút") +
+      H("b) Ma trận Vandermonde") +
+      K(1, "Cramer + định thức Vandermonde", "Ch. V", R`$\det A=(b-a)(c-a)(c-b)$; $\det A_1$ là Vandermonde với $a\to d$ ⇒ $x_1=\frac{(d-b)(d-c)}{(a-b)(a-c)}$, tương tự $x_2,x_3$.`, "≈ 6 phút") +
+      K(2, "Ý nghĩa đa thức (Lagrange)", "Ch. V §4.2 (nội suy Lagrange); mẹo chọn p — ngoài giáo trình", R`Hệ nói: $x_1p(a)+x_2p(b)+x_3p(c)=p(d)$ với $p=1,X,X^2$, nên đúng với mọi $p$ bậc $\le2$. Chọn $p=(X-b)(X-c)$: $x_1(a-b)(a-c)=(d-b)(d-c)$ ⇒ $x_1$ ngay.`, "≈ 3 phút") +
+      H("c)") +
+      K(1, "Cramer: rút $a,b,c$ ở từng cột", "Ch. V", R`$\det A=abc(b-a)(c-a)(c-b)$ ⇒ $x_1=\frac{d(d-b)(d-c)}{a(a-b)(a-c)}$, tương tự.`, "≈ 6 phút") +
+      K(2, "Đổi ẩn $u_1=ax_1$, $u_2=bx_2$, $u_3=cx_3$ về ý b)", "Ch. II §3", R`Hệ thành $\sum u_i=d$, $\sum a_iu_i=d^2$, $\sum a_i^2u_i=d^3$ = $d\times$(vế phải ý b) ⇒ $u=d\cdot$(nghiệm b) ⇒ $x_1=\frac{d}{a}\cdot\frac{(d-b)(d-c)}{(a-b)(a-c)}$.`, "≈ 2 phút") +
+      BEST(R`a): đề bắt Cramer — trình bày Cách 1. b), c): trình bày Cramer + Vandermonde, nhưng <b>nghĩ</b> theo Cách 2 để ra đáp số trong 2–3 phút và kiểm.`) +
+      MEO(R`Kiểm a) bằng phương trình 3: $\frac{10}7-\frac67-\frac47=0$ ✔.`, R`Điều kiện: b) $a,b,c$ đôi một khác nhau; c) thêm $a,b,c\neq0$.`, R`Kiểm b) với $d=a$: phải ra $(1,0,0)$ ✔.`),
+
+    e30: H("a)") +
+      K(1, "Cộng ba phương trình + trừ từng cặp", "Ch. II §3.3", R`$(m+2)(x_1+x_2+x_3)=m^2+m+1$; $(m-1)(x_2-x_1)=m-1$; $(m-1)(x_3-x_1)=m^2-1$ ⇒ $m=1$: vô số (bậc tự do 2); $m=-2$: vô nghiệm; còn lại $\left(-\frac{m+1}{m+2},\frac1{m+2},\frac{(m+1)^2}{m+2}\right)$.`, "≈ 7 phút") +
+      K(2, "Định thức trước", "Ch. V", R`$\det=(m-1)^2(m+2)$ ⇒ chỉ cần xét riêng $m=1$, $m=-2$; các $m$ khác: Cramer/Gauss cho nghiệm duy nhất.`, "≈ 3 phút") +
+      H("b)") +
+      K(1, "Khử Gauss", "Ch. II §3.5–3.6", R`… $(1+2m-m^2)x_3=m(m+2)$; xét $m=-2$ (vô số $(-t,t,0)$) và $m=1\pm\sqrt2$ (vô nghiệm).`, "≈ 9 phút") +
+      K(2, "Định thức trước", "Ch. V", R`$\det=(m+2)(m^2-2m-1)$ ⇒ giá trị đặc biệt $m=-2$, $m=1\pm\sqrt2$ có ngay từ đầu.`, "≈ 3 phút") +
+      H("c)") +
+      K(1, "Khử Gauss", "Ch. II §3.5–3.6", R`$D_2-mD_1$: $m(1-m^2)x_3=1-m^2$ ⇒ $m\notin\{0,\pm1\}$: $(m,1,\frac1m)$; $m=0$ vô nghiệm; $m=1$: $(1,t,t)$; $m=-1$: $(-1,-t,t)$.`, "≈ 8 phút") +
+      K(2, "Định thức trước", "Ch. V", R`$\det=m(m-1)(m+1)(m^2+1)$; trên $\mathbb R$, $m^2+1\gt0$ ⇒ xét riêng $m=0,\pm1$.`, "≈ 3 phút") +
+      BEST(R`Hệ <b>vuông</b> có tham số: tính <b>định thức trước</b> (Cách 2) để biết ngay các giá trị cần xét riêng, rồi Gauss (hoặc mẹo cộng như a) cho trường hợp tổng quát và thay số cho từng giá trị đặc biệt. Tránh chia cho biểu thức chứa $m$ khi chưa xét nó bằng 0.`) +
+      MEO(R`Kiểm nghiệm tổng quát bằng một giá trị dễ: a) $m=0$: $\left(-\frac12,\frac12,\frac12\right)$ thỏa cả ba ✔; b) $m=0$: $(1,1,0)$ ✔.`, R`Hệ số đối xứng (a) ⇒ cộng ba phương trình.`, R`Bẫy b): $m=1\pm\sqrt2$ là nghiệm của $m^2-2m-1=0$, đừng bỏ sót vì “xấu”.`),
+
+    e31: K(1, "Hệ 4 ẩn, mẹo cặp đối xứng $x=\\pm1$", "Ch. II §3.5", R`$P(1)\pm P(-1)$ ⇒ $a+c=2$, $b+d=2$; thế vào hai phương trình còn lại ⇒ $c+2d=-1$, $c+3d=1$ ⇒ $d=2$, $c=-5$, $a=7$, $b=0$.`, "≈ 6 phút") +
+      K(2, "Đa thức Lagrange", "Ch. V §4.2", R`$P=\sum y_i\prod_{j\neq i}\frac{X-x_j}{x_i-x_j}$ — vừa chứng minh <b>tồn tại</b>, vừa tính được (số hạng $y_0=0$ bỏ đi).`, "≈ 7 phút") +
+      K(3, "Sai phân chia (Newton)", "ngoài giáo trình", R`Sai phân bậc 1: $2,-1,13$; bậc 2: $-1,7$; bậc 3: $2$ ⇒ $P=2(X+1)-(X+1)(X-1)+2(X+1)(X-1)(X-2)=2X^3-5X^2+7$.`, "≈ 5 phút") +
+      BEST(R`Phần chứng minh: <b>duy nhất</b> bằng “đa thức bậc $\le n$ có $n+1$ nghiệm thì bằng 0”, <b>tồn tại</b> bằng Lagrange (hoặc ma trận Vandermonde khả nghịch, $\det=\prod(x_j-x_i)\neq0$ — Ch. V). Phần tính: Cách 1 với mẹo cặp $\pm1$.`) +
+      MEO(R`Thử lại $P(-1)=-2-5+7=0$, $P(3)=54-45+7=16$ ✔.`, R`Hệ số cao nhất = sai phân bậc cao nhất (ở đây 2) — kiểm nhanh.`),
+
+    e32: H("a)") +
+      K(1, "Lập hệ rồi khử", "Ch. II §3.5", R`$c_1+c_2=3$, $2c_1+3c_2=7$ ⇒ $c_2=1$, $c_1=2$.`, "≈ 2 phút") +
+      K(2, "Cramer", "Ch. V", R`$\det=1$ ⇒ $c_1=\begin{vmatrix}3&1\\7&3\end{vmatrix}=2$, $c_2=\begin{vmatrix}1&3\\2&7\end{vmatrix}=1$.`, "≈ 2 phút") +
+      H("b)") +
+      K(1, "Lập hệ rồi khử", "Ch. II §3.5", R`$D_3-D_1$: $3c_3=3$ ⇒ $c_3=1$; $D_2+D_1$: $2c_2+3c_3=11$ ⇒ $c_2=4$; $c_1=3$.`, "≈ 3 phút") +
+      K(2, "Cramer (ma trận Vandermonde của $-1,1,2$)", "Ch. V", R`$\det=(1+1)(2+1)(2-1)=6$; các định thức $18,24,6$ ⇒ $(3,4,1)$.`, "≈ 5 phút") +
+      BEST(R`Cách 1 — nhận ra phép khử “đẹp” ($D_3-D_1$ khử cả $c_1$ lẫn $c_2$).`) +
+      MEO(R`$f^{(k)}(0)=\sum c_i\lambda_i^k$ ⇒ ma trận hệ số luôn là Vandermonde của các số mũ $\lambda_i$ — khả nghịch khi các $\lambda_i$ khác nhau.`, R`Thử lại: $f''(0)=3+4+4=11$ ✔.`),
+
+    e33: H("a)") +
+      K(1, "Điều kiện tại 0 cho ngay $d$, $c$", "Ch. II §3.5", R`$d=2$, $c=3$; $a+b=3$, $3a+2b=7$ ⇒ $a=1$, $b=2$.`, "≈ 3 phút") +
+      K(2, "Cramer cho hệ $2\\times2$ còn lại", "Ch. V", R`$\det\begin{pmatrix}1&1\\3&2\end{pmatrix}=-1$; $a=\frac{3\cdot2-7\cdot1}{-1}=1$, $b=\frac{1\cdot7-3\cdot3}{-1}=2$.`, "≈ 2 phút") +
+      H("b)") +
+      K(1, "Hệ 4 ẩn", "Ch. II §3.5", R`Khử ⇒ $4a+b=8$, $9a+2b=18$ ⇒ $a=2$, $b=0$, $c=-2$, $d=3$.`, "≈ 6 phút") +
+      K(2, R`Khai triển theo $t=x-1$ (Taylor)`, "ngoài giáo trình (giải tích)", R`$p=3+4t+\alpha t^2+\beta t^3$ (đã dùng $p(1)$, $p'(1)$). $p(2)$: $\alpha+\beta=8$; $p'(2)$: $2\alpha+3\beta=18$ ⇒ $\beta=2$, $\alpha=6$ ⇒ $p=2x^3-2x+3$.`, "≈ 3 phút") +
+      BEST(R`Điều kiện tại $x=0$ ⇒ Cách 1 (hai hệ số có ngay). Điều kiện tại $x_0\neq0$ ⇒ đổi biến $t=x-x_0$ (Cách 2): hệ còn 2 ẩn thay vì 4.`) +
+      MEO(R`$p(0)=d$, $p'(0)=c$ — luôn có sẵn.`, R`Kiểm b): $p(2)=16-4+3=15$, $p'(2)=24-2=22$ ✔.`),
+
+    e34: K(1, R`Gauss–Jordan $(A\mid I_2)$`, "Ch. II §3.7", R`$\begin{pmatrix}2&1\\5&3\end{pmatrix}^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$; $\begin{pmatrix}2&1\\4&1\end{pmatrix}^{-1}=\begin{pmatrix}-\frac12&\frac12\\2&-1\end{pmatrix}$.`, "≈ 4 phút") +
+      K(2, "Công thức cấp 2", "Ch. II Bài 18 · Ch. V", R`$\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$: $\det=1$ và $\det=-2$ ⇒ cùng kết quả trong 30 giây.`, "≈ 1 phút") +
+      K(3, "Giải hệ 4 ẩn $AX=I_2$ (đúng yêu cầu đề, ra công thức tổng quát)", "Ch. II §3", R`Cột 1: $ax+bz=1$, $cx+dz=0$; cột 2: $ay+bt=0$, $cy+dt=1$ ⇒ $(ad-bc)x=d$, $(ad-bc)z=-c$, $(ad-bc)y=-b$, $(ad-bc)t=a$.`, "≈ 5 phút") +
+      BEST(R`Đề bắt “giải hệ $AX=I_2$” ⇒ trình bày Cách 1 (hai hệ cùng lúc) hoặc Cách 3; dùng Cách 2 để kiểm trong 10 giây. Khi đề không bắt, ma trận cấp 2 luôn dùng công thức.`) +
+      MEO(R`“Đổi chỗ đường chéo chính, đổi dấu đường chéo phụ, chia định thức”.`, R`$\det=\pm1$ ⇒ nghịch đảo có phần tử nguyên.`),
+
+    e35: H("Ma trận 1") +
+      K(1, "Gauss–Jordan thấy dòng 0", "Ch. II §3.7", R`$D_3+D_1+D_2$ ⇒ nửa trái $(0,0,0)$ ⇒ không khả nghịch.`, "≈ 1 phút") +
+      K(2, "Nhìn tổng các dòng / định thức", "Ch. V", R`Tổng ba dòng $=0$ ⇒ $\det=0$ ⇒ không khả nghịch. (Đề in như ma trận này khả nghịch — thực ra không.)`, "≈ 30 giây") +
+      H("Ma trận 2") +
+      K(1, "Gauss–Jordan (đổi $D_1\\leftrightarrow D_2$ để có trụ 1)", "Ch. II §3.7", R`… ⇒ $\frac19\begin{pmatrix}-1&10&1\\1&-1&-1\\8&-26&1\end{pmatrix}$.`, "≈ 7 phút") +
+      K(2, "Phụ hợp", "Ch. V §4", R`$\det=-9$, $\widetilde A=\begin{pmatrix}1&-10&-1\\-1&1&1\\-8&26&-1\end{pmatrix}$ ⇒ $A^{-1}=-\frac19\widetilde A$ — cùng kết quả.`, "≈ 6 phút") +
+      H("Ma trận 3 (cấp 4)") +
+      K(1, "Gauss–Jordan", "Ch. II §3.7", R`Khử xuống được các trụ 2; chia 2, khử lên ⇒ $\frac12\begin{pmatrix}1&0&0&-1\\1&1&0&0\\0&1&1&0\\0&0&1&1\end{pmatrix}$.`, "≈ 9 phút") +
+      K(2, "Giải $Ax=y$ bằng cộng/trừ cặp phương trình", "Ch. II §3", R`(1)+(2): $2x_2=y_1+y_2$; (2)+(3): $2x_3=y_2+y_3$; (3)+(4): $2x_4=y_3+y_4$; (1)−(4): $2x_1=y_1-y_4$ ⇒ đọc thẳng các dòng của $A^{-1}$.`, "≈ 3 phút") +
+      BEST(R`Luôn <b>kiểm khả nghịch trước</b> (tổng dòng, dòng tỉ lệ, định thức) — 10 giây cứu 5 phút ở ma trận 1. Ma trận 2: Gauss–Jordan hay phụ hợp ngang nhau. Ma trận 3: Cách 2 nhanh gấp ba.`) +
+      MEO(R`Hệ số $\pm1$ ⇒ thử cộng/trừ các phương trình từng cặp.`, R`Kiểm ma trận 2: dòng 1 của $A$ $(3,4,1)$ × cột 1 của $A^{-1}$ $\frac19(-1,1,8)$ $=\frac19(-3+4+8)=1$ ✔.`),
+
+    e36: K(1, "Tách khối, khử Gauss khối $3\\times3$", "Ch. II §2.9, §3.7", R`$A(x)=\begin{pmatrix}1&0\\0&M\end{pmatrix}$; trong $M$ rút nhân tử $1-x$ ⇒ $x=1$ không khả nghịch; khối còn lại có $x^2-(1+x)^2=-(2x+1)$ ⇒ cần $x\neq-\frac12$.`, "≈ 8 phút") +
+      K(2, "Định thức + phụ hợp", "Ch. V §4", R`$\det M=2x^3-3x^2+1=(x-1)^2(2x+1)$; $\widetilde M=(x-1)\begin{pmatrix}x&-(x+1)&x\\x&x&-(x+1)\\-(x+1)&x&x\end{pmatrix}$ ⇒ $M^{-1}=\frac{1}{(x-1)(2x+1)}\begin{pmatrix}x&-(x+1)&x\\x&x&-(x+1)\\-(x+1)&x&x\end{pmatrix}$.`, "≈ 8 phút") +
+      K(3, "Ma trận tuần hoàn: đoán nghịch đảo cùng dạng", "ngoài giáo trình", R`Các dòng của $M$ là dịch vòng của nhau ⇒ $M^{-1}$ cũng vậy: chỉ cần dòng đầu $(p,q,r)$ từ $(p,q,r)M=(1,0,0)$ — 3 ẩn thay vì 9.`, "≈ 5 phút") +
+      BEST(R`Điều kiện khả nghịch: Cách 2 (định thức) 2 phút. Tìm nghịch đảo có tham số: phụ hợp (Cách 2) không phải chia cho biểu thức chứa $x$ giữa chừng — an toàn hơn Gauss–Jordan. Luôn tách khối trước (dòng/cột 1 của $I$).`) +
+      MEO(R`Kiểm $x=0$: $M$ là ma trận hoán vị, $M^{-1}={}^tM=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$ — khớp công thức ($k=-1$) ✔.`, R`Bẫy: quên $x=-\frac12$ vì chỉ thấy nhân tử $x-1$.`),
+
+    lt3: K(1, "Biến đổi dòng trên $(A\\mid I_3)$, biến đổi cột ghi lên $I_4$", "Ch. II §2.7, Định lý 2.10", R`Dòng: $D_2-D_1$, $D_3-2D_1$, $D_3-D_2$, $-D_2$ ⇒ $P=\begin{pmatrix}1&0&0\\1&-1&0\\-1&-1&1\end{pmatrix}$. Cột: $C_3-2C_1$, $C_4-2C_1$, $C_3+C_2$, $C_4-4C_2$ ⇒ $Q=\begin{pmatrix}1&0&-2&-2\\0&1&1&-4\\0&0&1&0\\0&0&0&1\end{pmatrix}$.`, "≈ 9 phút") +
+      K(2, "Cột cuối của $Q$ = cơ sở của Ker $A$", "Ch. III–IV (Ker, định lý số chiều)", R`$(-2,1,1,0)$, $(-2,-4,0,1)$ là nghiệm của $Ax=0$ ⇒ đặt làm cột 3, 4 của $Q$ (cột 1, 2 là $e_1,e_2$) ⇒ $AQ$ có hai cột cuối bằng 0; $P$ lấy từ Gauss–Jordan như Cách 1.`, "≈ 5 phút") +
+      BEST(R`Cách 1 — đúng “hướng dẫn của Định lý 2.10” mà đề yêu cầu. Cách 2 để kiểm $Q$: nhân $A$ với cột 3, 4 phải ra 0. Đáp án <b>không duy nhất</b>.`) +
+      MEO(R`Làm trên $(A\mid I_3)$ thì nửa phải tự động là $P$ — không cần nhân các ma trận sơ cấp.`, R`Biến đổi cột ghi lên $I_4$ <b>theo đúng thứ tự</b>.`, R`Kiểm cuối: $PAQ=\begin{pmatrix}I_2&0\\0&0\end{pmatrix}$, $2=\operatorname{rank}A$.`),
+
+    x1: K(1, "Gauss–Jordan (đề yêu cầu)", "Ch. II §3.7", R`$D_2-2D_1$, $D_3-D_1$, $D_3+2D_2$, $-D_3$, $D_2+3D_3$, $D_1-3D_3$, $D_1-2D_2$ ⇒ $\begin{pmatrix}-40&16&9\\13&-5&-3\\5&-2&-1\end{pmatrix}$.`, "≈ 6 phút") +
+      K(2, "Phụ hợp (để kiểm)", "Ch. V §4", R`$\det A=-1$, $\widetilde A=\begin{pmatrix}40&-16&-9\\-13&5&3\\-5&2&1\end{pmatrix}$ ⇒ $A^{-1}=-\widetilde A$ ✔.`, "≈ 6 phút") +
+      BEST(R`Đề ghi Gauss–Jordan ⇒ Cách 1. Kiểm bằng nhân một dòng × một cột (20 giây) thay vì làm lại bằng phụ hợp.`) +
+      MEO(R`$\det A=-1$ ⇒ $A^{-1}$ phải có phần tử nguyên; ra phân số là sai ở đâu đó.`, R`Thử: $(1,2,3)\cdot(-40,13,5)=1$ ✔.`),
+
+    x2: K(1, "Khử Gauss", "Ch. II §2.9", R`$D_2-D_1=(0,1,2,3)$, $D_3-2D_1=(0,1,2,m-2)$, $D_3-D_2=(0,0,0,m-5)$ ⇒ $m=5$: hạng 2; $m\neq5$: hạng 3.`, "≈ 3 phút") +
+      K(2, "Nhìn quan hệ dòng", "Ch. III", R`$D_1+D_2=(2,3,4,5)$ ⇒ $D_3-D_1-D_2=(0,0,0,m-5)$ — ra đáp số trong 30 giây.`, "≈ 1 phút") +
+      K(3, "Định thức con cấp 3", "Ch. V", R`Cột 1, 2, 4: $\begin{vmatrix}1&1&1\\1&2&4\\2&3&m\end{vmatrix}=m-5$ ⇒ $m\neq5$: hạng 3; $m=5$: $D_3=D_1+D_2$ ⇒ hạng 2.`, "≈ 2 phút") +
+      BEST(R`Trình bày Cách 1 (3 phép); Cách 2 để nhìn ra đáp số trước.`) +
+      MEO(R`Hạng $\ge2$ với mọi $m$ ($D_1$, $D_2$ không tỉ lệ) — chỉ còn hỏi 2 hay 3.`, R`Tham số nằm ở cột cuối ⇒ khử bình thường, không cần đổi cột.`),
+
+    x3: K(1, "Khử Gauss", "Ch. II §3.5–3.6", R`$D_2-2D_1$, $D_3-D_1$, $D_3-(m-1)D_2$ ⇒ $-(m+3)(m-2)z=-(m-2)$ ⇒ $m\neq2,-3$: $\left(1,\frac1{m+3},\frac1{m+3}\right)$; $m=2$: $(5t,1-4t,t)$; $m=-3$: vô nghiệm.`, "≈ 7 phút") +
+      K(2, "Định thức + Cramer", "Ch. V", R`$\det=-(m-2)(m+3)$; $\det A_x=-(m-2)(m+3)$, $\det A_y=\det A_z=2-m$ ⇒ $x=1$, $y=z=\frac1{m+3}$; rồi thay $m=2$, $m=-3$ vào Gauss.`, "≈ 7 phút") +
+      BEST(R`Định thức trước (1 phút) để biết hai giá trị đặc biệt, rồi Gauss (Cách 1) — trình bày gọn, không chia nhầm.`) +
+      MEO(R`Kiểm $m=0$: $\left(1,\frac13,\frac13\right)$: $1+\frac13-\frac13=1$, $2+1+0=3$, $1+0+1=2$ ✔.`, R`Bẫy: $m=2$ cho $0=0$ (vô số), $m=-3$ cho $0=5$ (vô nghiệm) — hai giá trị cùng làm $\det=0$ nhưng kết luận khác nhau.`),
+
+    x4: K(1, R`$X=BA^{-1}$ (nhân phải)`, "Ch. II §2.4", R`$A^{-1}=\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$ ⇒ $X=BA^{-1}=\begin{pmatrix}-5&2\\-7&3\end{pmatrix}$.`, "≈ 2 phút") +
+      K(2, "Chuyển vị về dạng $AX=C$", "Ch. II §2.5", R`$\,{}^tA\,{}^tX={}^tB$ ⇒ khử Gauss trên $({}^tA\mid{}^tB)$ ⇒ $\,{}^tX=\begin{pmatrix}-5&-7\\2&3\end{pmatrix}$.`, "≈ 4 phút") +
+      K(3, "Đặt 4 ẩn, tách theo dòng của $X$", "Ch. II §2.3", R`Dòng 1 $(p,q)$: $p+3q=1$, $2p+5q=0$ ⇒ $(-5,2)$; dòng 2 $(r,s)$: $r+3s=2$, $2r+5s=1$ ⇒ $(-7,3)$.`, "≈ 4 phút") +
+      BEST(R`Cách 1 cho cấp 2. Cấp lớn và không muốn tính $A^{-1}$ ⇒ Cách 2.`) +
+      MEO(R`Bẫy: $A^{-1}B=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}$ là nghiệm của $AX=B$ (Dạng 13), không phải của $XA=B$.`, R`Thử $XA$: dòng 1 $(-5,2)$ × cột 1 $(1,3)$ $=1$ ✔.`),
+
+    x5: K(1, R`$A=2I+N$, $N^3=O$, nhị thức Newton`, R`Ch. II §2.3, §2.6`, R`$2I$ giao hoán với $N$ ⇒ $A^n=2^nI+n2^{n-1}N+\binom n22^{n-2}N^2$ ⇒ $\begin{pmatrix}2^n&n2^{n-1}&\frac{n(n-1)}22^{n-2}\\0&2^n&n2^{n-1}\\0&0&2^n\end{pmatrix}$.`, "≈ 4 phút") +
+      K(2, "Tính $A^2,A^3$, đoán, quy nạp", R`Ch. II §2.6 · quy nạp`, R`$A^2=\begin{pmatrix}4&4&1\\0&4&4\\0&0&4\end{pmatrix}$, $A^3=\begin{pmatrix}8&12&6\\0&8&12\\0&0&8\end{pmatrix}$ — đoán góc phải trên khó; quy nạp phải kiểm $\binom n2 2^{n-2}\cdot2+n2^{n-1}=\binom{n+1}22^{n-1}$.`, "≈ 10 phút") +
+      BEST(R`Cách 1 — nhanh, chắc. Cách 2 chỉ để kiểm với $n=2,3$. (Bài này không có cách 3 thật sự khác: viết $A=2(I+\frac12N)$ vẫn là Cách 1.)`) +
+      MEO(R`Kiểm $n=1$: $\binom12=0$ ⇒ ra $A$ ✔; $n=2$: góc trên phải $1$ ✔.`, R`Bẫy: quên hệ số $\binom n2$ ở $N^2$, hoặc dùng Newton khi hai ma trận không giao hoán.`),
+
+    x6: K(1, "Dùng tính chất chuyển vị", "Ch. II §2.5", R`a) $\,{}^t(A+{}^tA)={}^tA+A$. b) $\,{}^t(A\,{}^tA)={}^t({}^tA)\,{}^tA=A\,{}^tA$. c) $\,{}^t(A^{-1})=({}^tA)^{-1}=A^{-1}$.`, "≈ 3 phút") +
+      K(2, "Theo phần tử $(i,j)$", "Ch. II §2.3, §2.5", R`a) $a_{ij}+a_{ji}$ đối xứng theo $i,j$. b) $(A\,{}^tA)_{ij}=\sum_ka_{ik}a_{jk}$ đổi $i\leftrightarrow j$ không đổi. c) $\,{}^t(A^{-1})\,{}^tA={}^t(AA^{-1})=I$ ⇒ $\,{}^t(A^{-1})=({}^tA)^{-1}$.`, "≈ 5 phút") +
+      BEST(R`Cách 1 — mỗi ý một dòng. Ý c) nên chứng minh luôn $\,{}^t(A^{-1})=({}^tA)^{-1}$ (Cách 2) nếu giáo trình chưa nêu.`) +
+      MEO(R`Đối xứng ⇔ $\,{}^tM=M$: chỉ cần chuyển vị biểu thức rồi rút gọn.`, R`Bẫy: $\,{}^t(A\,{}^tA)={}^tA\,A$ — sai thứ tự (đúng là $A\,{}^tA$).`),
+
+    x7: K(1, "Tính vế trái, so sánh từng vị trí", "Ch. II §1.1, §2.1–2.2", R`Vế trái $=\begin{pmatrix}2x-1&2-z\\-t&2y-3\end{pmatrix}$ ⇒ $x=3$, $z=-2$, $t=2$, $y=2$.`, "≈ 2 phút") +
+      K(2, "Chuyển vế trước", "Ch. II §2.2", R`$2\begin{pmatrix}x&1\\0&y\end{pmatrix}=\begin{pmatrix}5&4\\-2&1\end{pmatrix}+\begin{pmatrix}1&z\\t&3\end{pmatrix}=\begin{pmatrix}6&4+z\\t-2&4\end{pmatrix}$ ⇒ $x=3$, $y=2$, $2=4+z$, $0=t-2$.`, "≈ 2 phút") +
+      BEST(R`Cách 1 — mỗi vị trí là một phương trình một ẩn.`) +
+      MEO(R`Bẫy: quên nhân 2 vào hằng số $1$ ở vị trí $(1,2)$.`, R`Thử lại: $2\cdot3-1=5$, $2-(-2)=4$, $-2$, $4-3=1$ ✔.`)
   };
 })();
