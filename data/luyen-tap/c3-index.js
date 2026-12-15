@@ -1,0 +1,27 @@
+/* Mục lục video giải bài Chương 3 — SINH TỰ ĐỘNG bởi .claude/skills/luyen-tap/scripts/check-luyen-tap.js 3 --index. Không sửa tay. */
+(function () {
+  window.DSTT.chapters[3].giaiIdx = {"d1":{"title":"Dạng 1 — chứng minh một tập là không gian vector: viết đủ 8 tiên đề cho dãy số","steps":37,"min":18},
+    "d2":{"title":"Dạng 2 — kiểm tra tập con có là không gian con không (ví dụ: tích các tọa độ bằng 0)","steps":39,"min":19},
+    "d3":{"title":"Dạng 3 — biểu diễn tuyến tính: x có thuộc L(a1,…,am)? nhận ra, ba cách, vô nghiệm và tham số","steps":39,"min":19},
+    "d4":{"title":"Dạng 4 — độc lập hay phụ thuộc tuyến tính trong K^n: bốn cách, hạng, định thức, hệ thức","steps":39,"min":19},
+    "d5":{"title":"Dạng 5 — tìm tham số để hệ độc lập hoặc phụ thuộc tuyến tính, tìm hệ thức liên hệ","steps":38,"min":20},
+    "d7":{"title":"dạng 7 — độc lập tuyến tính của hệ hàm và không gian sinh bởi các hàm","steps":48,"min":23},
+    "e1":{"title":"Bài 1 — không gian các hàm số và bảy tập con: chỉ b) không phải không gian con","steps":44,"min":24},
+    "e2":{"title":"Bài 2 — không gian con trong C2[a,b]: hai phương trình vi phân, không cần giải phương trình","steps":37,"min":18},
+    "e3":{"title":"Bài 3 — không gian con của không gian ma trận: phần tử a11 bằng 0 và hệ số nguyên","steps":35,"min":16},
+    "e4":{"title":"Bài 4 — không gian các dãy số: dãy hội tụ và dãy bị chặn là không gian con","steps":32,"min":19},
+    "e5":{"title":"Bài 5 — không gian con của K^n: tổng bằng 0, tổng bằng 1, tích bằng 0","steps":34,"min":16},
+    "e6":{"title":"bài 6 — tập đa thức nào là không gian con của không gian đa thức bậc không quá n","steps":36,"min":18},
+    "e7":{"title":"Bài 7 — vector x có là tổ hợp tuyến tính của a và b? ba cách và cách thử lại","steps":45,"min":20},
+    "e8":{"title":"Bài 8 — tìm hai tham số để ba vector trong R4 phụ thuộc tuyến tính và tìm hệ thức","steps":40,"min":19},
+    "e9":{"title":"Bài 9 — xét độc lập tuyến tính của ba hệ vector tạo từ e1, e2, e3: định nghĩa, định thức, khôi phục","steps":47,"min":23},
+    "e10":{"title":"Bài 10 — tìm m để ba đa thức độc lập tuyến tính: thực hành định thức thật chậm","steps":44,"min":21},
+    "e11":{"title":"Bài 11 — nếu hai không gian sinh bằng nhau thì ba vector phụ thuộc tuyến tính; điều ngược lại sai","steps":41,"min":19},
+    "e12":{"title":"Bài 12 — hai không gian sinh bởi các hàm cos kx và cos mũ k của x bằng nhau","steps":37,"min":18},
+    "e13":{"title":"Bài 13 — chứng minh hệ hàm độc lập tuyến tính trong C[a,b]","steps":40,"min":19},
+    "e14":{"title":"Bài 14 — chứng minh hai vector của R2 là cơ sở khi và chỉ khi ad trừ bc khác 0","steps":37,"min":18},
+    "e15":{"title":"Bài 15 — chứng minh cơ sở của R3 và tìm tọa độ: Gauss–Jordan, định thức Cramer hay ma trận nghịch đảo","steps":45,"min":20},
+    "e16":{"title":"Bài 16 — chứng minh cơ sở của R4 và tìm tọa độ: Gauss rồi thế ngược, không dùng Cramer cho cấp 4","steps":42,"min":18},
+    "e17":{"title":"Bài 17 — hạng của hệ vector, cơ sở và số chiều của không gian sinh: Gauss, định thức con hay tìm quan hệ bằng mắt","steps":52,"min":24},
+    "e18":{"title":"Bài 18 — không gian ma trận có số chiều mn và cơ sở các ma trận E_ij","steps":30,"min":14}};
+})();
