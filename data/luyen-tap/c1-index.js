@@ -1,0 +1,26 @@
+/* Mục lục video giải bài Chương 1 — SINH TỰ ĐỘNG bởi .claude/skills/luyen-tap/scripts/check-luyen-tap.js 1 --index. Không sửa tay. */
+(function () {
+  window.DSTT.chapters[1].giaiIdx = {"d8":{"title":"Dạng 8 — Vị trí tương đối, điều kiện tham số và điều kiện bằng định thức","steps":49,"min":25},
+    "d9":{"title":"Dạng 9 — Giao các mặt phẳng, giao tuyến, cặp mặt phẳng song song","steps":45,"min":24},
+    "d13":{"title":"Dạng 13 — Đường vuông góc chung của hai đường chéo nhau: mọi cách làm và cách nhanh nhất","steps":47,"min":23},
+    "d14":{"title":"Dạng 14 — Đường thẳng cắt các đường cho trước và thỏa thêm điều kiện","steps":33,"min":18},
+    "e1":{"title":"Bài 1 — Lập phương trình mặt phẳng: tích hữu hướng, định thức, giải hệ","steps":55,"min":25},
+    "e2":{"title":"Bài 2 — Lập phương trình đường thẳng: tham số, chính tắc, giao hai mặt phẳng","steps":32,"min":15},
+    "e3":{"title":"Bài 3 — Tìm điểm và chỉ phương của đường thẳng cho bởi hai mặt phẳng","steps":32,"min":15},
+    "e4":{"title":"Bài 4 — Điều kiện của a, b để hai đường thẳng cùng tham số theo z song song","steps":33,"min":15},
+    "e5":{"title":"Bài 5 — Điều kiện của a để đường thẳng song song với mặt phẳng: ba cách giải chậm","steps":41,"min":19},
+    "e6":{"title":"Bài 6 — Điều kiện để hai đường thẳng đồng phẳng: ba cách và mẹo giao điểm cùng z","steps":42,"min":20},
+    "e7":{"title":"Bài 7 — Giao của ba mặt phẳng: bốn cách giải thật chậm","steps":45,"min":20},
+    "e8":{"title":"Bài 8 — Chứng minh hai mặt phẳng cắt nhau và tìm giao tuyến: ba cách","steps":38,"min":18},
+    "e9":{"title":"Bài 9 — Cặp mặt phẳng song song chứa hai đường chéo nhau: tồn tại, duy nhất, khác nhau","steps":38,"min":18},
+    "e10":{"title":"Bài 10 — Đường thẳng song song mặt xOy cắt ba đường D, D' và Oz","steps":45,"min":21},
+    "e11":{"title":"Bài 11 — Đường thẳng cắt ba đường cho trước và song song một mặt phẳng","steps":50,"min":23},
+    "e12":{"title":"Bài 12 — Điều kiện đại số tương đương điều kiện hình học (thẳng hàng, đồng quy, đồng phẳng)","steps":49,"min":23},
+    "e13":{"title":"Bài 13 — Khoảng cách từ một điểm đến mặt phẳng (cho phương trình và cho điểm cùng hai chỉ phương)","steps":38,"min":18},
+    "e14":{"title":"Bài 14 — Tính góc giữa hai mặt phẳng, hai đường thẳng, đường thẳng và mặt phẳng","steps":37,"min":17},
+    "e15":{"title":"Bài 15 — Lập phương trình mặt phân giác của hai mặt phẳng","steps":29,"min":12},
+    "e16":{"title":"Bài 16 — Khoảng cách từ một điểm đến đường thẳng: ba cách, cách nhanh nhất khi thi","steps":43,"min":20},
+    "e17":{"title":"Bài 17 — Khoảng cách giữa hai đường thẳng chéo nhau: ba cách, cách nhanh nhất khi thi","steps":44,"min":20},
+    "e18":{"title":"Bài 18 — Đường vuông góc chung của hai đường thẳng: ba cách, cách nhanh nhất khi thi","steps":49,"min":24},
+    "e19":{"title":"Bài 19 — Các đường thẳng cắt hai đường D1, D2 dưới cùng một góc","steps":41,"min":20}};
+})();
