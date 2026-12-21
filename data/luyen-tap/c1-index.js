@@ -1,7 +1,17 @@
 /* Mục lục video giải bài Chương 1 — SINH TỰ ĐỘNG bởi .claude/skills/luyen-tap/scripts/check-luyen-tap.js 1 --index. Không sửa tay. */
 (function () {
-  window.DSTT.chapters[1].giaiIdx = {"d8":{"title":"Dạng 8 — Vị trí tương đối, điều kiện tham số và điều kiện bằng định thức","steps":49,"min":25},
+  window.DSTT.chapters[1].giaiIdx = {"d1":{"title":"Dạng 1 — Biến đổi vector: quy tắc hình bình hành, Chasles, nhân với số","steps":43,"min":20},
+    "d2":{"title":"Dạng 2 — Tọa độ vector, độ dài, khoảng cách, thẳng hàng","steps":45,"min":20},
+    "d3":{"title":"Dạng 3 — Tích vô hướng: góc, vuông góc, hình chiếu","steps":39,"min":17},
+    "d4":{"title":"Dạng 4 — Tích hữu hướng, diện tích và vector vuông góc: bốn cách tính diện tích tam giác, cách nào nhanh nhất","steps":42,"min":18},
+    "d5":{"title":"Dạng 5 — Tích hỗn hợp: đồng phẳng, thể tích, hướng thuận và nghịch","steps":41,"min":19},
+    "d6":{"title":"Dạng 6 — Lập phương trình mặt phẳng: bảng tra vector pháp và cách khử hai tham số","steps":40,"min":19},
+    "d7":{"title":"Dạng 7 — Lập phương trình đường thẳng: đổi qua lại giữa tham số, chính tắc và giao hai mặt phẳng","steps":35,"min":15},
+    "d8":{"title":"Dạng 8 — Vị trí tương đối, điều kiện tham số và điều kiện bằng định thức","steps":49,"min":25},
     "d9":{"title":"Dạng 9 — Giao các mặt phẳng, giao tuyến, cặp mặt phẳng song song","steps":45,"min":24},
+    "d10":{"title":"Dạng 10 — Góc giữa hai mặt phẳng, hai đường thẳng, đường thẳng và mặt phẳng","steps":40,"min":20},
+    "d11":{"title":"Dạng 11 — Khoảng cách từ điểm đến mặt phẳng, hình chiếu, điểm đối xứng, mặt phân giác","steps":37,"min":17},
+    "d12":{"title":"Dạng 12 — Khoảng cách điểm – đường thẳng và giữa hai đường thẳng: chọn đúng công thức, bốn cách làm","steps":45,"min":20},
     "d13":{"title":"Dạng 13 — Đường vuông góc chung của hai đường chéo nhau: mọi cách làm và cách nhanh nhất","steps":47,"min":23},
     "d14":{"title":"Dạng 14 — Đường thẳng cắt các đường cho trước và thỏa thêm điều kiện","steps":33,"min":18},
     "e1":{"title":"Bài 1 — Lập phương trình mặt phẳng: tích hữu hướng, định thức, giải hệ","steps":55,"min":25},
@@ -22,5 +32,16 @@
     "e16":{"title":"Bài 16 — Khoảng cách từ một điểm đến đường thẳng: ba cách, cách nhanh nhất khi thi","steps":43,"min":20},
     "e17":{"title":"Bài 17 — Khoảng cách giữa hai đường thẳng chéo nhau: ba cách, cách nhanh nhất khi thi","steps":44,"min":20},
     "e18":{"title":"Bài 18 — Đường vuông góc chung của hai đường thẳng: ba cách, cách nhanh nhất khi thi","steps":49,"min":24},
-    "e19":{"title":"Bài 19 — Các đường thẳng cắt hai đường D1, D2 dưới cùng một góc","steps":41,"min":20}};
+    "e19":{"title":"Bài 19 — Các đường thẳng cắt hai đường D1, D2 dưới cùng một góc","steps":41,"min":20},
+    "lt1":{"title":"Bài tập lý thuyết mục 3.5 — Công thức hình chiếu vuông góc của một vector: ba cách chứng minh","steps":43,"min":19},
+    "lt2":{"title":"Ví dụ lý thuyết mục 3.6 — Tích hữu hướng của ba vector đơn vị: công thức tọa độ và vòng 1→2→3→1","steps":37,"min":16},
+    "lt3":{"title":"Bài tập lý thuyết mục 3.6 — Chứng minh công thức độ dài tích hữu hướng: khai triển tọa độ, định thức Gram và ý nghĩa diện tích","steps":46,"min":21},
+    "x1":{"title":"Bài bổ sung 1 — Diện tích tam giác và đường cao trong không gian: ba cách, cách nào ít sai dấu nhất","steps":35,"min":15},
+    "x2":{"title":"Bài bổ sung 2 — Hình chiếu, điểm đối xứng và khoảng cách từ điểm đến mặt phẳng","steps":31,"min":13},
+    "x3":{"title":"Bài bổ sung 3 — Giao điểm của đường thẳng tham số và mặt phẳng","steps":32,"min":14},
+    "x4":{"title":"Bài bổ sung 4 — Bốn điểm đồng phẳng, phương trình mặt phẳng và thể tích tứ diện","steps":50,"min":21},
+    "x5":{"title":"Bài bổ sung 5 — Hình chiếu của một điểm lên đường thẳng: ba cách tìm chân, hai cách tính khoảng cách","steps":39,"min":17},
+    "x6":{"title":"Bài bổ sung 6 — Tứ diện có cạnh đối vuông góc: khoảng cách và thể tích","steps":46,"min":22},
+    "x7":{"title":"Bài bổ sung 7 — Lập phương trình mặt phẳng chứa một đường thẳng và song song một đường thẳng khác","steps":34,"min":14},
+    "x8":{"title":"Bài bổ sung 8 — Đường thẳng qua một điểm, vuông góc và cắt một đường thẳng cho trước","steps":31,"min":12}};
 })();
