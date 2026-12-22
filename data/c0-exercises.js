@@ -306,7 +306,7 @@
       sol: R`<table class="mini"><tr><th></th><th>Cộng</th><th>Nhân</th></tr>
       <tr><td>Kết hợp, giao hoán</td><td>Có (cả 4 tập)</td><td>Có (cả 4 tập)</td></tr>
       <tr><td>Đơn vị</td><td>$0$ (cả 4 tập, nếu quy ước $0\in\mathbb N$)</td><td>$1$</td></tr>
-      <tr><td>Nghịch đảo</td><td>$\mathbb N$: chỉ $0$; $\mathbb Z,\mathbb Q,\mathbb R$: mọi $x$ có $-x$</td><td>$\mathbb N,\mathbb Z$: chỉ $\pm1$; $\mathbb Q,\mathbb R$: mọi $x\ne0$</td></tr></table>` },
+      <tr><td>Nghịch đảo</td><td>$\mathbb N$: chỉ $0$; $\mathbb Z,\mathbb Q,\mathbb R$: mọi $x$ có $-x$</td><td>$\mathbb N$: chỉ $1$; $\mathbb Z$: chỉ $\pm1$; $\mathbb Q,\mathbb R$: mọi $x\ne0$</td></tr></table>` },
 
     /* ---- Bài bổ sung ---- */
     { id: "x1", src: "Bổ sung", t: "d14",
